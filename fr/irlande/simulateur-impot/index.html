@@ -140,7 +140,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Pourquoi l&#x27;Irlande n&#x27;a-t-elle que deux taux d&#x27;imposition ?",
+            "name": "Pourquoi l'Irlande n'a-t-elle que deux taux d'imposition ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le système irlandais applique un standard rate de 20 % jusqu'au seuil de tranche, fixé à 44 000 EUR pour un célibataire en 2026, puis un higher rate de 40 % au-delà. La progressivité n'est pas obtenue par des tranches multiples mais par les crédits d'impôt, qui viennent réduire directement le montant dû."
@@ -156,7 +156,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que l&#x27;USC et qui doit la payer ?",
+            "name": "Qu'est-ce que l'USC et qui doit la payer ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'Universal Social Charge, créée en 2011, frappe presque tous les revenus selon un barème propre : 0,5 % jusqu'à 12 012 EUR, 2 % jusqu'à 28 700 EUR, 3 % jusqu'à 70 044 EUR et 8 % au-delà. Les revenus annuels les plus faibles en sont exonérés, mais l'exonération disparaît dès le premier euro de dépassement."
@@ -172,7 +172,7 @@
         },
         {
             "@type": "Question",
-            "name": "Quel est le net d&#x27;un salaire de 60 000 EUR en Irlande ?",
+            "name": "Quel est le net d'un salaire de 60 000 EUR en Irlande ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'impôt sur le revenu représente environ 11 200 EUR après crédits, l'USC 1 333 EUR et le PRSI 2 610 EUR, ce qui laisse près de 44 857 EUR nets par an, soit environ 3 738 EUR par mois. Le taux de prélèvement global s'établit à 25,2 %, nettement en dessous du niveau français à salaire équivalent."
@@ -1102,7 +1102,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(socialTax)) + CURRENCY;
 
@@ -1110,11 +1110,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 1.08;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "De quoi se compose l&#x27;impôt danois ?",
+            "name": "De quoi se compose l'impôt danois ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Quatre prélèvements se succèdent : l'AM-bidrag de 8 %, retenu en premier sur le brut, le bundskat d'État à 12,01 %, le kommuneskat municipal d'environ 25 % selon la commune, et, depuis la réforme de 2026, trois étages sur les hauts revenus : mellemskat de 7,5 % au-delà de 641 200 DKK, topskat de 7,5 % supplémentaires au-delà de 777 900 DKK et toptopskat de 5 % au-delà de 2 592 700 DKK. La loi plafonne le taux marginal cumulé à environ 52 % (57 % dans la dernière tranche), hors AM-bidrag."
@@ -147,7 +147,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que le personfradrag ?",
+            "name": "Qu'est-ce que le personfradrag ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "C'est l'abattement personnel, fixé à 54 100 DKK par an en 2026, soit environ 7 250 EUR. Il réduit la base du bundskat et du kommuneskat, s'applique automatiquement sans démarche, et n'est pas transférable entre conjoints : chaque contribuable dispose du sien et le perd s'il ne l'utilise pas."
@@ -155,7 +155,7 @@
         },
         {
             "@type": "Question",
-            "name": "Pourquoi l&#x27;impôt varie-t-il selon la commune danoise ?",
+            "name": "Pourquoi l'impôt varie-t-il selon la commune danoise ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le kommuneskat est voté par chaque municipalité et s'échelonne d'environ 22 à 27 %, la moyenne s'établissant autour de 25 %. Un déménagement d'une commune à l'autre peut donc modifier l'impôt de plusieurs points. S'y ajoute éventuellement le kirkeskat, l'impôt d'Église, dû uniquement par les membres de l'Église nationale."
@@ -741,7 +741,7 @@
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Erreurs courantes et pieges fiscaux au Danemark</h3>
                     <p>La première erreur des nouveaux résidents est de ne pas vérifier leur <strong>forskudsopgorelse</strong> (avis preliminaire d'imposition) : si vos revenus réels différent des estimations, vous risquez un rattrapage fiscal important en fin d'année. Beaucoup d'expatriés oublient de déclarer leur <strong>Kirkeskat</strong> (impôt ecclésiastique) : par defaut, les membres de l'Eglise evangelique lutherane danoise paient environ 0,4% a 1,3% d'impôt supplémentaire, mais il est possible de se desinscrire pour l'éviter. Les contribuables ne profitent pas assez du <strong>Rentefradrag</strong> : les intérêts d'emprunt immobilier sont déductibles a une valeur fiscale d'environ 33%, ce qui rend l'achat immobilier très avantageux fiscalement par rapport à la location. Les Français conservant des revenus immobiliers en France negligent souvent leur déclaration au Danemark, alors que les résidents fiscaux danois sont imposés sur leurs <strong>revenus mondiaux</strong>. Enfin, la <strong>Ratepension</strong> (plan de pension a versements echelonnes) permet de déduire jusqu'a 63 100 DKK par an de cotisations retraite, une opportunite d'optimisation fiscale souvent sous-utilisee par les expatriés.</p>
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Régime fiscal special pour les chercheurs et cadres expatriés</h3>
-                    <p>Le Danemark propose un <strong>régime fiscal preferentiel</strong> particulièrement attractif pour les cadres et chercheurs étrangers recrutes par des entreprises danoises. Ce dispositif, connu sous le nom de <strong>Forskerordningen</strong>, permet de bénéficier d'un taux forfaitaire d'imposition de 27% (plus cotisation AM de 8%) pendant une durée maximale de <strong>sept ans</strong>, au lieu du taux marginal pouvant dépasser 55%. Pour en bénéficier, le salaire mensuel brut doit atteindre un seuil minimum d'environ <strong>75.100 DKK</strong> (hors pension). Ce régime est particulièrement intéressant pour les expatriés français occupant des postes de direction ou des fonctions de recherche, car il réduit le taux effectif d'imposition a environ 33%. Attention cependant : pendant la durée du régime, les <strong>déductions personnelles classiques</strong> (intérêts d'emprunt, frais de transport) ne sont pas applicables, il convient donc de comparer les deux options avant de s'engager.</p>
+                    <p>Le Danemark propose un <strong>régime fiscal preferentiel</strong> particulièrement attractif pour les cadres et chercheurs étrangers recrutes par des entreprises danoises. Ce dispositif, connu sous le nom de <strong>Forskerordningen</strong>, permet de bénéficier d'un taux forfaitaire d'imposition de 27% (plus cotisation AM de 8%) pendant une durée maximale de <strong>sept ans</strong>, au lieu du taux marginal pouvant dépasser 55%. Pour en bénéficier, le salaire mensuel brut doit atteindre un seuil minimum d'environ <strong>75 100 DKK</strong> (hors pension). Ce régime est particulièrement intéressant pour les expatriés français occupant des postes de direction ou des fonctions de recherche, car il réduit le taux effectif d'imposition a environ 33%. Attention cependant : pendant la durée du régime, les <strong>déductions personnelles classiques</strong> (intérêts d'emprunt, frais de transport) ne sont pas applicables, il convient donc de comparer les deux options avant de s'engager.</p>
                 </div>
             </div>
 
@@ -955,7 +955,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('da-DK');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -965,7 +965,7 @@
             const netIncome = income - taxes.totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(taxes.incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (taxes.incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (taxes.incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(taxes.amBidrag)) + CURRENCY;
 
@@ -973,11 +973,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(taxes.totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (taxes.totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (taxes.totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 0.14;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((taxes.totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

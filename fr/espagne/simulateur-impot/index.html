@@ -142,7 +142,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Quelles sont les tranches de l&#x27;IRPF en 2026 ?",
+            "name": "Quelles sont les tranches de l'IRPF en 2026 ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le barème combiné État plus communauté autonome comporte six tranches : 19 % jusqu'à 12 450 EUR, 24 % jusqu'à 20 200 EUR, 30 % jusqu'à 35 200 EUR, 37 % jusqu'à 60 000 EUR, 45 % jusqu'à 300 000 EUR et 47 % au-delà. La moitié environ de l'impôt revient à l'État, l'autre à la région."
@@ -150,7 +150,7 @@
         },
         {
             "@type": "Question",
-            "name": "Pourquoi l&#x27;impôt varie-t-il d&#x27;une communauté autonome à l&#x27;autre ?",
+            "name": "Pourquoi l'impôt varie-t-il d'une communauté autonome à l'autre ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Chaque communauté vote sa propre moitié du barème. Madrid affiche le taux maximal le plus bas, autour de 43,5 %, la Catalogne le plus élevé, jusqu'à 48 % avec une tranche supplémentaire, l'Andalousie se situant à 47 %. À revenu identique, l'écart annuel entre deux régions peut atteindre plusieurs milliers d'euros pour un cadre."
@@ -174,7 +174,7 @@
         },
         {
             "@type": "Question",
-            "name": "Quel est le net d&#x27;un salaire de 40 000 EUR bruts en Espagne ?",
+            "name": "Quel est le net d'un salaire de 40 000 EUR bruts en Espagne ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Après déduction des cotisations, des frais forfaitaires de 2 000 EUR et du minimum personnel, l'IRPF prélève environ 7 745 EUR et la Seguridad Social 2 600 EUR, ce qui laisse près de 29 655 EUR nets par an, soit environ 2 471 EUR par mois sur douze mois. Le taux de prélèvement total avoisine 25,9 %, sensiblement plus faible qu'en France à salaire égal."
@@ -1124,7 +1124,7 @@ function calculateBracketTax(income, brackets) {
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = SYMBOL + formatNumber(Math.round(incomeTax));
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = SYMBOL + formatNumber(Math.round(socialTax));
 
@@ -1132,7 +1132,7 @@ function calculateBracketTax(income, brackets) {
             document.getElementById('net-monthly').textContent = SYMBOL + formatNumber(Math.round(netIncome / 12));
 
             document.getElementById('total-tax').textContent = SYMBOL + formatNumber(Math.round(totalTax));
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             
             // Currency conversions
@@ -1140,7 +1140,7 @@ function calculateBracketTax(income, brackets) {
             const toUsd = 1.09;
 
             function formatConv(val, isUsd) {
-                const formatted = Math.round(val).toLocaleString();
+                const formatted = Math.round(val).toLocaleString('fr-FR');
                 return isUsd ? '~$' + formatted : '~' + formatted + ' EUR';
             }
             document.getElementById('conv-gross-usd').textContent = formatConv(income * toUsd, true);

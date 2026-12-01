@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "À partir de quel revenu paie-t-on l&#x27;impôt en Thaïlande ?",
+            "name": "À partir de quel revenu paie-t-on l'impôt en Thaïlande ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Les premiers 150 000 THB de revenu imposable sont totalement exonérés. Le barème progresse ensuite par huit paliers, de 5 % jusqu'à 300 000 THB à 35 % au-delà de 5 millions. Compte tenu de l'abattement personnel et des déductions, un salaire modeste échappe en pratique à tout impôt sur le revenu."
@@ -980,7 +980,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(socialTax)) + CURRENCY;
 
@@ -988,11 +988,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * THB_TO_USD).toLocaleString();
-            document.getElementById('conv-gross-eur').textContent = '~' + Math.round(income * THB_TO_EUR).toLocaleString() + ' EUR';
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * THB_TO_USD).toLocaleString('fr-FR');
+            document.getElementById('conv-gross-eur').textContent = '~' + Math.round(income * THB_TO_EUR).toLocaleString('fr-FR') + ' EUR';
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

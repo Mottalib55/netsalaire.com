@@ -143,7 +143,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "À quoi servent les classes d&#x27;imposition luxembourgeoises ?",
+            "name": "À quoi servent les classes d'imposition luxembourgeoises ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "La classe détermine le barème appliqué. La classe 1 vise les célibataires sans enfant, la classe 1a les parents isolés, les veufs et les plus de 64 ans, et la classe 2 les couples mariés ou pacsés qui optent pour l'imposition collective. Le passage en classe 2 réduit sensiblement l'impôt lorsque les revenus du ménage sont inégaux."
@@ -175,7 +175,7 @@
         },
         {
             "@type": "Question",
-            "name": "Quel est le net d&#x27;un salaire de 70 000 EUR au Luxembourg ?",
+            "name": "Quel est le net d'un salaire de 70 000 EUR au Luxembourg ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Pour un célibataire en classe 1, l'impôt s'élève à environ 12 100 EUR après crédits d'impôt, soit un taux effectif proche de 17,3 %, et les cotisations sociales à près de 8 950 EUR. Il reste donc environ 48 955 EUR nets par an, soit 4 080 EUR par mois, pour un taux de prélèvement global d'environ 30,1 %."
@@ -1118,7 +1118,7 @@ function calculateBracketTax(income, brackets) {
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = SYMBOL + formatNumber(Math.round(incomeTax));
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = SYMBOL + formatNumber(Math.round(socialTax));
 
@@ -1126,7 +1126,7 @@ function calculateBracketTax(income, brackets) {
             document.getElementById('net-monthly').textContent = SYMBOL + formatNumber(Math.round(netIncome / 12));
 
             document.getElementById('total-tax').textContent = SYMBOL + formatNumber(Math.round(totalTax));
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             
             // Currency conversions
@@ -1134,7 +1134,7 @@ function calculateBracketTax(income, brackets) {
             const toUsd = 1.09;
 
             function formatConv(val, isUsd) {
-                const formatted = Math.round(val).toLocaleString();
+                const formatted = Math.round(val).toLocaleString('fr-FR');
                 return isUsd ? '~$' + formatted : '~' + formatted + ' EUR';
             }
             document.getElementById('conv-gross-usd').textContent = formatConv(income * toUsd, true);

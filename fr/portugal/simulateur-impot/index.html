@@ -139,10 +139,10 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Comment se lit le barème de l&#x27;IRS à neuf tranches ?",
+            "name": "Comment se lit le barème de l'IRS à neuf tranches ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "L'IRS commence à 13,25 % jusqu'à 8 342 EUR et atteint 48 % au-delà de 86 634 EUR, avec sept paliers intermédiaires. Le calcul portugais applique le taux de la tranche atteinte à la totalité du revenu, puis retranche une parcela a abater propre à chaque tranche, ce qui reconstitue la progressivité."
+                "text": "L'IRS commence à 12,5 % jusqu'à 8 342 EUR et atteint 48 % au-delà de 86 634 EUR, avec sept paliers intermédiaires. Le calcul portugais applique le taux de la tranche atteinte à la totalité du revenu, puis retranche une parcela a abater propre à chaque tranche, ce qui reconstitue la progressivité."
             }
         },
         {
@@ -171,7 +171,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qui doit déposer une déclaration d&#x27;IRS ?",
+            "name": "Qui doit déposer une déclaration d'IRS ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Les résidents fiscaux déclarent leurs revenus mondiaux entre le 1er avril et le 30 juin de l'année suivante, par voie électronique sur le Portal das Finanças. Même lorsque l'impôt a été retenu à la source tout au long de l'année, la déclaration reste nécessaire pour faire valoir les déductions et régulariser le montant dû."
@@ -975,7 +975,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('pt-PT');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -987,7 +987,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(socialTax)) + CURRENCY;
 
@@ -995,11 +995,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 1.08;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

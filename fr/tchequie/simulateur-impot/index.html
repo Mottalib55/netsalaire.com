@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Quel est le taux d&#x27;imposition en Tchéquie ?",
+            "name": "Quel est le taux d'imposition en Tchéquie ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le système repose sur un taux unique de 15 % appliqué au salaire brut, complété par un taux majoré de 23 % sur la seule fraction dépassant trente-six fois le salaire moyen, soit 1 762 812 CZK par an en 2026. Il n'existe donc que deux taux, sans le jeu de tranches multiples du barème français."
@@ -147,7 +147,7 @@
         },
         {
             "@type": "Question",
-            "name": "L&#x27;impôt est-il encore calculé sur le superbrut ?",
+            "name": "L'impôt est-il encore calculé sur le superbrut ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Non. Jusqu'en 2020, la base imposable incluait les cotisations patronales, ce qui gonflait artificiellement le revenu taxé. La réforme de 2021 a supprimé ce mécanisme : l'impôt porte désormais sur le salaire brut, ce qui a mécaniquement allégé la charge fiscale des salariés tchèques sans changer le taux affiché."
@@ -163,7 +163,7 @@
         },
         {
             "@type": "Question",
-            "name": "Comment fonctionnent les crédits d&#x27;impôt tchèques ?",
+            "name": "Comment fonctionnent les crédits d'impôt tchèques ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Les slevy na dani se retranchent de l'impôt calculé. Tout contribuable bénéficie du crédit de base de 30 840 CZK par an, soit 2 570 CZK par mois. S'y ajoutent, selon la situation, un crédit conjoint de 24 840 CZK, réservé depuis 2024 aux foyers avec un enfant de moins de trois ans, et des crédits d'invalidité, le crédit étudiant ayant été supprimé."
@@ -171,7 +171,7 @@
         },
         {
             "@type": "Question",
-            "name": "Que se passe-t-il si l&#x27;avantage pour enfants dépasse l&#x27;impôt dû ?",
+            "name": "Que se passe-t-il si l'avantage pour enfants dépasse l'impôt dû ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'avantage enfants, de 15 204 CZK pour le premier, 22 320 CZK pour le deuxième et 27 840 CZK à partir du troisième, peut se transformer en bonus fiscal : la différence est alors remboursée au foyer, dans la limite de 60 300 CZK par an. C'est un véritable versement, non une simple annulation d'impôt."
@@ -934,7 +934,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('cs-CZ');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -945,7 +945,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(taxes.incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (taxes.incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (taxes.incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(taxes.socialTax)) + CURRENCY;
 
@@ -953,10 +953,10 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversion to EUR
-            document.getElementById('conv-gross-eur').textContent = '~' + Math.round(income * CZK_TO_EUR).toLocaleString() + ' EUR';
+            document.getElementById('conv-gross-eur').textContent = '~' + Math.round(income * CZK_TO_EUR).toLocaleString('fr-FR') + ' EUR';
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

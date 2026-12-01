@@ -142,7 +142,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Comment fonctionne l&#x27;IIT chinois ?",
+            "name": "Comment fonctionne l'IIT chinois ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'impôt individuel sur le revenu est progressif, de 3 % à 45 %, et s'applique après une déduction standard de 5 000 ¥ par mois, soit 60 000 ¥ par an. Le calcul retient un taux de tranche assorti d'une déduction rapide, méthode qui donne le même résultat qu'une imposition marginale classique mais en une seule opération."
@@ -158,7 +158,7 @@
         },
         {
             "@type": "Question",
-            "name": "Les expatriés bénéficient-ils encore d&#x27;exonérations ?",
+            "name": "Les expatriés bénéficient-ils encore d'exonérations ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Les étrangers sont soumis aux mêmes règles que les résidents chinois depuis 2019, mais certaines allocations versées par l'employeur restent exonérées : logement, frais de scolarité des enfants, cours de langue et un voyage de retour annuel. Ces avantages supposent des justificatifs et une rédaction précise du contrat de travail."
@@ -166,7 +166,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que la règle des 183 jours ?",
+            "name": "Qu'est-ce que la règle des 183 jours ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Une personne présente en Chine moins de 183 jours dans l'année n'y est imposée que sur ses revenus de source chinoise. Au-delà de ce seuil, elle devient résidente fiscale et ses revenus mondiaux entrent dans le champ de l'impôt chinois, sous réserve des conventions bilatérales qui écartent la double imposition."
@@ -1083,7 +1083,7 @@ function calculateBracketTax(income, brackets) {
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = SYMBOL + formatNumber(Math.round(incomeTax));
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = SYMBOL + formatNumber(Math.round(socialTax));
 
@@ -1091,7 +1091,7 @@ function calculateBracketTax(income, brackets) {
             document.getElementById('net-monthly').textContent = SYMBOL + formatNumber(Math.round(netIncome / 12));
 
             document.getElementById('total-tax').textContent = SYMBOL + formatNumber(Math.round(totalTax));
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             
             // Currency conversions
@@ -1099,7 +1099,7 @@ function calculateBracketTax(income, brackets) {
             const toUsd = 0.14;
 
             function formatConv(val, isUsd) {
-                const formatted = Math.round(val).toLocaleString();
+                const formatted = Math.round(val).toLocaleString('fr-FR');
                 return isUsd ? '~$' + formatted : '~' + formatted + ' EUR';
             }
             document.getElementById('conv-gross-eur').textContent = formatConv(income * toEur, false);

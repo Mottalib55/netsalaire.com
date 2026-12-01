@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Comment se présente le barème de l&#x27;ISR ?",
+            "name": "Comment se présente le barème de l'ISR ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'impôt sur le revenu mexicain compte onze tranches, de 1,92 % sur les premiers pesos à 35 % au-delà d'environ 5,1 millions de pesos annuels. La progressivité est donc très fine dans le bas du barème, ce qui rend le taux effectif nettement plus faible que le taux marginal pour la plupart des salariés."
@@ -147,7 +147,7 @@
         },
         {
             "@type": "Question",
-            "name": "Combien un salarié cotise-t-il à l&#x27;IMSS ?",
+            "name": "Combien un salarié cotise-t-il à l'IMSS ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "La part salariale est faible, environ 3 % du salaire, répartie entre maladie et maternité, invalidité et vie, retraite via l'AFORE et chômage. L'essentiel du financement repose sur l'employeur, qui verse de 25 à 30 % selon le risque de l'activité, dont 5 % au titre du logement pour l'Infonavit."
@@ -155,7 +155,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que le régime RESICO ?",
+            "name": "Qu'est-ce que le régime RESICO ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le régime simplifié de confiance, créé en 2022, s'adresse aux indépendants et petites entreprises dont les recettes annuelles ne dépassent pas 3,5 millions de pesos. Il applique un taux réduit de 1 à 2,5 % du chiffre d'affaires, en contrepartie d'obligations déclaratives allégées mais d'une facturation électronique rigoureuse."
@@ -171,7 +171,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;a changé la réforme de la sous-traitance ?",
+            "name": "Qu'a changé la réforme de la sous-traitance ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "La réforme de 2021 a interdit l'outsourcing de personnel, c'est-à-dire la mise à disposition de salariés exerçant l'activité principale de l'entreprise cliente. Seule demeure possible la sous-traitance de services spécialisés, dûment enregistrée. Cette réforme a conduit à réintégrer des centaines de milliers de salariés dans leur entreprise réelle."
@@ -610,9 +610,9 @@
                     <div>
                         <h3 class="text-sm font-medium text-slate-700 mb-2">Cotisations Employé</h3>
                         <ul class="space-y-1 text-sm text-slate-600">
-                            <li>Maladie et maternite: <span class="font-medium">0.375%</span></li>
-                            <li>Invalidité et vie: <span class="font-medium">0.625%</span></li>
-                            <li>Retraite (AFORE): <span class="font-medium">1.125%</span></li>
+                            <li>Maladie et maternite: <span class="font-medium">0,375%</span></li>
+                            <li>Invalidité et vie: <span class="font-medium">0,625%</span></li>
+                            <li>Retraite (AFORE): <span class="font-medium">1,125%</span></li>
                             <li>Chômage: <span class="font-medium">1%</span></li>
                             <li class="font-medium text-slate-900 pt-1 border-t">Total employé: ~3%</li>
                         </ul>
@@ -865,7 +865,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('es-MX');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -877,7 +877,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = SYMBOL + formatNumber(Math.round(incomeTax));
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = SYMBOL + formatNumber(Math.round(socialTax));
 
@@ -885,14 +885,14 @@
             document.getElementById('net-monthly').textContent = SYMBOL + formatNumber(Math.round(netIncome / 12));
 
             document.getElementById('total-tax').textContent = SYMBOL + formatNumber(Math.round(totalTax));
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions (1 MXN = 0.054 EUR, 0.058 USD)
             const toEur = 0.054;
             const toUsd = 0.058;
 
             function formatConv(val, isUsd) {
-                const formatted = Math.round(val).toLocaleString();
+                const formatted = Math.round(val).toLocaleString('fr-FR');
                 return isUsd ? '~$' + formatted + ' USD' : '~' + formatted + ' EUR';
             }
             document.getElementById('conv-gross-eur').textContent = formatConv(income * toEur, false);

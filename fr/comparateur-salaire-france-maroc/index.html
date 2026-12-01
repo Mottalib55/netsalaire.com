@@ -1080,7 +1080,7 @@
             if (currency === 'EUR') return formatted + ' €';
             return formatted + ' ' + currency;
         };
-        const formatPct = (val) => (val * 100).toFixed(1) + '%';
+        const formatPct = (val) => (val * 100).toFixed(1).replace('.', ',') + '%';
 
         const formatInputValue = (value) => {
             const num = value.toString().replace(/\s/g, '').replace(/[^\d]/g, '');
@@ -1406,7 +1406,7 @@
                             <span class="text-slate-100">${formatPct(frData.rate)}</span>
                         </div>
                     </div>
-                    <p class="text-sm text-slate-300 mt-2">Vous economisez <span class="text-emerald-400 font-semibold">${diffPct.toFixed(1)} points</span> de pression fiscale</p>
+                    <p class="text-sm text-slate-300 mt-2">Vous economisez <span class="text-emerald-400 font-semibold">${diffPct.toFixed(1).replace('.', ',')} points</span> de pression fiscale</p>
                 `;
             } else {
                 els.verdictTitle.innerHTML = `<iconify-icon icon="circle-flags:fr" width="28" style="vertical-align:middle;margin-right:8px"></iconify-icon> La France l'emporte !`;
@@ -1423,7 +1423,7 @@
                             <span class="text-slate-600">${formatPct(maData.rate)}</span>
                         </div>
                     </div>
-                    <p class="text-sm text-slate-300 mt-2">Vous economisez <span class="text-brand-400 font-semibold">${diffPct.toFixed(1)} points</span> de pression fiscale</p>
+                    <p class="text-sm text-slate-300 mt-2">Vous economisez <span class="text-brand-400 font-semibold">${diffPct.toFixed(1).replace('.', ',')} points</span> de pression fiscale</p>
                 `;
             }
         }

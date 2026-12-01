@@ -144,7 +144,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Pourquoi parle-t-on de trois niveaux d&#x27;impôt aux États-Unis ?",
+            "name": "Pourquoi parle-t-on de trois niveaux d'impôt aux États-Unis ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'impôt fédéral, prélevé par l'IRS selon sept tranches de 10 à 37 %, se cumule avec l'impôt de l'État de résidence et, dans certaines villes comme New York, avec un impôt municipal d'environ 3,5 %. Un même salaire peut donc être imposé très différemment selon l'adresse du contribuable."
@@ -152,7 +152,7 @@
         },
         {
             "@type": "Question",
-            "name": "Quels États ne prélèvent pas d&#x27;impôt sur le revenu ?",
+            "name": "Quels États ne prélèvent pas d'impôt sur le revenu ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Sept États s'en dispensent entièrement : le Texas, la Floride, le Nevada, l'État de Washington, le Wyoming, l'Alaska et le Dakota du Sud. Le Tennessee n'impose que les intérêts et dividendes. Ces États compensent généralement par une taxe foncière ou une taxe sur les ventes plus élevée."
@@ -176,7 +176,7 @@
         },
         {
             "@type": "Question",
-            "name": "Quel est le net d&#x27;un salaire de 75 000 $ à New York ?",
+            "name": "Quel est le net d'un salaire de 75 000 $ à New York ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'impôt fédéral représente environ 7 670 $, l'impôt de l'État de New York et la taxe municipale près de 5 798 $, et les cotisations FICA 5 738 $. Il reste environ 55 794 $ nets par an, soit 4 650 $ par mois, pour un taux de prélèvement global de 25,6 %."
@@ -838,7 +838,7 @@
                     <p>Vous choisissez entre :</p>
                     <ul class="list-disc pl-5 space-y-1">
                         <li><strong>Standard Déduction 2026</strong> : $16 100 (célibataire) / $32 200 (couple marie)</li>
-                        <li><strong>Itemized Déductions</strong> : détail de vos dépenses déductibles (intérêts hypothécaires, impôts locaux plafonnés a $40,400 en 2026, dons charitables, frais médicaux > 7,5% du revenu)</li>
+                        <li><strong>Itemized Déductions</strong> : détail de vos dépenses déductibles (intérêts hypothécaires, impôts locaux plafonnés a $40 400 en 2026, dons charitables, frais médicaux > 7,5% du revenu)</li>
                     </ul>
                     <p class="mt-2">La plupart des contribuables utilisent la Standard Déduction car plus simple et souvent plus avantageuse.</p>
 
@@ -1102,19 +1102,19 @@ function calculateBracketTax(income, brackets) {
             const netIncome = income - totalTax;
 
             // Update UI
-            document.getElementById('federal-tax').textContent = '$' + Math.round(federalTax).toLocaleString();
-            document.getElementById('federal-rate').textContent = income > 0 ? (federalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('federal-tax').textContent = '$' + Math.round(federalTax).toLocaleString('fr-FR');
+            document.getElementById('federal-rate').textContent = income > 0 ? (federalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
-            document.getElementById('state-tax').textContent = '$' + Math.round(totalStateTax).toLocaleString();
-            document.getElementById('state-rate').textContent = income > 0 ? (totalStateTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('state-tax').textContent = '$' + Math.round(totalStateTax).toLocaleString('fr-FR');
+            document.getElementById('state-rate').textContent = income > 0 ? (totalStateTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
-            document.getElementById('fica-tax').textContent = '$' + Math.round(fica).toLocaleString();
+            document.getElementById('fica-tax').textContent = '$' + Math.round(fica).toLocaleString('fr-FR');
 
-            document.getElementById('net-income').textContent = '$' + Math.round(netIncome).toLocaleString();
-            document.getElementById('net-monthly').textContent = '$' + Math.round(netIncome / 12).toLocaleString();
+            document.getElementById('net-income').textContent = '$' + Math.round(netIncome).toLocaleString('fr-FR');
+            document.getElementById('net-monthly').textContent = '$' + Math.round(netIncome / 12).toLocaleString('fr-FR');
 
-            document.getElementById('total-tax').textContent = '$' + Math.round(totalTax).toLocaleString();
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-tax').textContent = '$' + Math.round(totalTax).toLocaleString('fr-FR');
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Update progress bar
             
@@ -1123,7 +1123,7 @@ function calculateBracketTax(income, brackets) {
             const toUsd = 1;
 
             function formatConv(val, isUsd) {
-                const formatted = Math.round(val).toLocaleString();
+                const formatted = Math.round(val).toLocaleString('fr-FR');
                 return isUsd ? '~$' + formatted : '~' + formatted + ' EUR';
             }
             document.getElementById('conv-gross-eur').textContent = formatConv(income * toEur, false);

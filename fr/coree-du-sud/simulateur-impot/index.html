@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Combien de tranches compte l&#x27;impôt coréen ?",
+            "name": "Combien de tranches compte l'impôt coréen ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le jonghap sodeukse comporte huit tranches marginales, de 6 % sur les premiers 14 millions de wons à 45 % au-delà d'un milliard. Seule la fraction du revenu comprise dans une tranche subit le taux correspondant, comme en France, mais l'échelle est nettement plus étalée vers le haut."
@@ -147,7 +147,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que l&#x27;impôt local sur le revenu ?",
+            "name": "Qu'est-ce que l'impôt local sur le revenu ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "La Corée du Sud ajoute à l'impôt national un impôt local égal à 10 % de celui-ci. Il n'est pas calculé sur le revenu mais sur l'impôt lui-même : un taux marginal national de 24 % correspond donc en réalité à 26,4 %. Cette majoration est retenue à la source en même temps que l'impôt national."
@@ -163,7 +163,7 @@
         },
         {
             "@type": "Question",
-            "name": "Quel est le net d&#x27;un salaire de 60 millions de wons ?",
+            "name": "Quel est le net d'un salaire de 60 millions de wons ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Après la déduction pour revenus salariaux et le crédit d'impôt salarié, l'impôt national représente environ 4,07 millions de wons, l'impôt local 407 000 wons et les cotisations sociales 5,83 millions, ce qui laisse près de 49,7 millions de wons nets par an, soit environ 4,14 millions par mois. Le taux de prélèvement global s'établit à 17,2 %."
@@ -797,7 +797,7 @@
                         <li><strong>Année fiscale</strong> : 1er janvier au 31 décembre</li>
                         <li><strong>Déclaration annuelle</strong> : Mai (du 1er au 31)</li>
                         <li><strong>Year-end settlement</strong> : Les employeurs calculent l'impôt final en février</li>
-                        <li><strong>Pénalités retard</strong> : 3% + 0.025% par jour</li>
+                        <li><strong>Pénalités retard</strong> : 3% + 0,025% par jour</li>
                     </ul>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Régime fiscal pour étrangers</h3>
@@ -1064,7 +1064,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('ko-KR');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -1076,7 +1076,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(socialTax)) + CURRENCY;
 
@@ -1084,10 +1084,10 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * TO_USD).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * TO_USD).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

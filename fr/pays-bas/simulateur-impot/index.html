@@ -147,7 +147,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que le système des trois boxes ?",
+            "name": "Qu'est-ce que le système des trois boxes ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le fisc néerlandais classe les revenus en trois catégories imposées séparément. La box 1 couvre le travail, les pensions et le logement occupé, au barème de 35,75 %, 37,56 % puis 49,50 %. La box 2 vise les dividendes et plus-values de participations supérieures à 5 %. La box 3 taxe le patrimoine sur un rendement forfaitaire, taxé à 36 %."
@@ -171,7 +171,7 @@
         },
         {
             "@type": "Question",
-            "name": "Les cotisations patronales s&#x27;ajoutent-elles à ces taux ?",
+            "name": "Les cotisations patronales s'ajoutent-elles à ces taux ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Oui. Au-delà des cotisations nationales incluses dans le barème, l'employeur verse les werknemersverzekeringen : assurance chômage entre 2,74 et 7,74 % selon le type de contrat, assurance maladie de base à 6,10 % et assurance invalidité autour de 7,5 %. Le total patronal représente environ 18 à 20 % du brut, variable selon le secteur."
@@ -1016,7 +1016,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('de-DE');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -1028,7 +1028,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(0) + CURRENCY;
 
@@ -1036,11 +1036,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 1.08;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

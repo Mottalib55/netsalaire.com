@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Combien de tranches compte l&#x27;IRPEF depuis la réforme ?",
+            "name": "Combien de tranches compte l'IRPEF depuis la réforme ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "La réforme de 2024, complétée par la loi de finances 2026, a ramené le barème de quatre à trois tranches : 23 % jusqu'à 28 000 EUR, 33 % de 28 001 à 50 000 EUR (35 % jusqu'en 2025) et 43 % au-delà. Les taux sont marginaux, c'est-à-dire que seule la fraction du revenu comprise dans une tranche subit le taux de cette tranche."
@@ -163,7 +163,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que le TFR et quand est-il versé ?",
+            "name": "Qu'est-ce que le TFR et quand est-il versé ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le trattamento di fine rapporto est une indemnité de fin de contrat que l'employeur met de côté chaque année, à hauteur d'environ un mois de salaire, et verse au départ du salarié, quel qu'en soit le motif. Il peut aussi être orienté vers un fonds de pension complémentaire, choix qui doit être exprimé à l'embauche."
@@ -980,7 +980,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('de-DE');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -992,7 +992,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(socialTax)) + CURRENCY;
 
@@ -1000,11 +1000,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 1.08;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que le Grundfreibetrag et à partir de quel revenu paie-t-on l&#x27;impôt ?",
+            "name": "Qu'est-ce que le Grundfreibetrag et à partir de quel revenu paie-t-on l'impôt ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le Grundfreibetrag est l'abattement de base de l'Einkommensteuer : en 2026, aucun impôt n'est dû sur les premiers 12 348 EUR de revenu annuel pour une personne seule, le double pour un couple imposé conjointement. Au-delà, le taux part de 14 % et progresse de façon continue, sans palier, jusqu'à 42 % à partir de 69 879 EUR."
@@ -147,7 +147,7 @@
         },
         {
             "@type": "Question",
-            "name": "Comment fonctionne l&#x27;Ehegattensplitting pour les couples mariés ?",
+            "name": "Comment fonctionne l'Ehegattensplitting pour les couples mariés ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Le splitting conjugal additionne les revenus des deux époux, les divise par deux, calcule l'impôt sur cette moitié puis le multiplie par deux. Le gain est nul quand les deux salaires sont identiques et peut dépasser 15 000 EUR par an lorsqu'un seul conjoint travaille. C'est le principal correctif familial du système allemand, qui ne connaît pas le quotient familial français."
@@ -960,7 +960,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('de-DE');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -977,7 +977,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(cappedSocialTax)) + CURRENCY;
 
@@ -985,11 +985,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 1.08;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';

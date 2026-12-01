@@ -139,7 +139,7 @@
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "Quelles sont les tranches de l&#x27;IPP en 2026 ?",
+            "name": "Quelles sont les tranches de l'IPP en 2026 ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "L'impôt des personnes physiques comporte quatre tranches marginales : 25 % jusqu'à 16 720 EUR, 40 % jusqu'à 29 510 EUR, 45 % jusqu'à 51 070 EUR et 50 % au-delà. Seule la part du revenu comprise dans chaque tranche subit le taux correspondant, et une quotité de base de 11 550 EUR reste exonérée."
@@ -163,7 +163,7 @@
         },
         {
             "@type": "Question",
-            "name": "Qu&#x27;est-ce que le quotient conjugal ?",
+            "name": "Qu'est-ce que le quotient conjugal ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Lorsqu'un conjoint n'a pas ou peu de revenus professionnels, l'administration lui attribue automatiquement jusqu'à 30 % des revenus de l'autre, dans la limite de 12 790 EUR. Cette part est alors imposée dans les tranches basses du barème, ce qui réduit l'impôt du ménage. Aucune démarche n'est nécessaire, le calcul est appliqué d'office."
@@ -171,7 +171,7 @@
         },
         {
             "@type": "Question",
-            "name": "L&#x27;épargne-pension réduit-elle vraiment l&#x27;impôt ?",
+            "name": "L'épargne-pension réduit-elle vraiment l'impôt ?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Oui, sous deux régimes au choix : un versement plafonné à 1 050 EUR par an ouvre droit à une réduction d'impôt de 30 %, soit 315 EUR, et un versement plafonné à 1 350 EUR à une réduction de 25 %, soit 337,50 EUR. Les fonds restent bloqués jusqu'à 60 ans, avec une taxation allégée à la sortie."
@@ -972,7 +972,7 @@
         }
 
         function formatNumber(num) {
-            return num.toLocaleString('de-DE');
+            return num.toLocaleString('fr-FR');
         }
 
         function calculate() {
@@ -984,7 +984,7 @@
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
-            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             document.getElementById('social-tax').textContent = formatNumber(Math.round(socialTax)) + CURRENCY;
 
@@ -992,11 +992,11 @@
             document.getElementById('net-monthly').textContent = formatNumber(Math.round(netIncome / 12)) + CURRENCY;
 
             document.getElementById('total-tax').textContent = formatNumber(Math.round(totalTax)) + CURRENCY;
-            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1).replace('.', ',') + '%' : '0%';
 
             // Currency conversions
             const toUsd = 1.08;
-            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString();
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * toUsd).toLocaleString('fr-FR');
 
             const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
             document.getElementById('tax-bar').style.width = taxPercent + '%';
