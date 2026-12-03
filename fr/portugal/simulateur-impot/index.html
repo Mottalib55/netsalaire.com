@@ -1038,7 +1038,7 @@
         const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
 
         document.getElementById('income-monthly').addEventListener('input', function() {
-            const monthly = parseFloat(this.value) || 0;
+            const monthly = parseNum(this.value) || 0;
             const annual = monthly * 12;
             document.getElementById('income-annual').value = Math.round(annual);
             document.getElementById('income-slider').value = Math.min(annual, 200000);
@@ -1046,7 +1046,7 @@
         });
 
         document.getElementById('income-annual').addEventListener('input', function() {
-            const annual = parseFloat(this.value) || 0;
+            const annual = parseNum(this.value) || 0;
             document.getElementById('income-monthly').value = Math.round(annual / 12);
             document.getElementById('income-slider').value = Math.min(annual, 200000);
             calculate();
