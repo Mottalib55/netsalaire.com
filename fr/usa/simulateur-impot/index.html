@@ -1127,6 +1127,7 @@ function calculateBracketTax(income, brackets) {
                 return isUsd ? '~$' + formatted : '~' + formatted + ' EUR';
             }
             document.getElementById('conv-gross-eur').textContent = formatConv(income * toEur, false);
+            document.getElementById('conv-gross-usd').textContent = formatConv(income * toUsd, true);
             document.getElementById('conv-social-eur').textContent = formatConv(fica * toEur, false);
             document.getElementById('conv-net-eur').textContent = formatConv(netIncome * toEur, false);
             document.getElementById('conv-monthly-eur').textContent = formatConv(netIncome / 12 * toEur, false);
