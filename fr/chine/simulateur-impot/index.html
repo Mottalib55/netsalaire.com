@@ -1163,16 +1163,22 @@ function calculateBracketTax(income, brackets) {
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value) || 0;
             const annual = monthly * 12;
-            document.getElementById('income-annual').value = Math.round(annual);
+            document.getElementById('income-annual').value = formatNum(annual);
             document.getElementById('income-slider').value = Math.min(annual, 1000000);
             calculate();
+        });
+        document.getElementById('income-monthly').addEventListener('blur', function() {
+            const v = parseNum(this.value); if (v > 0) this.value = formatNum(v);
         });
 
         document.getElementById('income-annual').addEventListener('input', function() {
             const annual = parseNum(this.value) || 0;
-            document.getElementById('income-monthly').value = Math.round(annual / 12);
+            document.getElementById('income-monthly').value = formatNum(Math.round(annual / 12));
             document.getElementById('income-slider').value = Math.min(annual, 1000000);
             calculate();
+        });
+        document.getElementById('income-annual').addEventListener('blur', function() {
+            const v = parseNum(this.value); if (v > 0) this.value = formatNum(v);
         });
 
         document.getElementById('income-slider').addEventListener('input', function() {
