@@ -16,8 +16,8 @@
  *    chômage salariale depuis le 1er octobre 2018. Taux Agirc-Arrco confirmés par
  *    reglementation.agirc-arrco.fr (« Cotisations au régime Agirc-Arrco en 2026 ») ;
  *  - plafond de la Sécurité sociale 2026 : 4 005 € par mois, 48 060 € par an (F2302) ;
- *  - SMIC : service-public.gouv.fr F2300 — 12,31 € brut de l'heure, 1 867,02 € brut par mois
- *    (35 h) depuis le 1er juin 2026, 1 477,93 € net indicatif ;
+ *  - SMIC : service-public.gouv.fr F2300 — 12,51 € brut de l'heure, 1 897,35 € brut par mois
+ *    (35 h) depuis le 1er décembre 2026 (décret 2026-1082), 1 501,94 € net indicatif (relevé le 2026-12-16) ;
  *  - impôt (exemples de la page seulement) : barème 2026 sur les revenus 2025, abattement de
  *    10 % (minimum 509 €, maximum 14 555 €), décote 897 € / 45,25 %, une part.
  */
@@ -26,8 +26,8 @@
 
     var P = {
         PSS_ANNUEL: 48060,
-        SMIC_HORAIRE: 12.31,
-        SMIC_MENSUEL_BRUT: 1867.02,
+        SMIC_HORAIRE: 12.51,
+        SMIC_MENSUEL_BRUT: 1897.35,
         VIEILLESSE_PLAFONNEE: 0.069,
         VIEILLESSE_DEPLAFONNEE: 0.004,
         AGIRC_ARRCO_T1: 0.0315,

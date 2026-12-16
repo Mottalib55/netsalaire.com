@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8509347331076245" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Analytics (chargé après interaction pour performance) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        function loadGA() {
+            if (window.gaLoaded) return;
+            window.gaLoaded = true;
+
+            var script = document.createElement('script');
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z328SB8DZ8';
+            script.async = true;
+            document.head.appendChild(script);
+
+            gtag('js', new Date());
+            gtag('config', 'G-Z328SB8DZ8');
+        }
+
+        // Charger GA après interaction utilisateur ou après 3s
+        ['scroll', 'click', 'touchstart', 'keydown'].forEach(function(evt) {
+            window.addEventListener(evt, loadGA, {once: true, passive: true});
+        });
+        setTimeout(loadGA, 3000);
+    </script>
+
+    <!-- Language Router (must be early for redirect) -->
+
+    <title>Gross to Net Morocco 2026 – CNSS, AMO and IR Calculator</title>
+    <meta name="description" content="Convert your Moroccan gross salary to net instantly. CNSS, AMO and progressive IR tax calculated automatically. Results in dirhams and euros. 2026 rates.">
+    <meta name="keywords" content="gross to net morocco, net salary morocco, CNSS, AMO, IR morocco, salary calculator morocco, social contributions morocco">
+    <link rel="canonical" href="https://netsalaire.com/en/morocco/gross-to-net/">
+    <link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/maroc/simulateur-salaire-brut-net/">
+    <link rel="alternate" hreflang="en" href="https://netsalaire.com/en/morocco/gross-to-net/">
+    <link rel="alternate" hreflang="x-default" href="https://netsalaire.com/fr/maroc/simulateur-salaire-brut-net/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Morocco Gross to Net Salary Calculator 2026 - Free">
+    <meta property="og:description" content="Calculate your net salary in Morocco. CNSS, AMO, IR included. Free calculator.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://netsalaire.com/en/morocco/gross-to-net/">
+    <meta property="og:image" content="https://netsalaire.com/assets/images/og-maroc-brut-net.png">
+    <meta property="og:image:alt" content="Gross to Net Morocco 2026 – CNSS, AMO and IR Calculator">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="NetSalaire">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Morocco Gross to Net Salary Calculator 2026">
+    <meta name="twitter:description" content="Calculate your net salary in Morocco. CNSS, AMO, IR included.">
+    <meta name="twitter:image" content="https://netsalaire.com/assets/images/og-maroc-brut-net.png">
+
+    <!-- Additional SEO -->
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link href="/assets/css/tailwind.min.css" rel="stylesheet">
+    <script defer src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NetSalaire",
+            "item": "https://netsalaire.com/fr/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Gross to Net Morocco 2026 – CNSS, AMO and IR Calculator",
+            "item": "https://netsalaire.com/en/morocco/gross-to-net/"
+        }
+    ]
+}
+    </script>
+
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Morocco Gross to Net Calculator",
+        "description": "Calculate your net salary from gross in Morocco with CNSS, AMO and IR. Free calculator.",
+        "url": "https://netsalaire.com/en/morocco/gross-to-net/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "MAD"
+        }
+    }
+    </script>
+
+    <style>
+        .input-salary {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            text-align: right;
+            transition: all 0.2s;
+        }
+        .input-salary:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .input-salary-net:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .salary-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        @media (min-width: 1024px) {
+            .chart-container {
+                position: sticky;
+                top: 100px;
+            }
+        }
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Radif Partners", "description": "Publisher of calculators and practical guides on personal finance. Publisher of NetSalaire, a platform of free tax calculators.", "url": "https://netsalaire.com/fr/a-propos/", "knowsAbout": ["personal income tax", "social security contributions", "gross and net salary", "income tax"], "foundingDate": "2025-01-01", "publishingPrinciples": "/fr/a-propos/#methodologie"}</script>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="author" content="Radif Partners">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Gross to Net Morocco 2026 – CNSS, AMO and IR Calculator",
+    "description": "Convert your Moroccan gross salary to net instantly. CNSS, AMO and progressive IR tax calculated automatically. Results in dirhams and euros. 2026 rates.",
+    "url": "https://netsalaire.com/en/morocco/gross-to-net/",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {
+        "@type": "Organization",
+        "name": "Radif Partners",
+        "url": "https://netsalaire.com/fr/a-propos/",
+        "foundingDate": "2025-01-01",
+        "publishingPrinciples": "/fr/a-propos/#methodologie",
+        "knowsAbout": [
+            "personal income tax",
+            "social security contributions",
+            "gross and net salary",
+            "income tax"
+        ]
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "NetSalaire",
+        "url": "https://netsalaire.com",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://netsalaire.com/assets/images/logo-512.png"
+        },
+        "foundingDate": "2025-01-01",
+        "publishingPrinciples": "/fr/a-propos/#methodologie"
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://netsalaire.com/en/morocco/gross-to-net/"
+    },
+    "inLanguage": "en"
+}
+    </script>
+    <style id="ns-ads">
+      .ns-ad { margin: 0 auto; max-width: 100%; text-align: center; }
+      .ns-ad__label { display: none; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #94a3b8; margin-bottom: .35rem; }
+      .ns-ad ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-height: 0 !important; overflow: hidden; }
+      .ns-ad:has(ins[data-ad-status="filled"]) { margin: 2rem auto; }
+      .ns-ad:has(ins[data-ad-status="filled"]) .ns-ad__label { display: block; }
+    </style>
+</head>
+<body style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="/fr/" class="flex items-center gap-2 group">
+                <img src="/logo.svg" width="32" height="32" alt="" class="w-8 h-8">
+                <span class="font-semibold tracking-tight text-slate-900">NetSalaire</span>
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <div class="relative group">
+                    <a href="/en/france/gross-to-net/" class="hover:text-slate-900 transition-colors flex items-center gap-1.5 py-2">
+                        <iconify-icon icon="circle-flags:fr" width="16"></iconify-icon> France
+                        <iconify-icon icon="lucide:chevron-down" width="14" class="text-slate-600 transition-transform group-hover:rotate-180"></iconify-icon>
+                    </a>
+                    <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-slate-200 rounded-lg shadow-lg py-2 min-w-[240px]">
+                            <div class="px-4 py-1 text-[10px] font-semibold text-slate-600 uppercase tracking-wider">Main tools</div>
+                            <a href="/en/france/income-tax/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:landmark" width="18" class="text-brand-700"></iconify-icon>
+                                Income Tax
+                            </a>
+                            <a href="/en/france/gross-to-net/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:calculator" width="18" class="text-brand-700"></iconify-icon>
+                                Gross to Net
+                            </a>
+                            <div class="border-t border-slate-100 my-2"></div>
+                            <div class="px-4 py-1 text-[10px] font-semibold text-slate-600 uppercase tracking-wider">Other calculators (in French)</div>
+                            <a href="/fr/france/simulateur-chomage-are/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:trending-down" width="18" class="text-brand-700"></iconify-icon>
+                                Unemployment (ARE)
+                            </a>
+                            <a href="/fr/france/simulateur-apl/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:home" width="18" class="text-brand-700"></iconify-icon>
+                                Housing aid (APL)
+                            </a>
+                            <a href="/fr/france/creche-tarifs/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:baby" width="18" class="text-brand-700"></iconify-icon>
+                                Daycare
+                            </a>
+                            <a href="/fr/france/simulateur-indemnite-kilometrique/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:car" width="18" class="text-brand-700"></iconify-icon>
+                                Mileage
+                            </a>
+                            <div class="border-t border-slate-100 my-2"></div>
+                            <a href="/fr/comparateur-salaire-france-maroc/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:git-compare" width="18" class="text-brand-700"></iconify-icon>
+                                Compare France vs Morocco (FR)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="/en/morocco/gross-to-net/" class="hover:text-slate-900 transition-colors flex items-center gap-1.5 py-2">
+                        <iconify-icon icon="circle-flags:ma" width="16"></iconify-icon> Morocco
+                        <iconify-icon icon="lucide:chevron-down" width="14" class="text-slate-600 transition-transform group-hover:rotate-180"></iconify-icon>
+                    </a>
+                    <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-slate-200 rounded-lg shadow-lg py-2 min-w-[240px]">
+                            <a href="/en/morocco/gross-to-net/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:calculator" width="18" class="text-brand-700"></iconify-icon>
+                                Gross to Net
+                            </a>
+                            <a href="/fr/maroc/simulateur-impot-revenu/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:landmark" width="18" class="text-brand-700"></iconify-icon>
+                                Income Tax (FR)
+                            </a>
+                            <a href="/fr/maroc/guide/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:book-open" width="18" class="text-brand-700"></iconify-icon>
+                                Tax guide (FR)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <button class="hover:text-slate-900 transition-colors flex items-center gap-1.5 py-2 text-sm font-medium text-slate-600">
+                        <iconify-icon icon="lucide:globe" width="16"></iconify-icon> International
+                        <iconify-icon icon="lucide:chevron-down" width="14" class="text-slate-600 transition-transform group-hover:rotate-180"></iconify-icon>
+                    </button>
+                    <div class="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-xl mega-country-container" style="width: 420px; max-height: 75vh; overflow-y: auto;">
+                            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mega-country-title">Europe</div>
+                            <div class="grid grid-cols-2 mega-country-grid" style="column-gap: 2rem; row-gap: 0.25rem;">
+                                <a href="/en/belgium/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:be" width="16"></iconify-icon> Belgium</a>
+                                <a href="/en/croatia/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:hr" width="16"></iconify-icon> Croatia</a>
+                                <a href="/fr/tchequie/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:cz" width="16"></iconify-icon> Czechia (FR)</a>
+                                <a href="/en/denmark/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:dk" width="16"></iconify-icon> Denmark</a>
+                                <a href="/en/finland/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:fi" width="16"></iconify-icon> Finland</a>
+                                <a href="/fr/allemagne/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:de" width="16"></iconify-icon> Germany (FR)</a>
+                                <a href="/en/greece/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:gr" width="16"></iconify-icon> Greece</a>
+                                <a href="/fr/irlande/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ie" width="16"></iconify-icon> Ireland (FR)</a>
+                                <a href="/en/italy/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:it" width="16"></iconify-icon> Italy</a>
+                                <a href="/fr/luxembourg/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:lu" width="16"></iconify-icon> Luxembourg (FR)</a>
+                                <a href="/fr/pays-bas/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:nl" width="16"></iconify-icon> Netherlands (FR)</a>
+                                <a href="/en/poland/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:pl" width="16"></iconify-icon> Poland</a>
+                                <a href="/en/portugal/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:pt" width="16"></iconify-icon> Portugal</a>
+                                <a href="/en/romania/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ro" width="16"></iconify-icon> Romania</a>
+                                <a href="/en/spain/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:es" width="16"></iconify-icon> Spain</a>
+                                <a href="/en/sweden/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:se" width="16"></iconify-icon> Sweden</a>
+                                <a href="/en/switzerland/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ch" width="16"></iconify-icon> Switzerland</a>
+                            </div>
+                            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mega-country-title">Americas</div>
+                            <div class="grid grid-cols-2 mega-country-grid" style="column-gap: 2rem; row-gap: 0.25rem;">
+                                <a href="/fr/usa/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:us" width="16"></iconify-icon> USA (FR)</a>
+                                <a href="/en/mexico/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:mx" width="16"></iconify-icon> Mexico</a>
+                                <a href="/en/brazil/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:br" width="16"></iconify-icon> Brazil</a>
+                                <a href="/es/chile/simulador-impuestos/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:cl" width="16"></iconify-icon> Chile</a>
+                                <a href="/es/peru/simulador-impuestos/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:pe" width="16"></iconify-icon> Peru</a>
+                            </div>
+                            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mega-country-title">Asia & Africa</div>
+                            <div class="grid grid-cols-2 mega-country-grid" style="column-gap: 2rem; row-gap: 0.25rem;">
+                                <a href="/en/china/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:cn" width="16"></iconify-icon> China</a>
+                                <a href="/en/japan/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:jp" width="16"></iconify-icon> Japan</a>
+                                <a href="/en/south-korea/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:kr" width="16"></iconify-icon> South Korea</a>
+                                <a href="/en/indonesia/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:id" width="16"></iconify-icon> Indonesia</a>
+                                <a href="/en/philippines/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ph" width="16"></iconify-icon> Philippines</a>
+                                <a href="/fr/thailande/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:th" width="16"></iconify-icon> Thailand (FR)</a>
+                                <a href="/en/egypt/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:eg" width="16"></iconify-icon> Egypt</a>
+                                <a href="/en/morocco/gross-to-net/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ma" width="16"></iconify-icon> Morocco</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="/fr/faq/" class="hover:text-slate-900 transition-colors">FAQ</a>
+                <a href="/fr/a-propos/" class="hover:text-slate-900 transition-colors">About</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/fr/#contact" class="hidden md:flex items-center gap-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 px-4 py-2 rounded-full transition-all">
+                    Contact
+                    <iconify-icon icon="lucide:arrow-right" width="14" stroke-width="1.5"></iconify-icon>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+        <div>
+            <div>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-3 text-sm font-semibold text-slate-900">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="circle-flags:fr" width="18"></iconify-icon> France
+                    </span>
+                    <iconify-icon icon="lucide:chevron-down" width="16" class="chevron-icon text-slate-600 transition-transform duration-200"></iconify-icon>
+                </button>
+                <div class="hidden pl-4 pb-3 space-y-1">
+                    <a href="/en/france/income-tax/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:landmark" width="16" class="text-brand-700"></iconify-icon> Income Tax
+                    </a>
+                    <a href="/en/france/gross-to-net/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:calculator" width="16" class="text-brand-700"></iconify-icon> Gross to Net
+                    </a>
+                    <a href="/fr/france/simulateur-chomage-are/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:trending-down" width="16" class="text-brand-700"></iconify-icon> Unemployment (ARE) (FR)
+                    </a>
+                    <a href="/fr/france/simulateur-apl/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:home" width="16" class="text-brand-700"></iconify-icon> Housing aid (APL) (FR)
+                    </a>
+                    <a href="/fr/france/creche-tarifs/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:baby" width="16" class="text-brand-700"></iconify-icon> Daycare (FR)
+                    </a>
+                    <a href="/fr/france/simulateur-indemnite-kilometrique/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:car" width="16" class="text-brand-700"></iconify-icon> Mileage (FR)
+                    </a>
+                    <a href="/fr/comparateur-salaire-france-maroc/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:git-compare" width="16" class="text-brand-700"></iconify-icon> Compare France vs Morocco (FR)
+                    </a>
+                </div>
+            </div>
+            <div>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-3 text-sm font-semibold text-slate-900 border-t border-slate-100">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="circle-flags:ma" width="18"></iconify-icon> Morocco
+                    </span>
+                    <iconify-icon icon="lucide:chevron-down" width="16" class="chevron-icon text-slate-600 transition-transform duration-200"></iconify-icon>
+                </button>
+                <div class="hidden pl-4 pb-3 space-y-1">
+                    <a href="/en/morocco/gross-to-net/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:calculator" width="16" class="text-brand-700"></iconify-icon> Gross to Net
+                    </a>
+                    <a href="/fr/maroc/simulateur-impot-revenu/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:landmark" width="16" class="text-brand-700"></iconify-icon> Income Tax (FR)
+                    </a>
+                    <a href="/fr/maroc/guide/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:book-open" width="16" class="text-brand-700"></iconify-icon> Tax guide (FR)
+                    </a>
+                </div>
+            </div>
+            <div>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-3 text-sm font-semibold text-slate-900 border-t border-slate-100">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:globe" width="18"></iconify-icon> International
+                    </span>
+                    <iconify-icon icon="lucide:chevron-down" width="16" class="chevron-icon text-slate-600 transition-transform duration-200"></iconify-icon>
+                </button>
+                <div class="hidden pb-3 space-y-3 px-1">
+                    <div><div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 px-1">Europe</div><div class="grid grid-cols-2 gap-0.5">
+                        <a href="/en/belgium/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:be" width="16"></iconify-icon> Belgium</a>
+                        <a href="/en/croatia/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:hr" width="16"></iconify-icon> Croatia</a>
+                        <a href="/fr/tchequie/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:cz" width="16"></iconify-icon> Czechia (FR)</a>
+                        <a href="/en/denmark/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:dk" width="16"></iconify-icon> Denmark</a>
+                        <a href="/en/finland/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:fi" width="16"></iconify-icon> Finland</a>
+                        <a href="/fr/allemagne/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:de" width="16"></iconify-icon> Germany (FR)</a>
+                        <a href="/en/greece/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:gr" width="16"></iconify-icon> Greece</a>
+                        <a href="/fr/irlande/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ie" width="16"></iconify-icon> Ireland (FR)</a>
+                        <a href="/en/italy/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:it" width="16"></iconify-icon> Italy</a>
+                        <a href="/fr/luxembourg/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:lu" width="16"></iconify-icon> Luxembourg (FR)</a>
+                        <a href="/fr/pays-bas/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:nl" width="16"></iconify-icon> Netherlands (FR)</a>
+                        <a href="/en/poland/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:pl" width="16"></iconify-icon> Poland</a>
+                        <a href="/en/portugal/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:pt" width="16"></iconify-icon> Portugal</a>
+                        <a href="/en/romania/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ro" width="16"></iconify-icon> Romania</a>
+                        <a href="/en/spain/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:es" width="16"></iconify-icon> Spain</a>
+                        <a href="/en/sweden/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:se" width="16"></iconify-icon> Sweden</a>
+                        <a href="/en/switzerland/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ch" width="16"></iconify-icon> Switzerland</a>
+                    </div></div>
+                    <div><div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 px-1">Americas</div><div class="grid grid-cols-2 gap-0.5">
+                        <a href="/fr/usa/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:us" width="16"></iconify-icon> USA (FR)</a>
+                        <a href="/en/mexico/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:mx" width="16"></iconify-icon> Mexico</a>
+                        <a href="/en/brazil/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:br" width="16"></iconify-icon> Brazil</a>
+                        <a href="/es/chile/simulador-impuestos/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:cl" width="16"></iconify-icon> Chile</a>
+                        <a href="/es/peru/simulador-impuestos/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:pe" width="16"></iconify-icon> Peru</a>
+                    </div></div>
+                    <div><div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 px-1">Asia & Africa</div><div class="grid grid-cols-2 gap-0.5">
+                        <a href="/en/china/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:cn" width="16"></iconify-icon> China</a>
+                        <a href="/en/japan/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:jp" width="16"></iconify-icon> Japan</a>
+                        <a href="/en/south-korea/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:kr" width="16"></iconify-icon> South Korea</a>
+                        <a href="/en/indonesia/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:id" width="16"></iconify-icon> Indonesia</a>
+                        <a href="/en/philippines/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ph" width="16"></iconify-icon> Philippines</a>
+                        <a href="/fr/thailande/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:th" width="16"></iconify-icon> Thailand (FR)</a>
+                        <a href="/en/egypt/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:eg" width="16"></iconify-icon> Egypt</a>
+                        <a href="/en/morocco/gross-to-net/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ma" width="16"></iconify-icon> Morocco</a>
+                    </div></div>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 space-y-1 pt-1">
+                <a href="/fr/faq/" class="flex items-center gap-2 py-3 text-sm font-semibold text-slate-900">
+                    <iconify-icon icon="lucide:help-circle" width="18"></iconify-icon> FAQ
+                </a>
+                <a href="/fr/#contact" class="flex items-center justify-center gap-2 text-sm font-medium bg-slate-900 text-white px-4 py-2.5 rounded-xl hover:bg-slate-800 transition-colors">
+                    Contact
+                    <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script src="/assets/js/mobile-menu.js" defer></script>
+
+    <main class="pt-24 pb-12 px-4">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Header -->
+            <header class="text-center mb-8">
+                <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                    🇲🇦 Morocco · 2026 Brackets
+                </span>
+                <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Gross ↔ Net Salary Calculator Morocco</h1>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-sm text-slate-500 mt-3">
+                    <span>By <span class="font-medium text-slate-700">NetSalaire</span></span>
+                    <span class="text-slate-300">&middot;</span>
+                    <time datetime="2026-01-15">Published Jan 15, 2026</time>
+                    <span class="text-slate-300">&middot;</span>
+                    <time datetime="2026-06-20">Updated Jun 20, 2026</time>
+                </div>
+                <p class="text-slate-500 text-sm">Instant bidirectional conversion with CNSS, AMO and IR</p>
+            </header>
+
+            <!-- Main Calculator Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+                    <!-- Left Column: Inputs -->
+                    <div class="lg:col-span-3 space-y-5">
+
+                        <!-- Gross Salary Row -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                                <span class="font-semibold text-slate-800">Gross Salary</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="salary-label">Annual (Dh)</label>
+                                    <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="180,000" value="180,000">
+                                    <div class="text-xs text-slate-400 text-right mt-1" id="brut-annuel-eur">≈ €16,667</div>
+                                </div>
+                                <div>
+                                    <label class="salary-label">Monthly (Dh)</label>
+                                    <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="15,000" value="15,000">
+                                    <div class="text-xs text-slate-400 text-right mt-1" id="brut-mensuel-eur">≈ €1,389</div>
+                                </div>
+                                <div>
+                                    <label class="salary-label">Hourly (Dh)</label>
+                                    <input type="text" inputmode="numeric" id="brut-horaire" class="input-salary" placeholder="86.54" value="86.54">
+                                    <div class="text-xs text-slate-400 text-right mt-1" id="brut-horaire-eur">≈ €8.01</div>
+                                </div>
+                            </div>
+                            <!-- Slider -->
+                            <div class="mt-3">
+                                <input type="range" id="brut-slider" min="36000" max="600000" step="6000" value="180000"
+                                       class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600 touch-pan-x"
+                                       style="-webkit-appearance: none; padding: 8px 0;">
+                                <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                    <span>3,000 Dh/mo</span>
+                                    <span>50,000 Dh/mo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Net Salary Row -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <span class="font-semibold text-slate-800">Net Salary</span>
+                                <span class="text-xs text-slate-400">(after income tax)</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="salary-label">Annual (Dh)</label>
+                                    <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="145,000">
+                                    <div class="text-xs text-slate-400 text-right mt-1" id="net-annuel-eur">≈ €13,426</div>
+                                </div>
+                                <div>
+                                    <label class="salary-label">Monthly (Dh)</label>
+                                    <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="12,083">
+                                    <div class="text-xs text-slate-400 text-right mt-1" id="net-mensuel-eur">≈ €1,119</div>
+                                </div>
+                                <div>
+                                    <label class="salary-label">Hourly (Dh)</label>
+                                    <input type="text" inputmode="numeric" id="net-horaire" class="input-salary input-salary-net" placeholder="69.71">
+                                    <div class="text-xs text-slate-400 text-right mt-1" id="net-horaire-eur">≈ €6.45</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="bg-slate-50 rounded-xl p-4 mt-2">
+                            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                                <!-- Marital Status -->
+                                <div class="flex-1">
+                                    <label class="block text-xs font-medium text-slate-500 mb-2">Marital Status</label>
+                                    <div class="flex bg-white rounded-lg p-1 border border-slate-200">
+                                        <button type="button" id="btn-celibataire" onclick="setSituation('celibataire')" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-emerald-500 text-white shadow-sm">
+                                            <iconify-icon icon="lucide:user" width="16"></iconify-icon>
+                                            <span>Single</span>
+                                        </button>
+                                        <button type="button" id="btn-marie" onclick="setSituation('marie')" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50">
+                                            <iconify-icon icon="lucide:users" width="16"></iconify-icon>
+                                            <span>Married</span>
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="situation" value="celibataire">
+                                </div>
+                                <!-- Dependent Children -->
+                                <div class="flex-1">
+                                    <label class="block text-xs font-medium text-slate-500 mb-2">Dependent Children</label>
+                                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-1.5 border border-slate-200">
+                                        <button type="button" onclick="changeEnfants(-1)" class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors">
+                                            <iconify-icon icon="lucide:minus" width="20"></iconify-icon>
+                                        </button>
+                                        <div class="flex items-center gap-2">
+                                            <iconify-icon icon="lucide:baby" width="18" class="text-emerald-500"></iconify-icon>
+                                            <span id="enfants-display" class="text-lg font-semibold text-slate-800 min-w-[24px] text-center">0</span>
+                                        </div>
+                                        <button type="button" onclick="changeEnfants(1)" class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors">
+                                            <iconify-icon icon="lucide:plus" width="20"></iconify-icon>
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="enfants" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Chart -->
+                    <div class="lg:col-span-2 flex items-start justify-center">
+                        <div class="chart-container">
+                            <canvas id="chart" width="280" height="280"></canvas>
+                            <div class="text-center mt-4">
+                                <div class="text-2xl font-bold text-slate-900" id="taux-net">83%</div>
+                                <div class="text-xs text-slate-500">of gross retained</div>
+                            </div>
+                            <!-- Legend -->
+                            <div class="flex flex-wrap justify-center gap-3 mt-4 text-xs">
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                                    <span class="text-slate-600">Net (<span id="legend-net">83%</span>)</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                    <span class="text-slate-600">Contributions (<span id="legend-cotis">7%</span>)</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <span class="text-slate-600">IR (<span id="legend-ir">10%</span>)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Details Breakdown -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8">
+                <h2 class="font-semibold text-slate-800 mb-4">Deductions Breakdown <span class="text-sm font-normal text-slate-400">(monthly)</span></h2>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">CNSS (4.48% capped)</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-400 rounded-full" id="bar-cnss" style="width: 30%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700 w-24 text-right" id="detail-cnss">-269 Dh</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">AMO (2.26%)</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-purple-400 rounded-full" id="bar-amo" style="width: 35%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700 w-24 text-right" id="detail-amo">-339 Dh</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">Professional Expenses (35% / 25%)</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-400 rounded-full" id="bar-fp" style="width: 100%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-emerald-600 w-24 text-right" id="detail-fp">-2,917 Dh</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">IR (Income Tax)</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-400 rounded-full" id="bar-ir" style="width: 50%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700 w-24 text-right" id="detail-ir">-1,500 Dh</span>
+                        </div>
+                    </div>
+                    <div id="row-abattement" class="flex items-center justify-between" style="display: none;">
+                        <span class="text-sm text-emerald-600">Family Allowance</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-400 rounded-full" id="bar-abat" style="width: 20%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-emerald-600 w-24 text-right" id="detail-abattement">+42 Dh</span>
+                        </div>
+                    </div>
+                    <div class="border-t pt-3 mt-3 flex items-center justify-between">
+                        <span class="font-semibold text-slate-800">Total Deductions</span>
+                        <span class="font-bold text-red-600" id="detail-total">-2,608 Dh</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <section class="mb-8">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">How does it work?</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
+                    <div class="prose prose-slate max-w-none text-sm text-slate-600">
+                        <p>Net salary in Morocco is calculated by deducting social contributions and income tax:</p>
+                        <ul class="mt-4 space-y-2">
+                            <li><strong>CNSS</strong>: 4.48% of gross, capped at 6,000 MAD/month</li>
+                            <li><strong>AMO</strong>: 2.26% of gross, no cap</li>
+                            <li><strong>Professional expenses</strong>: 35% of gross up to 78,000 MAD/year, 25% above (max 35,000 MAD/year)</li>
+                            <li><strong>IR</strong>: Progressive brackets from 0% to 37%</li>
+                            <li><strong>Family allowance</strong>: 500 MAD/year per dependent (max 3,000 MAD)</li>
+                        </ul>
+                        <p class="mt-4">The overall deduction rate varies by salary: the higher the salary, the higher the marginal IR rate.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEO Content Section -->
+            <section class="mb-8">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Understanding Gross to Net in Morocco</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
+                    <div class="prose prose-slate max-w-none text-sm text-slate-600 space-y-4">
+                        <p>In Morocco, converting <strong>gross salary to net salary</strong> involves several mandatory deductions. In 2026, a private sector employee sees approximately <strong>15 to 25%</strong> of their gross salary deducted depending on income level.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">Social Contributions in Morocco</h3>
+                        <p>The <strong>CNSS</strong> (National Social Security Fund) deducts 4.48% of gross salary, but this rate only applies up to a ceiling of 6,000 MAD per month. <strong>AMO</strong> (Mandatory Health Insurance) represents 2.26% with no ceiling.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">Income Tax (IR)</h3>
+                        <p>Morocco's IR uses <strong>progressive brackets</strong> ranging from 0% to 37%. Income below 40,000 MAD/year is exempt. Family allowances reduce tax by 500 MAD per dependent.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="mb-8">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Practical Examples</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                        <div class="text-center mb-3">
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded-full">SMIG 2026</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Gross monthly</span>
+                                <span class="font-medium">3,500 Dh</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Contributions</span>
+                                <span class="font-medium text-red-600">-236 Dh</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">IR</span>
+                                <span class="font-medium text-red-600">0 Dh</span>
+                            </div>
+                            <div class="border-t pt-2 flex justify-between">
+                                <span class="font-semibold">Net monthly</span>
+                                <span class="font-bold text-emerald-600">3,264 Dh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                        <div class="text-center mb-3">
+                            <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">Mid-level Manager</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Gross monthly</span>
+                                <span class="font-medium">15,000 Dh</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Contributions</span>
+                                <span class="font-medium text-red-600">-608 Dh</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">IR</span>
+                                <span class="font-medium text-red-600">-1,942 Dh</span>
+                            </div>
+                            <div class="border-t pt-2 flex justify-between">
+                                <span class="font-semibold">Net monthly</span>
+                                <span class="font-bold text-emerald-600">12,450 Dh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                        <div class="text-center mb-3">
+                            <span class="inline-block bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-0.5 rounded-full">Senior Manager</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Gross monthly</span>
+                                <span class="font-medium">40,000 Dh</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Contributions</span>
+                                <span class="font-medium text-red-600">-1,173 Dh</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">IR</span>
+                                <span class="font-medium text-red-600">-9,233 Dh</span>
+                            </div>
+                            <div class="border-t pt-2 flex justify-between">
+                                <span class="font-semibold">Net monthly</span>
+                                <span class="font-bold text-emerald-600">29,594 Dh</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IR Brackets Section -->
+            <section class="mb-8">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Morocco IR Brackets 2026</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold text-slate-700">Annual Income Range</th>
+                                <th class="px-4 py-3 text-center font-semibold text-slate-700">Rate</th>
+                                <th class="px-4 py-3 text-right font-semibold text-slate-700">Deduction</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-3">0 - 40,000 MAD</td>
+                                <td class="px-4 py-3 text-center font-medium text-emerald-600">0%</td>
+                                <td class="px-4 py-3 text-right">0 MAD</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">40,001 - 60,000 MAD</td>
+                                <td class="px-4 py-3 text-center font-medium">10%</td>
+                                <td class="px-4 py-3 text-right">4,000 MAD</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">60,001 - 80,000 MAD</td>
+                                <td class="px-4 py-3 text-center font-medium">20%</td>
+                                <td class="px-4 py-3 text-right">10,000 MAD</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">80,001 - 100,000 MAD</td>
+                                <td class="px-4 py-3 text-center font-medium">30%</td>
+                                <td class="px-4 py-3 text-right">18,000 MAD</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">100,001 - 180,000 MAD</td>
+                                <td class="px-4 py-3 text-center font-medium">34%</td>
+                                <td class="px-4 py-3 text-right">22,000 MAD</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">Over 180,000 MAD</td>
+                                <td class="px-4 py-3 text-center font-medium text-red-600">37%</td>
+                                <td class="px-4 py-3 text-right">27,400 MAD</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Detailed SEO Content Section -->
+            <section class="mb-8">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Complete Guide to Moroccan Salary Structure</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
+                    <div class="prose prose-slate max-w-none text-sm text-slate-600 space-y-4">
+                        <p>Understanding how gross salary is converted to net pay in Morocco requires knowledge of the country's social security system, income tax structure, and the various deductions that apply at each stage. The Moroccan payroll system is less complex than its French counterpart, but several important nuances can significantly affect your take-home pay.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">CNSS Contributions Explained</h3>
+                        <p>The <strong>CNSS (Caisse Nationale de Securite Sociale)</strong> is Morocco's primary social security institution, providing three categories of benefits to private-sector employees:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Short-term benefits</strong> -- Daily allowances for sickness and maternity leave, covering up to two-thirds of average daily salary for a limited duration.</li>
+                            <li><strong>Long-term benefits</strong> -- Old-age pension, disability pension, and survivors' pension. The retirement pension requires a minimum of 3,240 days (approximately 13 years) of contributions and is calculated at 50% of average salary (capped) plus 1% for each additional 216 days, up to a maximum of 70%.</li>
+                            <li><strong>Family allowances</strong> -- Monthly payments of 300 MAD per child for the first three children and 36 MAD for the next three, paid directly to the employee.</li>
+                        </ul>
+                        <p>The employee contribution rate is <strong>4.48% of gross salary</strong>, but crucially, this applies only up to a monthly ceiling of <strong>6,000 MAD</strong>. This means the maximum monthly CNSS employee deduction is 268.80 MAD, regardless of how high the salary goes. For high earners, CNSS represents a very small percentage of total deductions.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">AMO: Mandatory Health Insurance</h3>
+                        <p>The <strong>AMO (Assurance Maladie Obligatoire)</strong> was introduced in 2005 to provide comprehensive health coverage to all Moroccan employees. The employee contribution rate is <strong>2.26% of total gross salary</strong> with no ceiling, meaning it is calculated on the entire salary regardless of amount. AMO covers a wide range of medical expenses including consultations, hospitalizations, medications, and specialized treatments, with reimbursement rates varying by category of care.</p>
+                        <p>Unlike CNSS, the AMO contribution grows linearly with salary, making it the larger deduction for employees earning above approximately 12,000 MAD per month.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">The 35% / 25% Professional Expenses Deduction</h3>
+                        <p>Before calculating income tax, Moroccan law (General Tax Code, art. 59, as amended by the 2023 Finance Law) allows a <strong>flat-rate deduction for professional expenses</strong>: <strong>35%</strong> of gross taxable salary when it does not exceed 78,000 MAD a year, and <strong>25%</strong> above, capped at <strong>35,000 MAD per year</strong> (about 2,917 MAD per month). For most employees, this automatic deduction significantly reduces the tax base. Unlike in France, there is no option to claim actual expenses above this flat rate -- the flat-rate deduction is the only available method.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">IR Calculation: Step by Step</h3>
+                        <p>Morocco's income tax (Impot sur le Revenu, or IR) follows a progressive bracket system applied to annual taxable income after all deductions. The calculation process is:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Start with gross annual salary</li>
+                            <li>Subtract CNSS and AMO contributions</li>
+                            <li>Subtract the professional expenses deduction (35% of gross up to 78,000 MAD a year, 25% above, capped at 35,000 MAD)</li>
+                            <li>Apply the progressive IR brackets to the resulting taxable income</li>
+                            <li>Subtract the family allowance deduction (500 MAD per dependent per year, max 6 dependents = 3,000 MAD)</li>
+                        </ul>
+                        <p>The use of a <strong>deduction amount</strong> (somme a deduire) for each bracket simplifies the calculation. Rather than computing tax on each bracket separately, you apply the marginal rate to the full taxable income and subtract the cumulative deduction for that bracket.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">Tips for Expatriates Working in Morocco</h3>
+                        <p>If you are an international worker in Morocco, several aspects of the salary system deserve special attention:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Check whether your home country has a social security agreement with Morocco -- bilateral agreements with France, Spain, Belgium, and several other countries can prevent double contributions and preserve pension rights.</li>
+                            <li>The CNSS ceiling makes social contributions relatively light for high-earning expatriates, but consider supplementary health insurance, as AMO reimbursement rates may not meet expectations for those accustomed to European healthcare systems.</li>
+                            <li>Expatriate salary packages often include housing, schooling, and transportation allowances. These benefits may be subject to IR depending on how they are structured -- work with your employer's HR department to optimize the tax treatment.</li>
+                            <li>Morocco has tax treaties with over 50 countries that may provide relief from double taxation on salary income, dividends, and other income types.</li>
+                        </ul>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">Understanding SMIG and Minimum Wage</h3>
+                        <p>Morocco's minimum wage (SMIG - Salaire Minimum Interprofessionnel Garanti) is set by government decree and applies to all private-sector employees. The current SMIG is approximately 3,111 MAD per month for a standard 44-hour workweek in the industrial and commercial sectors, and a higher rate applies in the agricultural sector (SMAG). At this wage level, the employee is exempt from IR (income falling below the 40,000 MAD annual threshold), meaning the only deductions are CNSS and AMO, resulting in a net salary very close to gross. The SMIG has been increasing steadily in recent years as part of Morocco's social dialogue framework, with the government targeting regular adjustments to keep pace with inflation.</p>
+
+                        <h3 class="text-base font-semibold text-slate-800 mt-6">Bonuses and Variable Compensation</h3>
+                        <p>In Morocco, bonuses (primes) and variable compensation such as performance incentives, seniority bonuses (prime d'anciennete), and end-of-year bonuses are generally subject to the same CNSS, AMO, and IR deductions as base salary. The seniority bonus is particularly noteworthy because it is legally mandated: employees receive a bonus of 5% of salary after 2 years of service, increasing to 10% after 5 years, 15% after 12 years, 20% after 20 years, and 25% after 25 years. This mandatory bonus is calculated on base salary and is included in gross pay for all social contribution and tax calculations, which means it also increases the employee's CNSS and retirement entitlements over time.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sources Section -->
+            <section class="mb-8">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Official Sources</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                    <div class="grid md:grid-cols-2 gap-3 text-sm">
+                        <a href="https://www.tax.gov.ma" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+                            <span class="iconify text-emerald-600" data-icon="lucide:external-link" width="16"></span>
+                            <div>
+                                <div class="font-medium text-slate-800">General Tax Directorate</div>
+                                <div class="text-xs text-slate-500">tax.gov.ma</div>
+                            </div>
+                        </a>
+                        <a href="https://www.cnss.ma" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+                            <span class="iconify text-emerald-600" data-icon="lucide:external-link" width="16"></span>
+                            <div>
+                                <div class="font-medium text-slate-800">CNSS</div>
+                                <div class="text-xs text-slate-500">cnss.ma</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/favicon.svg" alt="NetSalaire" class="w-6 h-6">
+                        <span class="font-semibold text-slate-900">NetSalaire</span>
+                    </div>
+                    <p class="text-sm text-slate-600">Free tax calculators. 2026 rates.</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-3 text-sm">France</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="/en/france/income-tax/" class="hover:text-slate-900 transition-colors">Income Tax</a></li>
+                        <li><a href="/en/france/gross-to-net/" class="hover:text-slate-900 transition-colors">Gross to Net</a></li>
+                        <li><a href="/fr/france/simulateur-chomage-are/" class="hover:text-slate-900 transition-colors">Unemployment (ARE) (FR)</a></li>
+                        <li><a href="/fr/france/simulateur-apl/" class="hover:text-slate-900 transition-colors">Housing aid (APL) (FR)</a></li>
+                        <li><a href="/fr/france/creche-tarifs/" class="hover:text-slate-900 transition-colors">Daycare (FR)</a></li>
+                        <li><a href="/fr/france/simulateur-indemnite-kilometrique/" class="hover:text-slate-900 transition-colors">Mileage (FR)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-3 text-sm">Morocco</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="/en/morocco/gross-to-net/" class="hover:text-slate-900 transition-colors">Gross to Net</a></li>
+                        <li><a href="/fr/maroc/simulateur-impot-revenu/" class="hover:text-slate-900 transition-colors">Income Tax (FR)</a></li>
+                        <li><a href="/fr/maroc/guide/" class="hover:text-slate-900 transition-colors">Tax guide (FR)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-3 text-sm">Information</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="/fr/comparateur-salaire-france-maroc/" class="hover:text-slate-900 transition-colors">Compare France vs Morocco (FR)</a></li>
+                        <li><a href="/fr/faq/" class="hover:text-slate-900 transition-colors">FAQ (FR)</a></li>
+                        <li><a href="/fr/a-propos/" class="hover:text-slate-900 transition-colors">About (FR)</a></li>
+                        <li><a href="/fr/mentions-legales/" class="hover:text-slate-900 transition-colors">Legal notice (FR)</a></li>
+                        <li><a href="/fr/politique-confidentialite/" class="hover:text-slate-900 transition-colors">Privacy (FR)</a></li>
+                        <li><a href="/fr/widget/" class="hover:text-slate-900 transition-colors">Widget (FR)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 pt-6 mt-2 border-t border-slate-200">
+                <div>
+                    <p class="font-semibold text-slate-900 mb-2 text-sm">Europe</p>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li><a href="/en/belgium/income-tax/" class="hover:text-slate-900 transition-colors">Belgium</a></li>
+                        <li><a href="/en/croatia/income-tax/" class="hover:text-slate-900 transition-colors">Croatia</a></li>
+                        <li><a href="/fr/tchequie/simulateur-impot/" class="hover:text-slate-900 transition-colors">Czechia (FR)</a></li>
+                        <li><a href="/en/denmark/income-tax/" class="hover:text-slate-900 transition-colors">Denmark</a></li>
+                        <li><a href="/en/finland/income-tax/" class="hover:text-slate-900 transition-colors">Finland</a></li>
+                        <li><a href="/fr/allemagne/simulateur-impot/" class="hover:text-slate-900 transition-colors">Germany (FR)</a></li>
+                        <li><a href="/en/greece/income-tax/" class="hover:text-slate-900 transition-colors">Greece</a></li>
+                        <li><a href="/fr/irlande/simulateur-impot/" class="hover:text-slate-900 transition-colors">Ireland (FR)</a></li>
+                        <li><a href="/en/italy/income-tax/" class="hover:text-slate-900 transition-colors">Italy</a></li>
+                        <li><a href="/fr/luxembourg/simulateur-impot/" class="hover:text-slate-900 transition-colors">Luxembourg (FR)</a></li>
+                        <li><a href="/fr/pays-bas/simulateur-impot/" class="hover:text-slate-900 transition-colors">Netherlands (FR)</a></li>
+                        <li><a href="/en/poland/income-tax/" class="hover:text-slate-900 transition-colors">Poland</a></li>
+                        <li><a href="/en/portugal/income-tax/" class="hover:text-slate-900 transition-colors">Portugal</a></li>
+                        <li><a href="/en/romania/income-tax/" class="hover:text-slate-900 transition-colors">Romania</a></li>
+                        <li><a href="/en/spain/income-tax/" class="hover:text-slate-900 transition-colors">Spain</a></li>
+                        <li><a href="/en/sweden/income-tax/" class="hover:text-slate-900 transition-colors">Sweden</a></li>
+                        <li><a href="/en/switzerland/income-tax/" class="hover:text-slate-900 transition-colors">Switzerland</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-2 text-sm">Americas</p>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li><a href="/fr/usa/simulateur-impot/" class="hover:text-slate-900 transition-colors">USA (FR)</a></li>
+                        <li><a href="/en/mexico/income-tax/" class="hover:text-slate-900 transition-colors">Mexico</a></li>
+                        <li><a href="/en/brazil/income-tax/" class="hover:text-slate-900 transition-colors">Brazil</a></li>
+                        <li><a href="/es/chile/simulador-impuestos/" class="hover:text-slate-900 transition-colors">Chile</a></li>
+                        <li><a href="/es/peru/simulador-impuestos/" class="hover:text-slate-900 transition-colors">Peru</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-2 text-sm">Asia & Africa</p>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li><a href="/en/china/income-tax/" class="hover:text-slate-900 transition-colors">China</a></li>
+                        <li><a href="/en/japan/income-tax/" class="hover:text-slate-900 transition-colors">Japan</a></li>
+                        <li><a href="/en/south-korea/income-tax/" class="hover:text-slate-900 transition-colors">South Korea</a></li>
+                        <li><a href="/en/indonesia/income-tax/" class="hover:text-slate-900 transition-colors">Indonesia</a></li>
+                        <li><a href="/en/philippines/income-tax/" class="hover:text-slate-900 transition-colors">Philippines</a></li>
+                        <li><a href="/fr/thailande/simulateur-impot/" class="hover:text-slate-900 transition-colors">Thailand (FR)</a></li>
+                        <li><a href="/en/egypt/income-tax/" class="hover:text-slate-900 transition-colors">Egypt</a></li>
+                        <li><a href="/en/morocco/gross-to-net/" class="hover:text-slate-900 transition-colors">Morocco</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-600">&copy; 2026 NetSalaire.com, created by Radif Partners</p>
+            </div>
+        </div>
+      <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Indicative estimate: this site does not replace a decision by the tax authorities or advice from a professional.</p><p>Updated on <time datetime="2026-12-16">16 December 2026</time> · <a href="/fr/a-propos/#methodologie">Calculation method</a> · Published by <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
+    </footer>
+
+    <script>
+        // === CONFIGURATION ===
+        const CNSS_RATE = 0.0448;
+        const CNSS_CAP = 6000; // MAD/month
+        const AMO_RATE = 0.0226;
+        // Professional expenses (CGI art. 59): 35% up to MAD 78,000 gross a year, 25% above, capped at MAD 35,000
+        const FP_RATE_LOW = 0.35;
+        const FP_RATE_HIGH = 0.25;
+        const FP_THRESHOLD = 78000;
+        const FP_CAP_ANNUAL = 35000; // MAD/year
+        const FAMILY_DEDUCTION = 500; // MAD/year per dependent
+        const FAMILY_DEDUCTION_CAP = 3000; // MAD/year max
+        const WEEKS_PER_YEAR = 52;
+        const MONTHS_PER_YEAR = 12;
+        const HOURS_PER_WEEK = 44; // Morocco standard
+        const MAD_TO_EUR = 0.0926; // 1 MAD ≈ 0.0926 EUR (approximate rate)
+
+        const IR_BRACKETS = [
+            { limit: 40000, rate: 0, deduct: 0 },
+            { limit: 60000, rate: 0.10, deduct: 4000 },
+            { limit: 80000, rate: 0.20, deduct: 10000 },
+            { limit: 100000, rate: 0.30, deduct: 18000 },
+            { limit: 180000, rate: 0.34, deduct: 22000 },
+            { limit: Infinity, rate: 0.37, deduct: 27400 }
+        ];
+
+        // === DOM ELEMENTS ===
+        const brutAnnuel = document.getElementById('brut-annuel');
+        const brutMensuel = document.getElementById('brut-mensuel');
+        const brutHoraire = document.getElementById('brut-horaire');
+        const brutSlider = document.getElementById('brut-slider');
+        const netAnnuel = document.getElementById('net-annuel');
+        const netMensuel = document.getElementById('net-mensuel');
+        const netHoraire = document.getElementById('net-horaire');
+        const situationSelect = document.getElementById('situation');
+        const enfantsSelect = document.getElementById('enfants');
+
+        // === SITUATION & CHILDREN CONTROLS ===
+        function setSituation(value) {
+            situationSelect.value = value;
+            const btnCelibataire = document.getElementById('btn-celibataire');
+            const btnMarie = document.getElementById('btn-marie');
+
+            if (value === 'celibataire') {
+                btnCelibataire.className = 'flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-emerald-500 text-white shadow-sm';
+                btnMarie.className = 'flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50';
+            } else {
+                btnMarie.className = 'flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-emerald-500 text-white shadow-sm';
+                btnCelibataire.className = 'flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50';
+            }
+            updateFromBrutMensuel();
+        }
+
+        function changeEnfants(delta) {
+            let current = parseInt(enfantsSelect.value) || 0;
+            current = Math.max(0, Math.min(6, current + delta));
+            enfantsSelect.value = current;
+            document.getElementById('enfants-display').textContent = current === 6 ? '6+' : current;
+            updateFromBrutMensuel();
+        }
+
+        // === UTILITIES ===
+        const formatNumber = (num) => Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const formatDecimal = (num) => num.toFixed(2);
+        const parseNumber = (str) => parseFloat(str.replace(/,/g, '').replace(/\s/g, '')) || 0;
+
+        // === STATE ===
+        let isUpdating = false;
+
+        // === CALCULATIONS ===
+        function getHoursPerYear() {
+            return HOURS_PER_WEEK * WEEKS_PER_YEAR;
+        }
+
+        function getDependents() {
+            const enfants = parseInt(enfantsSelect.value) || 0;
+            const conjoint = situationSelect.value === 'marie' ? 1 : 0;
+            return conjoint + enfants;
+        }
+
+        function calculateNetFromBrut(brutAnnuelVal) {
+            // CNSS (capped monthly)
+            const brutMois = brutAnnuelVal / 12;
+            const cnssBaseMois = Math.min(brutMois, CNSS_CAP);
+            const cnssMois = cnssBaseMois * CNSS_RATE;
+            const cnssAnnuel = cnssMois * 12;
+
+            // AMO (no cap)
+            const amoAnnuel = brutAnnuelVal * AMO_RATE;
+
+            // Net social
+            const netSocialAnnuel = brutAnnuelVal - cnssAnnuel - amoAnnuel;
+
+            // Professional expenses (35% / 25% of gross, capped)
+            const fpAnnuel = Math.min(brutAnnuelVal * (brutAnnuelVal <= FP_THRESHOLD ? FP_RATE_LOW : FP_RATE_HIGH), FP_CAP_ANNUAL);
+
+            // Taxable income
+            const netImposableAnnuel = netSocialAnnuel - fpAnnuel;
+
+            // IR calculation
+            let irAnnuel = 0;
+            for (const bracket of IR_BRACKETS) {
+                if (netImposableAnnuel <= bracket.limit) {
+                    irAnnuel = netImposableAnnuel * bracket.rate - bracket.deduct;
+                    break;
+                }
+            }
+            if (irAnnuel < 0) irAnnuel = 0;
+
+            // Family deduction
+            const dependents = getDependents();
+            const abattementAnnuel = Math.min(dependents * FAMILY_DEDUCTION, FAMILY_DEDUCTION_CAP);
+            irAnnuel = Math.max(0, irAnnuel - abattementAnnuel);
+
+            // Net final
+            const netAnnuelVal = brutAnnuelVal - cnssAnnuel - amoAnnuel - irAnnuel;
+
+            return {
+                brut: brutAnnuelVal,
+                cnss: cnssAnnuel,
+                amo: amoAnnuel,
+                fp: fpAnnuel,
+                ir: irAnnuel,
+                abattement: abattementAnnuel,
+                net: netAnnuelVal
+            };
+        }
+
+        function calculateBrutFromNet(targetNetAnnuel) {
+            // Binary search to find brut that gives target net
+            let low = targetNetAnnuel;
+            let high = targetNetAnnuel * 2;
+            let iterations = 0;
+
+            while (high - low > 1 && iterations < 50) {
+                const mid = (low + high) / 2;
+                const result = calculateNetFromBrut(mid);
+
+                if (result.net < targetNetAnnuel) {
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+                iterations++;
+            }
+
+            return (low + high) / 2;
+        }
+
+        // === UPDATE FUNCTIONS ===
+        function updateFromSlider() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const brutAn = parseInt(brutSlider.value);
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutMois = brutAn / MONTHS_PER_YEAR;
+            const brutH = brutAn / getHoursPerYear();
+            const netMois = result.net / MONTHS_PER_YEAR;
+            const netH = result.net / getHoursPerYear();
+
+            brutAnnuel.value = formatNumber(brutAn);
+            brutMensuel.value = formatNumber(brutMois);
+            brutHoraire.value = formatDecimal(brutH);
+            netAnnuel.value = formatNumber(result.net);
+            netMensuel.value = formatNumber(netMois);
+            netHoraire.value = formatDecimal(netH);
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        function updateFromBrutAnnuel() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const brutAn = parseNumber(brutAnnuel.value);
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutMois = brutAn / MONTHS_PER_YEAR;
+            const brutH = brutAn / getHoursPerYear();
+            const netMois = result.net / MONTHS_PER_YEAR;
+            const netH = result.net / getHoursPerYear();
+
+            brutMensuel.value = formatNumber(brutMois);
+            brutHoraire.value = formatDecimal(brutH);
+            netAnnuel.value = formatNumber(result.net);
+            netMensuel.value = formatNumber(netMois);
+            netHoraire.value = formatDecimal(netH);
+            brutSlider.value = Math.min(600000, Math.max(36000, brutAn));
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        function updateFromBrutMensuel() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const brutMois = parseNumber(brutMensuel.value);
+            const brutAn = brutMois * MONTHS_PER_YEAR;
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutH = brutAn / getHoursPerYear();
+            const netMois = result.net / MONTHS_PER_YEAR;
+            const netH = result.net / getHoursPerYear();
+
+            brutAnnuel.value = formatNumber(brutAn);
+            brutHoraire.value = formatDecimal(brutH);
+            netAnnuel.value = formatNumber(result.net);
+            netMensuel.value = formatNumber(netMois);
+            netHoraire.value = formatDecimal(netH);
+            brutSlider.value = Math.min(600000, Math.max(36000, brutAn));
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        function updateFromBrutHoraire() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const brutH = parseNumber(brutHoraire.value);
+            const brutAn = brutH * getHoursPerYear();
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutMois = brutAn / MONTHS_PER_YEAR;
+            const netMois = result.net / MONTHS_PER_YEAR;
+            const netH = result.net / getHoursPerYear();
+
+            brutAnnuel.value = formatNumber(brutAn);
+            brutMensuel.value = formatNumber(brutMois);
+            netAnnuel.value = formatNumber(result.net);
+            netMensuel.value = formatNumber(netMois);
+            netHoraire.value = formatDecimal(netH);
+            brutSlider.value = Math.min(600000, Math.max(36000, brutAn));
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        function updateFromNetAnnuel() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const netAn = parseNumber(netAnnuel.value);
+            const brutAn = calculateBrutFromNet(netAn);
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutMois = brutAn / MONTHS_PER_YEAR;
+            const brutH = brutAn / getHoursPerYear();
+            const netMois = result.net / MONTHS_PER_YEAR;
+            const netH = result.net / getHoursPerYear();
+
+            brutAnnuel.value = formatNumber(brutAn);
+            brutMensuel.value = formatNumber(brutMois);
+            brutHoraire.value = formatDecimal(brutH);
+            netMensuel.value = formatNumber(netMois);
+            netHoraire.value = formatDecimal(netH);
+            brutSlider.value = Math.min(600000, Math.max(36000, brutAn));
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        function updateFromNetMensuel() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const netMois = parseNumber(netMensuel.value);
+            const netAn = netMois * MONTHS_PER_YEAR;
+            const brutAn = calculateBrutFromNet(netAn);
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutMois = brutAn / MONTHS_PER_YEAR;
+            const brutH = brutAn / getHoursPerYear();
+            const netH = result.net / getHoursPerYear();
+
+            brutAnnuel.value = formatNumber(brutAn);
+            brutMensuel.value = formatNumber(brutMois);
+            brutHoraire.value = formatDecimal(brutH);
+            netAnnuel.value = formatNumber(result.net);
+            netHoraire.value = formatDecimal(netH);
+            brutSlider.value = Math.min(600000, Math.max(36000, brutAn));
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        function updateFromNetHoraire() {
+            if (isUpdating) return;
+            isUpdating = true;
+
+            const netH = parseNumber(netHoraire.value);
+            const netAn = netH * getHoursPerYear();
+            const brutAn = calculateBrutFromNet(netAn);
+            const result = calculateNetFromBrut(brutAn);
+
+            const brutMois = brutAn / MONTHS_PER_YEAR;
+            const brutH = brutAn / getHoursPerYear();
+            const netMois = result.net / MONTHS_PER_YEAR;
+
+            brutAnnuel.value = formatNumber(brutAn);
+            brutMensuel.value = formatNumber(brutMois);
+            brutHoraire.value = formatDecimal(brutH);
+            netAnnuel.value = formatNumber(result.net);
+            netMensuel.value = formatNumber(netMois);
+            brutSlider.value = Math.min(600000, Math.max(36000, brutAn));
+
+            updateUI(result);
+            isUpdating = false;
+        }
+
+        // === UI UPDATE ===
+        function updateEuroDisplays(result) {
+            const brutAn = result.brut;
+            const brutMois = brutAn / 12;
+            const brutH = brutAn / getHoursPerYear();
+            const netAn = result.net;
+            const netMois = netAn / 12;
+            const netH = netAn / getHoursPerYear();
+
+            // Convert to EUR and display
+            document.getElementById('brut-annuel-eur').textContent = '≈ €' + formatNumber(brutAn * MAD_TO_EUR);
+            document.getElementById('brut-mensuel-eur').textContent = '≈ €' + formatNumber(brutMois * MAD_TO_EUR);
+            document.getElementById('brut-horaire-eur').textContent = '≈ €' + formatDecimal(brutH * MAD_TO_EUR);
+            document.getElementById('net-annuel-eur').textContent = '≈ €' + formatNumber(netAn * MAD_TO_EUR);
+            document.getElementById('net-mensuel-eur').textContent = '≈ €' + formatNumber(netMois * MAD_TO_EUR);
+            document.getElementById('net-horaire-eur').textContent = '≈ €' + formatDecimal(netH * MAD_TO_EUR);
+        }
+
+        function updateUI(result) {
+            const brutMois = result.brut / 12;
+            const cnssMois = result.cnss / 12;
+            const amoMois = result.amo / 12;
+            const irMois = result.ir / 12;
+            const fpMois = result.fp / 12;
+            const abatMois = result.abattement / 12;
+            const totalMois = cnssMois + amoMois + irMois;
+
+            // Update Euro displays
+            updateEuroDisplays(result);
+
+            // Details
+            document.getElementById('detail-cnss').textContent = '-' + formatNumber(cnssMois) + ' Dh';
+            document.getElementById('detail-amo').textContent = '-' + formatNumber(amoMois) + ' Dh';
+            document.getElementById('detail-fp').textContent = '-' + formatNumber(fpMois) + ' Dh';
+            document.getElementById('detail-ir').textContent = '-' + formatNumber(irMois) + ' Dh';
+            document.getElementById('detail-total').textContent = '-' + formatNumber(totalMois) + ' Dh';
+
+            // Abattement row
+            const abatRow = document.getElementById('row-abattement');
+            if (result.abattement > 0) {
+                abatRow.style.display = 'flex';
+                document.getElementById('detail-abattement').textContent = '+' + formatNumber(abatMois) + ' Dh';
+            } else {
+                abatRow.style.display = 'none';
+            }
+
+            // Progress bars
+            const maxBar = Math.max(cnssMois, amoMois, irMois, fpMois) || 1;
+            document.getElementById('bar-cnss').style.width = (cnssMois / maxBar * 100) + '%';
+            document.getElementById('bar-amo').style.width = (amoMois / maxBar * 100) + '%';
+            document.getElementById('bar-fp').style.width = (fpMois / maxBar * 100) + '%';
+            document.getElementById('bar-ir').style.width = (irMois / maxBar * 100) + '%';
+
+            // Chart percentages
+            const netRate = result.net / result.brut;
+            const cotisRate = (result.cnss + result.amo) / result.brut;
+            const irRate = result.ir / result.brut;
+
+            document.getElementById('taux-net').textContent = Math.round(netRate * 100) + '%';
+            document.getElementById('legend-net').textContent = Math.round(netRate * 100) + '%';
+            document.getElementById('legend-cotis').textContent = Math.round(cotisRate * 100) + '%';
+            document.getElementById('legend-ir').textContent = Math.round(irRate * 100) + '%';
+
+            drawChart(netRate, cotisRate, irRate);
+        }
+
+        // === CHART ===
+        function drawChart(netRate, cotisRate, irRate) {
+            const canvas = document.getElementById('chart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            // Handle high-DPI displays
+            const dpr = window.devicePixelRatio || 1;
+            const displaySize = 280;
+
+            // Set actual canvas size in memory (scaled for DPI)
+            canvas.width = displaySize * dpr;
+            canvas.height = displaySize * dpr;
+
+            // Scale canvas CSS size
+            canvas.style.width = displaySize + 'px';
+            canvas.style.height = displaySize + 'px';
+
+            // Reset and scale context to match DPI
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const size = displaySize;
+            const center = size / 2;
+            const radius = size / 2 - 20;
+            const innerRadius = radius * 0.6;
+
+            ctx.clearRect(0, 0, size, size);
+
+            let startAngle = -Math.PI / 2;
+
+            // Net portion (green)
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            ctx.arc(center, center, radius, startAngle, startAngle + netRate * Math.PI * 2);
+            ctx.closePath();
+            ctx.fillStyle = '#10b981';
+            ctx.fill();
+            startAngle += netRate * Math.PI * 2;
+
+            // Contributions portion (amber)
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            ctx.arc(center, center, radius, startAngle, startAngle + cotisRate * Math.PI * 2);
+            ctx.closePath();
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+            startAngle += cotisRate * Math.PI * 2;
+
+            // IR portion (red)
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            ctx.arc(center, center, radius, startAngle, startAngle + irRate * Math.PI * 2);
+            ctx.closePath();
+            ctx.fillStyle = '#f87171';
+            ctx.fill();
+
+            // Inner circle (donut hole)
+            ctx.beginPath();
+            ctx.arc(center, center, innerRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+        }
+
+        // === EVENT LISTENERS ===
+        brutAnnuel.addEventListener('input', (e) => {
+            e.target.value = formatInputNumber(e.target.value);
+            updateFromBrutAnnuel();
+        });
+
+        brutMensuel.addEventListener('input', (e) => {
+            e.target.value = formatInputNumber(e.target.value);
+            updateFromBrutMensuel();
+        });
+
+        brutHoraire.addEventListener('input', (e) => {
+            e.target.value = formatInputDecimal(e.target.value);
+            updateFromBrutHoraire();
+        });
+
+        netAnnuel.addEventListener('input', (e) => {
+            e.target.value = formatInputNumber(e.target.value);
+            updateFromNetAnnuel();
+        });
+
+        netMensuel.addEventListener('input', (e) => {
+            e.target.value = formatInputNumber(e.target.value);
+            updateFromNetMensuel();
+        });
+
+        netHoraire.addEventListener('input', (e) => {
+            e.target.value = formatInputDecimal(e.target.value);
+            updateFromNetHoraire();
+        });
+
+        // Situation and children managed by setSituation() and changeEnfants()
+
+        brutSlider.addEventListener('input', () => {
+            updateFromSlider();
+        });
+
+        function formatInputNumber(val) {
+            const clean = val.replace(/,/g, '').replace(/[^\d]/g, '');
+            return clean ? clean.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+        }
+
+        function formatInputDecimal(val) {
+            return val.replace(/[^\d.]/g, '');
+        }
+
+        // === INIT ===
+        updateFromBrutMensuel();
+    </script>
+
+<!-- Microsoft Clarity -->
+<script>
+setTimeout(function(){
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;
+    t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t,y);
+  })(window,document,"clarity","script","xm1npi7l98");
+},3000);
+</script>
+</body>
+</html>

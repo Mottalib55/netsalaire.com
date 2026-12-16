@@ -6,6 +6,8 @@ module.exports = {
     "./index.html",
     "./404.html",
     "./fr/**/*.html",
+    "./en/**/*.html",
+    "./es/**/*.html",
     "./admin/**/*.html",
     "./assets/js/**/*.js"
   ],

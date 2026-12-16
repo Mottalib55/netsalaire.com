@@ -4,7 +4,7 @@
  * (RECETTE §17.4 et §22). Lancement : npm test.
  *
  * Cas chiffrés (sources relevées le 2026-10-31) :
- *  - SMIC 1 867,02 € brut → 1 477,93 € net : service-public.gouv.fr F2300 (net indicatif) ;
+ *  - SMIC 1 897,35 € brut → 1 501,94 € net : service-public.gouv.fr F2300 (net indicatif, 1er décembre 2026) ;
  *  - taux salariaux 2026 : service-public.gouv.fr F2302 ; 2 500 € brut non-cadre →
  *    2 500 × (1 − 11,31 % − 9,70 % × 98,25 %) = 1 978,99 € ; même résultat que salairebrutonet.com ;
  *  - 5 000 € brut : tranche 2 (8,64 % + 1,08 %) et CET 0,14 % au-delà de 4 005 €.
@@ -24,7 +24,7 @@ const proche = (a, b, tol = 0.005) => Math.abs(a - b) < tol;
 
 // 1. Moteur
 const CAS = [
-  [1867.02, 'noncadre', 1477.93],
+  [1897.35, 'noncadre', 1501.94],
   [2500, 'noncadre', 1978.99],
   [2500, 'cadre', 1978.39],
   [3000, 'noncadre', 2374.79],
@@ -37,7 +37,7 @@ for (const [brut, statut, attendu] of CAS) {
   verifier(proche(net, attendu), `moteur : ${brut} € ${statut} → ${net.toFixed(2)} (attendu ${attendu})`);
 }
 verifier(proche(M.netVersBrut(1978.99 * 12, 'noncadre') / 12, 2500, 0.01), 'moteur : net → brut ne retrouve pas 2 500 €');
-verifier(M.P.SMIC_MENSUEL_BRUT === 1867.02, 'paramètres : SMIC mensuel brut différent de 1 867,02 €');
+verifier(M.P.SMIC_MENSUEL_BRUT === 1897.35, 'paramètres : SMIC mensuel brut différent de 1 897,35 €');
 // Impôt d'une personne seule (exemples de la page) : 2 500 € brut → 66 €/mois (même résultat que salairebrutonet.com)
 verifier(Math.round(M.impotAnnuelUnePart(30000, 'noncadre') / 12) === 66, 'impôt : 2 500 € brut non-cadre devrait donner 66 €/mois');
 
@@ -46,12 +46,12 @@ const page = readFileSync(join(racine, 'fr/france/simulateur-salaire-brut-net/in
 const arr = (x) => Math.round(x).toLocaleString('fr-FR').replace(/ | /g, ' ');
 const cites = [
   [`2 770 EUR nets à un cadre`, netMensuel(3500, 'cadre')],
-  [`près de 1 478 EUR nets`, netMensuel(1867.02, 'noncadre')],
+  [`près de 1 502 EUR nets`, netMensuel(1897.35, 'noncadre')],
   [`<strong>3 165 € net</strong>`, netMensuel(4000, 'cadre')],
   [`environ 2 968 € net mensuel pour un cadre`, netMensuel(3750, 'cadre')],
   [`>2 770 €</span>`, netMensuel(3500, 'cadre')],
   [`>3 962 €</span>`, netMensuel(5000, 'cadre')],
-  [`>1 478 €</span>`, netMensuel(1867.02, 'noncadre')],
+  [`>1 502 €</span>`, netMensuel(1897.35, 'noncadre')],
   [`>≈ 2 570 €</span>`, netMensuel(3500, 'cadre') - M.impotAnnuelUnePart(42000, 'cadre') / 12],
   [`>≈ 3 428 €</span>`, netMensuel(5000, 'cadre') - M.impotAnnuelUnePart(60000, 'cadre') / 12],
 ];

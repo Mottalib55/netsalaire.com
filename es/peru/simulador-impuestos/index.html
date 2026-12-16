@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8509347331076245" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        function loadGA() {
+            if (window.gaLoaded) return;
+            window.gaLoaded = true;
+            var script = document.createElement('script');
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z328SB8DZ8';
+            script.async = true;
+            document.head.appendChild(script);
+            gtag('js', new Date());
+            gtag('config', 'G-Z328SB8DZ8');
+        }
+        ['scroll', 'click', 'touchstart', 'keydown'].forEach(function(evt) {
+            window.addEventListener(evt, loadGA, {once: true, passive: true});
+        });
+        setTimeout(loadGA, 3000);
+    </script>
+
+    <title>Calculadora de Impuestos Perú 2026 – Renta, ONP y AFP</title>
+    <meta name="description" content="Calcule su Impuesto a la Renta con aportes ONP o AFP y EsSalud. Sueldo neto en soles al instante. Tablas oficiales SUNAT y UIT actualizadas para el año 2026.">
+
+    <link rel="canonical" href="https://netsalaire.com/es/peru/simulador-impuestos/">
+    <link rel="alternate" hreflang="es" href="https://netsalaire.com/es/peru/simulador-impuestos/">
+    <link rel="alternate" hreflang="x-default" href="https://netsalaire.com/es/peru/simulador-impuestos/">
+
+    <meta property="og:title" content="Simulador de Impuestos Perú 2026 - Cálculo Gratuito">
+    <meta property="og:description" content="Calcule sus impuestos en Perú gratuitamente. Simulación detallada con impuesto sobre la renta y cotizaciones sociales. Baremos 2026.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://netsalaire.com/es/peru/simulador-impuestos/">
+    <meta property="og:site_name" content="NetSalaire">
+    <meta property="og:image" content="https://netsalaire.com/assets/images/og-home.png">
+    <meta property="og:image:alt" content="Calculadora de Impuestos Perú 2026 – Renta, ONP y AFP">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simulador de Impuestos Perú 2026 - Cálculo Gratuito">
+    <meta name="twitter:description" content="Calcule sus impuestos en Perú gratuitamente. Simulación detallada con impuesto sobre la renta y cotizaciones sociales. Baremos 2026.">
+    <meta name="twitter:image" content="https://netsalaire.com/assets/images/og-home.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "NetSalaire",
+            "item": "https://netsalaire.com/fr/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculadora de Impuestos Perú 2026 – Renta, ONP y AFP",
+            "item": "https://netsalaire.com/es/peru/simulador-impuestos/"
+        }
+    ]
+}
+    </script>
+
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Simulador de Impuestos Perú 2026 - Cálculo Gratuito",
+        "url": "https://netsalaire.com/es/peru/simulador-impuestos/",
+        "inLanguage": "es",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PEN" }
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/assets/css/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script defer src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script defer src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+    <style>
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #e2e8f0;
+            border-radius: 8px;
+            height: 8px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #185563;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #185563;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .result-card { transition: all 0.3s ease; }
+        .result-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px -5px rgba(0,0,0,0.1); }
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Radif Partners", "description": "Editor de calculadoras y guías prácticas de finanzas personales. Editor de NetSalaire, plataforma de simuladores fiscales gratuitos.", "url": "https://netsalaire.com/fr/a-propos/", "knowsAbout": ["impuesto sobre la renta", "cotizaciones sociales", "salario bruto y neto"], "foundingDate": "2025-01-01", "publishingPrinciples": "/fr/a-propos/#methodologie"}</script>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="author" content="Radif Partners">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Calculadora de Impuestos Perú 2026 – Renta, ONP y AFP",
+    "description": "Calcule su Impuesto a la Renta con aportes ONP o AFP y EsSalud. Sueldo neto en soles al instante. Tablas oficiales SUNAT y UIT actualizadas para el año 2026.",
+    "url": "https://netsalaire.com/es/peru/simulador-impuestos/",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {
+        "@type": "Organization",
+        "name": "Radif Partners",
+        "url": "https://netsalaire.com/fr/a-propos/",
+        "foundingDate": "2025-01-01",
+        "publishingPrinciples": "/fr/a-propos/#methodologie",
+        "knowsAbout": [
+            "impuesto sobre la renta",
+            "cotizaciones sociales",
+            "salario bruto y neto"
+        ]
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "NetSalaire",
+        "url": "https://netsalaire.com",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://netsalaire.com/assets/images/logo-512.png"
+        },
+        "foundingDate": "2025-01-01",
+        "publishingPrinciples": "/fr/a-propos/#methodologie"
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://netsalaire.com/es/peru/simulador-impuestos/"
+    },
+    "inLanguage": "es"
+}
+    </script>
+    <style id="ns-ads">
+      .ns-ad { margin: 0 auto; max-width: 100%; text-align: center; }
+      .ns-ad__label { display: none; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #94a3b8; margin-bottom: .35rem; }
+      .ns-ad ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-height: 0 !important; overflow: hidden; }
+      .ns-ad:has(ins[data-ad-status="filled"]) { margin: 2rem auto; }
+      .ns-ad:has(ins[data-ad-status="filled"]) .ns-ad__label { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="/fr/" class="flex items-center gap-2 group">
+                <img src="/logo.svg" width="32" height="32" alt="" class="w-8 h-8">
+                <span class="font-semibold tracking-tight text-slate-900">NetSalaire</span>
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <div class="relative group">
+                    <a href="/en/france/gross-to-net/" class="hover:text-slate-900 transition-colors flex items-center gap-1.5 py-2">
+                        <iconify-icon icon="circle-flags:fr" width="16"></iconify-icon> Francia
+                        <iconify-icon icon="lucide:chevron-down" width="14" class="text-slate-600 transition-transform group-hover:rotate-180"></iconify-icon>
+                    </a>
+                    <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-slate-200 rounded-lg shadow-lg py-2 min-w-[240px]">
+                            <div class="px-4 py-1 text-[10px] font-semibold text-slate-600 uppercase tracking-wider">Herramientas principales</div>
+                            <a href="/en/france/income-tax/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:landmark" width="18" class="text-brand-700"></iconify-icon>
+                                Impuesto sobre la renta
+                            </a>
+                            <a href="/en/france/gross-to-net/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:calculator" width="18" class="text-brand-700"></iconify-icon>
+                                Bruto a neto
+                            </a>
+                            <div class="border-t border-slate-100 my-2"></div>
+                            <div class="px-4 py-1 text-[10px] font-semibold text-slate-600 uppercase tracking-wider">Otros simuladores (en francés)</div>
+                            <a href="/fr/france/simulateur-chomage-are/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:trending-down" width="18" class="text-brand-700"></iconify-icon>
+                                Desempleo (ARE)
+                            </a>
+                            <a href="/fr/france/simulateur-apl/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:home" width="18" class="text-brand-700"></iconify-icon>
+                                Ayuda vivienda (APL)
+                            </a>
+                            <a href="/fr/france/creche-tarifs/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:baby" width="18" class="text-brand-700"></iconify-icon>
+                                Guardería
+                            </a>
+                            <a href="/fr/france/simulateur-indemnite-kilometrique/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:car" width="18" class="text-brand-700"></iconify-icon>
+                                Kilometraje
+                            </a>
+                            <div class="border-t border-slate-100 my-2"></div>
+                            <a href="/fr/comparateur-salaire-france-maroc/" class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors text-sm">
+                                <iconify-icon icon="lucide:git-compare" width="18" class="text-brand-700"></iconify-icon>
+                                Comparar Francia y Marruecos (FR)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="/en/morocco/gross-to-net/" class="hover:text-slate-900 transition-colors flex items-center gap-1.5 py-2">
+                        <iconify-icon icon="circle-flags:ma" width="16"></iconify-icon> Marruecos
+                        <iconify-icon icon="lucide:chevron-down" width="14" class="text-slate-600 transition-transform group-hover:rotate-180"></iconify-icon>
+                    </a>
+                    <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-slate-200 rounded-lg shadow-lg py-2 min-w-[240px]">
+                            <a href="/en/morocco/gross-to-net/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:calculator" width="18" class="text-brand-700"></iconify-icon>
+                                Bruto a neto
+                            </a>
+                            <a href="/fr/maroc/simulateur-impot-revenu/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:landmark" width="18" class="text-brand-700"></iconify-icon>
+                                Impuesto sobre la renta (FR)
+                            </a>
+                            <a href="/fr/maroc/guide/" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                                <iconify-icon icon="lucide:book-open" width="18" class="text-brand-700"></iconify-icon>
+                                Guía fiscal (FR)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <button class="hover:text-slate-900 transition-colors flex items-center gap-1.5 py-2 text-sm font-medium text-slate-600">
+                        <iconify-icon icon="lucide:globe" width="16"></iconify-icon> Internacional
+                        <iconify-icon icon="lucide:chevron-down" width="14" class="text-slate-600 transition-transform group-hover:rotate-180"></iconify-icon>
+                    </button>
+                    <div class="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-xl mega-country-container" style="width: 420px; max-height: 75vh; overflow-y: auto;">
+                            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mega-country-title">Europa</div>
+                            <div class="grid grid-cols-2 mega-country-grid" style="column-gap: 2rem; row-gap: 0.25rem;">
+                                <a href="/en/belgium/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:be" width="16"></iconify-icon> Bélgica</a>
+                                <a href="/en/croatia/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:hr" width="16"></iconify-icon> Croacia</a>
+                                <a href="/fr/tchequie/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:cz" width="16"></iconify-icon> Chequia (FR)</a>
+                                <a href="/en/denmark/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:dk" width="16"></iconify-icon> Dinamarca</a>
+                                <a href="/en/finland/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:fi" width="16"></iconify-icon> Finlandia</a>
+                                <a href="/fr/allemagne/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:de" width="16"></iconify-icon> Alemania (FR)</a>
+                                <a href="/en/greece/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:gr" width="16"></iconify-icon> Grecia</a>
+                                <a href="/fr/irlande/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ie" width="16"></iconify-icon> Irlanda (FR)</a>
+                                <a href="/en/italy/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:it" width="16"></iconify-icon> Italia</a>
+                                <a href="/fr/luxembourg/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:lu" width="16"></iconify-icon> Luxemburgo (FR)</a>
+                                <a href="/fr/pays-bas/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:nl" width="16"></iconify-icon> Países Bajos (FR)</a>
+                                <a href="/en/poland/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:pl" width="16"></iconify-icon> Polonia</a>
+                                <a href="/en/portugal/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:pt" width="16"></iconify-icon> Portugal</a>
+                                <a href="/en/romania/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ro" width="16"></iconify-icon> Rumanía</a>
+                                <a href="/en/spain/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:es" width="16"></iconify-icon> España</a>
+                                <a href="/en/sweden/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:se" width="16"></iconify-icon> Suecia</a>
+                                <a href="/en/switzerland/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ch" width="16"></iconify-icon> Suiza</a>
+                            </div>
+                            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mega-country-title">América</div>
+                            <div class="grid grid-cols-2 mega-country-grid" style="column-gap: 2rem; row-gap: 0.25rem;">
+                                <a href="/fr/usa/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:us" width="16"></iconify-icon> EE. UU. (FR)</a>
+                                <a href="/en/mexico/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:mx" width="16"></iconify-icon> México</a>
+                                <a href="/en/brazil/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:br" width="16"></iconify-icon> Brasil</a>
+                                <a href="/es/chile/simulador-impuestos/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:cl" width="16"></iconify-icon> Chile</a>
+                                <a href="/es/peru/simulador-impuestos/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:pe" width="16"></iconify-icon> Perú</a>
+                            </div>
+                            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mega-country-title">Asia y África</div>
+                            <div class="grid grid-cols-2 mega-country-grid" style="column-gap: 2rem; row-gap: 0.25rem;">
+                                <a href="/en/china/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:cn" width="16"></iconify-icon> China</a>
+                                <a href="/en/japan/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:jp" width="16"></iconify-icon> Japón</a>
+                                <a href="/en/south-korea/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:kr" width="16"></iconify-icon> Corea del Sur</a>
+                                <a href="/en/indonesia/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:id" width="16"></iconify-icon> Indonesia</a>
+                                <a href="/en/philippines/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ph" width="16"></iconify-icon> Filipinas</a>
+                                <a href="/fr/thailande/simulateur-impot/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:th" width="16"></iconify-icon> Tailandia (FR)</a>
+                                <a href="/en/egypt/income-tax/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:eg" width="16"></iconify-icon> Egipto</a>
+                                <a href="/en/morocco/gross-to-net/" class="flex items-center gap-2 px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md transition-colors"><iconify-icon icon="circle-flags:ma" width="16"></iconify-icon> Marruecos</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="/fr/faq/" class="hover:text-slate-900 transition-colors">Preguntas</a>
+                <a href="/fr/a-propos/" class="hover:text-slate-900 transition-colors">Quiénes somos</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/fr/#contact" class="hidden md:flex items-center gap-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 px-4 py-2 rounded-full transition-all">
+                    Contact
+                    <iconify-icon icon="lucide:arrow-right" width="14" stroke-width="1.5"></iconify-icon>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+        <div>
+            <div>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-3 text-sm font-semibold text-slate-900">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="circle-flags:fr" width="18"></iconify-icon> Francia
+                    </span>
+                    <iconify-icon icon="lucide:chevron-down" width="16" class="chevron-icon text-slate-600 transition-transform duration-200"></iconify-icon>
+                </button>
+                <div class="hidden pl-4 pb-3 space-y-1">
+                    <a href="/en/france/income-tax/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:landmark" width="16" class="text-brand-700"></iconify-icon> Impuesto sobre la renta
+                    </a>
+                    <a href="/en/france/gross-to-net/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:calculator" width="16" class="text-brand-700"></iconify-icon> Bruto a neto
+                    </a>
+                    <a href="/fr/france/simulateur-chomage-are/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:trending-down" width="16" class="text-brand-700"></iconify-icon> Desempleo (ARE) (FR)
+                    </a>
+                    <a href="/fr/france/simulateur-apl/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:home" width="16" class="text-brand-700"></iconify-icon> Ayuda vivienda (APL) (FR)
+                    </a>
+                    <a href="/fr/france/creche-tarifs/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:baby" width="16" class="text-brand-700"></iconify-icon> Guardería (FR)
+                    </a>
+                    <a href="/fr/france/simulateur-indemnite-kilometrique/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:car" width="16" class="text-brand-700"></iconify-icon> Kilometraje (FR)
+                    </a>
+                    <a href="/fr/comparateur-salaire-france-maroc/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:git-compare" width="16" class="text-brand-700"></iconify-icon> Comparar Francia y Marruecos (FR)
+                    </a>
+                </div>
+            </div>
+            <div>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-3 text-sm font-semibold text-slate-900 border-t border-slate-100">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="circle-flags:ma" width="18"></iconify-icon> Marruecos
+                    </span>
+                    <iconify-icon icon="lucide:chevron-down" width="16" class="chevron-icon text-slate-600 transition-transform duration-200"></iconify-icon>
+                </button>
+                <div class="hidden pl-4 pb-3 space-y-1">
+                    <a href="/en/morocco/gross-to-net/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:calculator" width="16" class="text-brand-700"></iconify-icon> Bruto a neto
+                    </a>
+                    <a href="/fr/maroc/simulateur-impot-revenu/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:landmark" width="16" class="text-brand-700"></iconify-icon> Impuesto sobre la renta (FR)
+                    </a>
+                    <a href="/fr/maroc/guide/" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-brand-700 py-1.5 px-2 rounded-lg hover:bg-brand-50 transition-colors">
+                        <iconify-icon icon="lucide:book-open" width="16" class="text-brand-700"></iconify-icon> Guía fiscal (FR)
+                    </a>
+                </div>
+            </div>
+            <div>
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" class="w-full flex items-center justify-between py-3 text-sm font-semibold text-slate-900 border-t border-slate-100">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:globe" width="18"></iconify-icon> Internacional
+                    </span>
+                    <iconify-icon icon="lucide:chevron-down" width="16" class="chevron-icon text-slate-600 transition-transform duration-200"></iconify-icon>
+                </button>
+                <div class="hidden pb-3 space-y-3 px-1">
+                    <div><div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 px-1">Europa</div><div class="grid grid-cols-2 gap-0.5">
+                        <a href="/en/belgium/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:be" width="16"></iconify-icon> Bélgica</a>
+                        <a href="/en/croatia/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:hr" width="16"></iconify-icon> Croacia</a>
+                        <a href="/fr/tchequie/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:cz" width="16"></iconify-icon> Chequia (FR)</a>
+                        <a href="/en/denmark/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:dk" width="16"></iconify-icon> Dinamarca</a>
+                        <a href="/en/finland/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:fi" width="16"></iconify-icon> Finlandia</a>
+                        <a href="/fr/allemagne/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:de" width="16"></iconify-icon> Alemania (FR)</a>
+                        <a href="/en/greece/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:gr" width="16"></iconify-icon> Grecia</a>
+                        <a href="/fr/irlande/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ie" width="16"></iconify-icon> Irlanda (FR)</a>
+                        <a href="/en/italy/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:it" width="16"></iconify-icon> Italia</a>
+                        <a href="/fr/luxembourg/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:lu" width="16"></iconify-icon> Luxemburgo (FR)</a>
+                        <a href="/fr/pays-bas/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:nl" width="16"></iconify-icon> Países Bajos (FR)</a>
+                        <a href="/en/poland/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:pl" width="16"></iconify-icon> Polonia</a>
+                        <a href="/en/portugal/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:pt" width="16"></iconify-icon> Portugal</a>
+                        <a href="/en/romania/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ro" width="16"></iconify-icon> Rumanía</a>
+                        <a href="/en/spain/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:es" width="16"></iconify-icon> España</a>
+                        <a href="/en/sweden/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:se" width="16"></iconify-icon> Suecia</a>
+                        <a href="/en/switzerland/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ch" width="16"></iconify-icon> Suiza</a>
+                    </div></div>
+                    <div><div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 px-1">América</div><div class="grid grid-cols-2 gap-0.5">
+                        <a href="/fr/usa/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:us" width="16"></iconify-icon> EE. UU. (FR)</a>
+                        <a href="/en/mexico/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:mx" width="16"></iconify-icon> México</a>
+                        <a href="/en/brazil/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:br" width="16"></iconify-icon> Brasil</a>
+                        <a href="/es/chile/simulador-impuestos/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:cl" width="16"></iconify-icon> Chile</a>
+                        <a href="/es/peru/simulador-impuestos/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:pe" width="16"></iconify-icon> Perú</a>
+                    </div></div>
+                    <div><div class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 px-1">Asia y África</div><div class="grid grid-cols-2 gap-0.5">
+                        <a href="/en/china/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:cn" width="16"></iconify-icon> China</a>
+                        <a href="/en/japan/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:jp" width="16"></iconify-icon> Japón</a>
+                        <a href="/en/south-korea/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:kr" width="16"></iconify-icon> Corea del Sur</a>
+                        <a href="/en/indonesia/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:id" width="16"></iconify-icon> Indonesia</a>
+                        <a href="/en/philippines/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ph" width="16"></iconify-icon> Filipinas</a>
+                        <a href="/fr/thailande/simulateur-impot/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:th" width="16"></iconify-icon> Tailandia (FR)</a>
+                        <a href="/en/egypt/income-tax/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:eg" width="16"></iconify-icon> Egipto</a>
+                        <a href="/en/morocco/gross-to-net/" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"><iconify-icon icon="circle-flags:ma" width="16"></iconify-icon> Marruecos</a>
+                    </div></div>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 space-y-1 pt-1">
+                <a href="/fr/faq/" class="flex items-center gap-2 py-3 text-sm font-semibold text-slate-900">
+                    <iconify-icon icon="lucide:help-circle" width="18"></iconify-icon> Preguntas
+                </a>
+                <a href="/fr/#contact" class="flex items-center justify-center gap-2 text-sm font-medium bg-slate-900 text-white px-4 py-2.5 rounded-xl hover:bg-slate-800 transition-colors">
+                    Contact
+                    <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script src="/assets/js/mobile-menu.js" defer></script>
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 rounded-full bg-yellow-50 border border-yellow-300 px-4 py-1.5 mb-4">
+                    <span class="text-2xl">🇵🇪</span>
+                    <span class="text-sm font-medium text-yellow-800">Perú</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+                    Simulador de Impuestos Perú <span class="text-brand-700">2026</span>
+                </h1>
+                <p class="text-slate-500 max-w-xl mx-auto">Calcule sus impuestos en Perú: Impuesto sobre la renta + Cotizaciones sociales</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
+                <div class="mb-8">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Ingreso Mensual</label>
+                            <div class="relative">
+                                <input type="number" id="income-monthly" value="5000" min="0" max="10000000"
+                                       class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">PEN</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Ingreso Anual</label>
+                            <div class="relative">
+                                <input type="number" id="income-annual" value="60000" min="0" max="10000000"
+                                       class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">PEN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="range" id="income-slider" min="0" max="500000" step="5000" value="60000"
+                           class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
+                           style="-webkit-appearance: none; padding: 8px 0;">
+                    <p class="text-xs text-slate-400 mt-2 text-right"><span id="conv-gross-usd">~$0</span></p>
+                    <p class="text-xs text-slate-400 mt-1 text-right"><span id="conv-gross-eur">~0 EUR</span></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="result-card bg-gradient-to-br from-brand-50 to-white rounded-xl border border-brand-100 p-5">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:landmark" class="text-brand-700" width="18"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700">Impuesto sobre la Renta</span>
+                        </div>
+                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 PEN</p>
+                        <p class="text-xs text-slate-500 mt-1">Tasa efectiva: <span id="tax-rate">0%</span></p>
+                    </div>
+                    <div class="result-card bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 p-5">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:shield" class="text-amber-600" width="18"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700">Cotizaciones Sociales</span>
+                        </div>
+                        <p class="text-2xl font-bold text-amber-600" id="social-tax">0 PEN</p>
+                        <p class="text-xs text-slate-500 mt-1">~6.3% (empleado)</p>
+                    </div>
+                    <div class="result-card bg-gradient-to-br from-emerald-50 to-white rounded-xl border border-emerald-200 p-5">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:wallet" class="text-emerald-600" width="18"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-medium text-slate-700">Ingreso Neto Anual</span>
+                        </div>
+                        <p class="text-2xl font-bold text-emerald-600" id="net-income">0 PEN</p>
+                        <p class="text-xs text-slate-500 mt-1">Mensual: <span id="net-monthly" class="font-medium">0 PEN</span></p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                    <h3 class="text-sm font-semibold text-slate-900 mb-4">Desglose de su ingreso</h3>
+                    <div class="flex items-center gap-6">
+                        <div class="relative h-28 w-28 flex-shrink-0">
+                            <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#10b981 0% 60%, #6366f1 60% 80%, #f59e0b 80% 100%);"></div>
+                            <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
+                                <span class="text-xs text-slate-400">Neto</span>
+                                <span id="chart-percent" class="text-lg font-bold text-emerald-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow space-y-3">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-3 w-3 rounded-full bg-emerald-500"></span>
+                                    <span class="text-sm text-slate-600">Ingreso neto</span>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-900" id="legend-net">0%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-3 w-3 rounded-full bg-brand-500"></span>
+                                    <span class="text-sm text-slate-600">Impuestos</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-500" id="legend-tax">0%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-3 w-3 rounded-full bg-amber-500"></span>
+                                    <span class="text-sm text-slate-600">Cotizaciones</span>
+                                </div>
+                                <span class="text-sm font-medium text-slate-500" id="legend-social">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-slate-600">Carga Fiscal Total</span>
+                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 PEN</span>
+                    </div>
+                    <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-brand-700 to-amber-500 rounded-full transition-all duration-300" id="tax-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2 text-right">Tasa efectiva total: <span id="total-rate" class="font-medium">0%</span></p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+                <h2 class="text-lg font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                    <iconify-icon icon="lucide:info" width="20" class="text-red-500"></iconify-icon>
+                    Baremos Perú 2026 (base UIT = S/ 5,500)
+                </h2>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between"><span class="text-slate-500">0 - 5 UIT (S/ 27,500)</span><span class="font-medium text-emerald-600">8%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">5 - 20 UIT (S/ 110,000)</span><span class="font-medium">14%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">20 - 35 UIT (S/ 192,500)</span><span class="font-medium">17%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">35 - 45 UIT (S/ 247,500)</span><span class="font-medium">20%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">45+ UIT (S/ 247,500+)</span><span class="font-medium text-red-600">30%</span></div>
+                </div>
+
+            </div>
+
+            <!-- Guía completa: Fiscalidad peruana -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <span class="text-2xl">🇵🇪</span>
+                    Guía completa de la fiscalidad peruana
+                </h2>
+
+                <div class="prose prose-slate max-w-none text-sm text-slate-600 space-y-4">
+                    <p>Perú tiene un sistema de impuesto a la renta progresivo llamado <strong>Impuesto a la Renta (IR)</strong>, administrado por la SUNAT (Superintendencia Nacional de Aduanas y de Administración Tributaria). El sistema fiscal utiliza la <strong>UIT (Unidad Impositiva Tributaria)</strong> como unidad de referencia que se ajusta anualmente. Para 2026, 1 UIT = 5.500 PEN (D.S. 301-2025-EF). La residencia fiscal peruana se determina por la presencia física de más de 183 días en un período de 12 meses.</p>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Tramos del Impuesto a la Renta 2026</h3>
+                    <p>Después de la <strong>deducción libre de 7 UIT</strong> (38.500 PEN), los ingresos se gravan progresivamente:</p>
+                    <div class="bg-slate-50 rounded-lg p-4 my-3">
+                        <ul class="space-y-1 text-xs">
+                            <li>0 - 5 UIT (hasta 27.500 PEN gravables): <strong>8%</strong></li>
+                            <li>5 - 20 UIT (27.500 - 110.000 PEN): <strong>14%</strong></li>
+                            <li>20 - 35 UIT (110.000 - 192.500 PEN): <strong>17%</strong></li>
+                            <li>35 - 45 UIT (192.500 - 247.500 PEN): <strong>20%</strong></li>
+                            <li>Más de 45 UIT (más de 247.500 PEN): <strong>30%</strong></li>
+                        </ul>
+                    </div>
+                    <p class="text-xs text-slate-500">Nota: La deducción de 7 UIT (38.500 PEN) se aplica automáticamente a todos los empleados, reduciendo significativamente la renta gravable.</p>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Sistemas de Pensiones - ONP vs AFP (~13%)</h3>
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4 my-3">
+                        <h4 class="font-semibold text-red-800 mb-2">Elija entre dos sistemas</h4>
+                        <p class="text-xs text-red-700 mb-2">En Perú, los empleados deben elegir entre el sistema público de pensiones (ONP) o un fondo privado de pensiones (AFP).</p>
+                    </div>
+                    <div class="overflow-x-auto my-3">
+                        <table class="w-full text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100">
+                                    <th class="border p-2 text-left">Sistema</th>
+                                    <th class="border p-2 text-left">Tasa</th>
+                                    <th class="border p-2 text-left">Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="border p-2 font-medium">ONP (Público)</td><td class="border p-2">13%</td><td class="border p-2">Oficina de Normalización Previsional - tasa fija, beneficio definido</td></tr>
+                                <tr><td class="border p-2 font-medium">AFP (Privado)</td><td class="border p-2">~12-13%</td><td class="border p-2">Fondos privados de pensiones - cuenta individual, rendimientos variables</td></tr>
+                                <tr class="bg-amber-50"><td class="border p-2" colspan="3"><strong>Desglose AFP:</strong> 10% aporte obligatorio + 1,36-1,69% comisión + 1,36% seguro de invalidez/sobrevivencia</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">EsSalud - Seguro de Salud (pago del empleador)</h3>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 my-3">
+                        <h4 class="font-semibold text-blue-800 mb-2">9% Contribución del empleador</h4>
+                        <ul class="text-xs space-y-1 text-blue-700">
+                            <li>La contribución a EsSalud es <strong>pagada íntegramente por el empleador</strong> (9% del salario bruto)</li>
+                            <li>Brinda acceso al sistema público de salud</li>
+                            <li>No reduce el salario neto del trabajador</li>
+                            <li>Los empleados también pueden optar por EPS privadas (Entidades Prestadoras de Salud)</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Beneficios adicionales (Gratificaciones)</h3>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 my-3">
+                        <h4 class="font-semibold text-green-800 mb-2">Bonificaciones obligatorias</h4>
+                        <ul class="text-xs space-y-1 text-green-700">
+                            <li><strong>Gratificaciones</strong>: 2 sueldos extras al año (julio y diciembre)</li>
+                            <li><strong>CTS (Compensación por Tiempo de Servicios)</strong>: Aproximadamente 1 sueldo depositado dos veces al año</li>
+                            <li>Vacaciones pagadas: 30 días calendario al año</li>
+                            <li>Horas extras: 25% de recargo las primeras 2 horas, 35% en adelante</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 my-3">
+                        <h4 class="font-semibold text-purple-800 mb-2">Deducciones tributarias disponibles</h4>
+                        <ul class="text-xs space-y-1 text-purple-700">
+                            <li><strong>Deducción básica de 7 UIT</strong>: Automática (38.500 PEN)</li>
+                            <li><strong>3 UIT adicionales</strong>: Por gastos específicos (médicos, educación, alquiler) con comprobantes electrónicos</li>
+                            <li><strong>Aportes de pensión</strong>: ONP/AFP son deducibles de la renta gravable</li>
+                            <li><strong>Donaciones</strong>: A instituciones calificadas (con límites)</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Categorías de renta en Perú</h3>
+                    <div class="grid md:grid-cols-2 gap-2 my-3">
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <p class="font-bold text-blue-700">Primera Categoría</p>
+                            <p class="text-xs text-blue-600">Rentas de alquiler - tasa efectiva del 5% (6,25% sobre el 80%)</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <p class="font-bold text-blue-700">Segunda Categoría</p>
+                            <p class="text-xs text-blue-600">Ganancias de capital, dividendos - 5% o 6,25%</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <p class="font-bold text-blue-700">Cuarta Categoría</p>
+                            <p class="text-xs text-blue-600">Trabajo independiente/freelance - tasas progresivas con deducciones</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <p class="font-bold text-blue-700">Quinta Categoría</p>
+                            <p class="text-xs text-blue-600">Rentas del trabajo dependiente - tasas progresivas (este simulador)</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Francia vs Perú: Comparación</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100">
+                                    <th class="border p-2 text-left">Criterio</th>
+                                    <th class="border p-2 text-left">🇫🇷 Francia</th>
+                                    <th class="border p-2 text-left">🇵🇪 Perú</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="border p-2">PEN 100.000 (~EUR 25.000) salario bruto</td><td class="border p-2">~EUR 17.500 neto</td><td class="border p-2">~PEN 83.000 (~EUR 21.000) neto</td></tr>
+                                <tr><td class="border p-2">Tasa marginal máxima</td><td class="border p-2">45%</td><td class="border p-2">30%</td></tr>
+                                <tr><td class="border p-2">Cotizaciones sociales (empleado)</td><td class="border p-2">~22%</td><td class="border p-2">~13% (solo pensión)</td></tr>
+                                <tr><td class="border p-2">Deducción básica</td><td class="border p-2">~EUR 10.777</td><td class="border p-2">7 UIT (~EUR 9.200)</td></tr>
+                                <tr><td class="border p-2">Cociente familiar</td><td class="border p-2">Sí (partes)</td><td class="border p-2">No</td></tr>
+                                <tr><td class="border p-2">Contribución de salud del empleador</td><td class="border p-2">~13%</td><td class="border p-2">9% (EsSalud)</td></tr>
+                                <tr><td class="border p-2">Bonificaciones obligatorias</td><td class="border p-2">No</td><td class="border p-2">Sí (2 gratificaciones)</td></tr>
+                                <tr><td class="border p-2">Coste de vida (índice)</td><td class="border p-2">100</td><td class="border p-2">~40-45</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Regímenes tributarios especiales para empresas</h3>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 my-3">
+                        <h4 class="font-semibold text-yellow-800 mb-2">Regímenes simplificados disponibles</h4>
+                        <ul class="text-xs space-y-1 text-yellow-700">
+                            <li><strong>NRUS (Nuevo RUS)</strong>: Pago mensual fijo (20-50 PEN) para microempresas</li>
+                            <li><strong>RER (Régimen Especial)</strong>: 1,5% de los ingresos netos para pequeños negocios</li>
+                            <li><strong>MYPE Tributario</strong>: Tasas reducidas (10%) para pequeñas y medianas empresas</li>
+                            <li><strong>Régimen General</strong>: Impuesto corporativo estándar del 29,5%</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Reformas tributarias recientes en Perú (2024-2026)</h3>
+                    <p>El sistema fiscal peruano ha experimentado ajustes relevantes orientados a la <strong>modernización de la administración tributaria</strong> y el fortalecimiento de la recaudación. La SUNAT ha implementado de manera progresiva el sistema de <strong>comprobantes de pago electrónicos</strong>, obligando a cada vez más contribuyentes a emitir facturas, boletas y notas de crédito en formato digital. Este proceso de digitalización permite cruces de información más efectivos y ha contribuido a reducir la informalidad tributaria, que históricamente ha sido uno de los mayores desafíos fiscales del país, con una economía informal que representa aproximadamente el 35% del PIB.</p>
+                    <p>En materia de impuesto a la renta, se ha consolidado la <strong>deducción adicional de 3 UIT</strong> (16.500 PEN para 2026) por gastos sustentados con comprobantes de pago electrónicos en rubros específicos: servicios profesionales de cuarta categoría, arrendamiento de inmuebles, servicios de hoteles y restaurantes, y servicios de trabajadores del hogar. Esta medida incentiva a los contribuyentes a exigir comprobantes de pago en sus transacciones cotidianas, ampliando la base tributaria. Respecto al sistema de pensiones, se han debatido reformas estructurales que buscan crear un <strong>sistema integrado de pensiones</strong> que combine elementos del sistema público (ONP) y privado (AFP), estableciendo una pensión mínima garantizada y mejorando la cobertura para los trabajadores independientes e informales que actualmente carecen de protección previsional. La <strong>UIT para 2026 se fijó en 5.500 PEN</strong> (D.S. 301-2025-EF), lo que actualiza automáticamente todos los tramos impositivos, deducciones y umbrales del sistema tributario peruano.</p>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Calendario fiscal y obligaciones tributarias en Perú</h3>
+                    <p>El calendario tributario peruano establece <strong>vencimientos mensuales escalonados según el último dígito del RUC</strong> (Registro Único de Contribuyentes) del contribuyente. La declaración jurada anual del Impuesto a la Renta para personas naturales debe presentarse generalmente entre <strong>marzo y abril</strong> del año siguiente al período tributario. Los empleadores retienen mensualmente el impuesto de quinta categoría utilizando un sistema de <strong>retención acumulada</strong> que proyecta la renta anual del trabajador y distribuye el impuesto proporcionalmente en los 12 meses del año, con ajustes progresivos cada mes.</p>
+                    <p>Los trabajadores independientes que perciben rentas de <strong>cuarta categoría</strong> están sujetos a una retención del 8% sobre el monto bruto de cada recibo por honorarios emitido, siempre que el monto supere los 1.500 PEN. Estos contribuyentes pueden solicitar la <strong>suspensión de retenciones</strong> cuando sus ingresos proyectados no superan el monto que genera obligación tributaria (equivalente a 7 UIT anuales de renta neta). Las declaraciones mensuales del IGV (Impuesto General a las Ventas, equivalente al IVA) y los pagos a cuenta del Impuesto a la Renta de tercera categoría se presentan según el <strong>cronograma de obligaciones mensuales</strong> publicado por SUNAT, con vencimientos que van del día 12 al 22 de cada mes según el último dígito del RUC. La SUNAT pone a disposición de los contribuyentes la plataforma <strong>SOL (SUNAT Operaciones en Línea)</strong> para la presentación de declaraciones, pago de tributos y consulta de información fiscal, facilitando el cumplimiento desde cualquier dispositivo con acceso a internet.</p>
+
+                    <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Estrategias de optimización fiscal para contribuyentes peruanos</h3>
+                    <p>La principal estrategia de <strong>optimización tributaria</strong> para trabajadores dependientes en Perú consiste en maximizar las deducciones permitidas. Además de la deducción automática de 7 UIT, los contribuyentes pueden deducir hasta <strong>3 UIT adicionales</strong> (16.500 PEN) por gastos sustentados con comprobantes de pago electrónicos. Es fundamental conservar los comprobantes de <strong>servicios profesionales</strong> (médicos, abogados, contadores), <strong>arrendamiento de vivienda</strong>, gastos en <strong>hoteles y restaurantes</strong> (15% del monto), y pagos a <strong>trabajadores del hogar</strong>. Cada categoría tiene límites específicos, pero en conjunto pueden reducir significativamente la base imponible y generar saldos a favor que se devuelven tras la declaración anual.</p>
+                    <p>Para los trabajadores independientes de cuarta categoría, es importante evaluar si conviene emitir <strong>recibos por honorarios con retención</strong> o solicitar la suspensión cuando los ingresos proyectados sean inferiores al umbral de tributación. Los contribuyentes que perciben rentas de primera categoría (alquileres) deben considerar que la <strong>tasa efectiva es del 5%</strong> sobre el ingreso bruto (6,25% sobre el 80%), una de las más bajas de América Latina para rentas inmobiliarias. Los aportes voluntarios a <strong>fondos de pensiones (AFP)</strong> sin fin previsional pueden ser retirados con mayor flexibilidad, aunque los aportes con fin previsional gozan de beneficios tributarios al reducir la base imponible. Para empresarios y profesionales, elegir correctamente entre el <strong>Régimen MYPE Tributario</strong> (con tasa del 10% para las primeras 15 UIT de renta neta) y el Régimen General (29,5%) puede representar un ahorro fiscal sustancial, especialmente para negocios con utilidades moderadas. Finalmente, la correcta planificación del pago de <strong>gratificaciones y CTS</strong> es importante, ya que las gratificaciones de julio y diciembre están exoneradas de aportes a EsSalud y pensiones, incrementando el ingreso neto disponible del trabajador.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
+                <h3 class="text-lg font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                    <iconify-icon icon="lucide:git-compare" width="20" class="text-brand-700"></iconify-icon>
+                    Comparar con países similares
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                    
+                    <a href="/es/chile/simulador-impuestos/" class="flex items-center gap-2 p-3 bg-white rounded-lg border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition-colors text-sm font-medium text-slate-700 hover:text-brand-700">
+                        <iconify-icon icon="lucide:calculator" width="16" class="text-brand-700"></iconify-icon>
+                        Simulador Chile
+                    </a>
+                    <a href="/en/mexico/income-tax/" class="flex items-center gap-2 p-3 bg-white rounded-lg border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition-colors text-sm font-medium text-slate-700 hover:text-brand-700">
+                        <iconify-icon icon="lucide:calculator" width="16" class="text-brand-700"></iconify-icon>
+                        Simulador México
+                    </a>
+                    
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 px-6 border-t border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/favicon.svg" alt="NetSalaire" class="w-6 h-6">
+                        <span class="font-semibold text-slate-900">NetSalaire</span>
+                    </div>
+                    <p class="text-sm text-slate-600">Simuladores fiscales gratuitos. Baremos 2026.</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-3 text-sm">Francia</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="/en/france/income-tax/" class="hover:text-slate-900 transition-colors">Impuesto sobre la renta</a></li>
+                        <li><a href="/en/france/gross-to-net/" class="hover:text-slate-900 transition-colors">Bruto a neto</a></li>
+                        <li><a href="/fr/france/simulateur-chomage-are/" class="hover:text-slate-900 transition-colors">Desempleo (ARE) (FR)</a></li>
+                        <li><a href="/fr/france/simulateur-apl/" class="hover:text-slate-900 transition-colors">Ayuda vivienda (APL) (FR)</a></li>
+                        <li><a href="/fr/france/creche-tarifs/" class="hover:text-slate-900 transition-colors">Guardería (FR)</a></li>
+                        <li><a href="/fr/france/simulateur-indemnite-kilometrique/" class="hover:text-slate-900 transition-colors">Kilometraje (FR)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-3 text-sm">Marruecos</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="/en/morocco/gross-to-net/" class="hover:text-slate-900 transition-colors">Bruto a neto</a></li>
+                        <li><a href="/fr/maroc/simulateur-impot-revenu/" class="hover:text-slate-900 transition-colors">Impuesto sobre la renta (FR)</a></li>
+                        <li><a href="/fr/maroc/guide/" class="hover:text-slate-900 transition-colors">Guía fiscal (FR)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-3 text-sm">Información</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="/fr/comparateur-salaire-france-maroc/" class="hover:text-slate-900 transition-colors">Comparar Francia y Marruecos (FR)</a></li>
+                        <li><a href="/fr/faq/" class="hover:text-slate-900 transition-colors">Preguntas (FR)</a></li>
+                        <li><a href="/fr/a-propos/" class="hover:text-slate-900 transition-colors">Quiénes somos (FR)</a></li>
+                        <li><a href="/fr/mentions-legales/" class="hover:text-slate-900 transition-colors">Aviso legal (FR)</a></li>
+                        <li><a href="/fr/politique-confidentialite/" class="hover:text-slate-900 transition-colors">Privacidad (FR)</a></li>
+                        <li><a href="/fr/widget/" class="hover:text-slate-900 transition-colors">Widget (FR)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 pt-6 mt-2 border-t border-slate-200">
+                <div>
+                    <p class="font-semibold text-slate-900 mb-2 text-sm">Europa</p>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li><a href="/en/belgium/income-tax/" class="hover:text-slate-900 transition-colors">Bélgica</a></li>
+                        <li><a href="/en/croatia/income-tax/" class="hover:text-slate-900 transition-colors">Croacia</a></li>
+                        <li><a href="/fr/tchequie/simulateur-impot/" class="hover:text-slate-900 transition-colors">Chequia (FR)</a></li>
+                        <li><a href="/en/denmark/income-tax/" class="hover:text-slate-900 transition-colors">Dinamarca</a></li>
+                        <li><a href="/en/finland/income-tax/" class="hover:text-slate-900 transition-colors">Finlandia</a></li>
+                        <li><a href="/fr/allemagne/simulateur-impot/" class="hover:text-slate-900 transition-colors">Alemania (FR)</a></li>
+                        <li><a href="/en/greece/income-tax/" class="hover:text-slate-900 transition-colors">Grecia</a></li>
+                        <li><a href="/fr/irlande/simulateur-impot/" class="hover:text-slate-900 transition-colors">Irlanda (FR)</a></li>
+                        <li><a href="/en/italy/income-tax/" class="hover:text-slate-900 transition-colors">Italia</a></li>
+                        <li><a href="/fr/luxembourg/simulateur-impot/" class="hover:text-slate-900 transition-colors">Luxemburgo (FR)</a></li>
+                        <li><a href="/fr/pays-bas/simulateur-impot/" class="hover:text-slate-900 transition-colors">Países Bajos (FR)</a></li>
+                        <li><a href="/en/poland/income-tax/" class="hover:text-slate-900 transition-colors">Polonia</a></li>
+                        <li><a href="/en/portugal/income-tax/" class="hover:text-slate-900 transition-colors">Portugal</a></li>
+                        <li><a href="/en/romania/income-tax/" class="hover:text-slate-900 transition-colors">Rumanía</a></li>
+                        <li><a href="/en/spain/income-tax/" class="hover:text-slate-900 transition-colors">España</a></li>
+                        <li><a href="/en/sweden/income-tax/" class="hover:text-slate-900 transition-colors">Suecia</a></li>
+                        <li><a href="/en/switzerland/income-tax/" class="hover:text-slate-900 transition-colors">Suiza</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-2 text-sm">América</p>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li><a href="/fr/usa/simulateur-impot/" class="hover:text-slate-900 transition-colors">EE. UU. (FR)</a></li>
+                        <li><a href="/en/mexico/income-tax/" class="hover:text-slate-900 transition-colors">México</a></li>
+                        <li><a href="/en/brazil/income-tax/" class="hover:text-slate-900 transition-colors">Brasil</a></li>
+                        <li><a href="/es/chile/simulador-impuestos/" class="hover:text-slate-900 transition-colors">Chile</a></li>
+                        <li><a href="/es/peru/simulador-impuestos/" class="hover:text-slate-900 transition-colors">Perú</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-900 mb-2 text-sm">Asia y África</p>
+                    <ul class="space-y-1 text-sm text-slate-600">
+                        <li><a href="/en/china/income-tax/" class="hover:text-slate-900 transition-colors">China</a></li>
+                        <li><a href="/en/japan/income-tax/" class="hover:text-slate-900 transition-colors">Japón</a></li>
+                        <li><a href="/en/south-korea/income-tax/" class="hover:text-slate-900 transition-colors">Corea del Sur</a></li>
+                        <li><a href="/en/indonesia/income-tax/" class="hover:text-slate-900 transition-colors">Indonesia</a></li>
+                        <li><a href="/en/philippines/income-tax/" class="hover:text-slate-900 transition-colors">Filipinas</a></li>
+                        <li><a href="/fr/thailande/simulateur-impot/" class="hover:text-slate-900 transition-colors">Tailandia (FR)</a></li>
+                        <li><a href="/en/egypt/income-tax/" class="hover:text-slate-900 transition-colors">Egipto</a></li>
+                        <li><a href="/en/morocco/gross-to-net/" class="hover:text-slate-900 transition-colors">Marruecos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-600">&copy; 2026 NetSalaire.com, creado por Radif Partners</p>
+            </div>
+        </div>
+      <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimación orientativa: este sitio no sustituye una decisión de la administración ni el consejo de un profesional.</p><p>Actualizado el <time datetime="2026-12-16">16 de diciembre de 2026</time> · <a href="/fr/a-propos/#methodologie">Método de cálculo</a> · Publicado por <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
+    </footer>
+
+    <script>
+        // Peru tax system 2024/2026
+        // UIT 2026 (Unidad Impositiva Tributaria) = 5,500 PEN (D.S. 301-2025-EF)
+        const UIT = 5500;
+
+        // Tax brackets based on UIT (for Quinta Categoria - employees)
+        // First 7 UIT are tax-free for employees
+        const TAX_FREE_UIT = 7;
+        const TAX_FREE_AMOUNT = TAX_FREE_UIT * UIT; // 38,500 PEN
+
+        // Progressive rates after deduction:
+        // 0-5 UIT: 8%
+        // 5-20 UIT: 14%
+        // 20-35 UIT: 17%
+        // 35-45 UIT: 20%
+        // 45+ UIT: 30%
+
+        const TAX_BRACKETS = [
+            { limit: 5 * UIT, rate: 0.08 },      // 0-5 UIT: 8%
+            { limit: 20 * UIT, rate: 0.14 },     // 5-20 UIT: 14%
+            { limit: 35 * UIT, rate: 0.17 },     // 20-35 UIT: 17%
+            { limit: 45 * UIT, rate: 0.20 },     // 35-45 UIT: 20%
+            { limit: Infinity, rate: 0.30 }      // 45+ UIT: 30%
+        ];
+
+        // Social contributions (employee)
+        const ONP_RATE = 0.13;  // ONP pension (public system)
+        const AFP_RATE = 0.13;  // AFP pension (private system, approximate with commissions)
+        // Note: EsSalud (health 9%) is paid entirely by employer
+
+        const CURRENCY = 'S/ ';
+        const PEN_TO_EUR = 0.24; // Approximate conversion rate
+        const PEN_TO_USD = 0.28; // Approximate conversion rate
+
+        function getAnnualIncome() {
+            return parseFloat(document.getElementById('income-annual').value) || 0;
+        }
+
+        function getPensionSystem() {
+            // la page n'a pas de choix ONP/AFP affiché : AFP par défaut (même taux ~13 %)
+            return (document.querySelector('input[name="pension-system"]:checked') || { value: 'afp' }).value;
+        }
+
+        function calculatePeruTax(grossIncome) {
+            const pensionSystem = getPensionSystem();
+            const pensionRate = pensionSystem === 'onp' ? ONP_RATE : AFP_RATE;
+
+            // Calculate pension contribution
+            const pensionContribution = grossIncome * pensionRate;
+
+            // Taxable income after 7 UIT deduction
+            const taxableIncome = Math.max(0, grossIncome - TAX_FREE_AMOUNT);
+
+            // Calculate income tax using progressive brackets
+            let tax = 0;
+            let remainingIncome = taxableIncome;
+            let previousLimit = 0;
+
+            for (const bracket of TAX_BRACKETS) {
+                const bracketIncome = Math.min(remainingIncome, bracket.limit - previousLimit);
+                if (bracketIncome > 0) {
+                    tax += bracketIncome * bracket.rate;
+                    remainingIncome -= bracketIncome;
+                }
+                previousLimit = bracket.limit;
+                if (remainingIncome <= 0) break;
+            }
+
+            return {
+                incomeTax: Math.max(0, tax),
+                pensionContribution: pensionContribution,
+                totalDeductions: tax + pensionContribution,
+                pensionSystem: pensionSystem
+            };
+        }
+
+        function formatNumber(num) {
+            return num.toLocaleString('es-ES');
+        }
+
+        function calculate() {
+            const income = getAnnualIncome();
+
+            const result = calculatePeruTax(income);
+            const incomeTax = result.incomeTax;
+            const socialTax = result.pensionContribution;
+            const totalTax = result.totalDeductions;
+            const netIncome = income - totalTax;
+
+            document.getElementById('income-tax').textContent = CURRENCY + formatNumber(Math.round(incomeTax));
+            document.getElementById('tax-rate').textContent = income > 0 ? (incomeTax / income * 100).toFixed(1) + '%' : '0%';
+
+            document.getElementById('social-tax').textContent = CURRENCY + formatNumber(Math.round(socialTax));
+            (document.getElementById('pension-label') || {}).textContent = result.pensionSystem === 'onp' ? 'ONP 13%' : 'AFP ~13%';
+
+            document.getElementById('net-income').textContent = CURRENCY + formatNumber(Math.round(netIncome));
+            document.getElementById('net-monthly').textContent = CURRENCY + formatNumber(Math.round(netIncome / 12));
+
+            document.getElementById('total-tax').textContent = CURRENCY + formatNumber(Math.round(totalTax));
+            document.getElementById('total-rate').textContent = income > 0 ? (totalTax / income * 100).toFixed(1) + '%' : '0%';
+
+            // Currency conversion to EUR / USD
+            document.getElementById('conv-gross-usd').textContent = '~$' + Math.round(income * PEN_TO_USD).toLocaleString('es-ES') + ' USD';
+            document.getElementById('conv-gross-eur').textContent = '~' + Math.round(income * PEN_TO_EUR).toLocaleString('es-ES') + ' EUR';
+
+            const taxPercent = income > 0 ? Math.min((totalTax / income) * 100, 100) : 0;
+            document.getElementById('tax-bar').style.width = taxPercent + '%';
+
+            const slider = document.getElementById('income-slider');
+            const percent = Math.min((income / 500000) * 100, 100);
+            slider.style.background = `linear-gradient(to right, #dc2626 ${percent}%, #e2e8f0 ${percent}%)`;
+
+            updateChart(netIncome, incomeTax, socialTax, income);
+        }
+
+        function updateChart(net, tax, social, total) {
+            if (total <= 0) return;
+
+            const netPercent = Math.round((net / total) * 100);
+            const taxPercent = Math.round((tax / total) * 100);
+            const socialPercent = 100 - netPercent - taxPercent;
+
+            const netEnd = netPercent;
+            const taxEnd = netEnd + taxPercent;
+            const donut = document.getElementById('chart-donut');
+            if (donut) {
+                donut.style.background = 'conic-gradient(#10b981 0% ' + netEnd + '%, #dc2626 ' + netEnd + '% ' + taxEnd + '%, #f59e0b ' + taxEnd + '% 100%)';
+            }
+
+            const chartPercent = document.getElementById('chart-percent');
+            if (chartPercent) chartPercent.textContent = netPercent + '%';
+
+            document.getElementById('legend-net').textContent = netPercent + '%';
+            document.getElementById('legend-tax').textContent = taxPercent + '%';
+            document.getElementById('legend-social').textContent = socialPercent + '%';
+        }
+
+        document.getElementById('income-monthly').addEventListener('input', function() {
+            const monthly = parseFloat(this.value) || 0;
+            const annual = monthly * 12;
+            document.getElementById('income-annual').value = Math.round(annual);
+            document.getElementById('income-slider').value = Math.min(annual, 500000);
+            calculate();
+        });
+
+        document.getElementById('income-annual').addEventListener('input', function() {
+            const annual = parseFloat(this.value) || 0;
+            document.getElementById('income-monthly').value = Math.round(annual / 12);
+            document.getElementById('income-slider').value = Math.min(annual, 500000);
+            calculate();
+        });
+
+        document.getElementById('income-slider').addEventListener('input', function() {
+            const annual = parseFloat(this.value) || 0;
+            document.getElementById('income-annual').value = annual;
+            document.getElementById('income-monthly').value = Math.round(annual / 12);
+            calculate();
+        });
+
+        // Pension system radio buttons
+        document.querySelectorAll('input[name="pension-system"]').forEach(function(radio) {
+            radio.addEventListener('change', calculate);
+        });
+
+        calculate();
+    </script>
+<!-- Microsoft Clarity -->
+<script>
+setTimeout(function(){
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;
+    t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t,y);
+  })(window,document,"clarity","script","xm1npi7l98");
+},3000);
+</script>
+</body>
+</html>

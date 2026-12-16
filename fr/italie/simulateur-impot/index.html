@@ -29,6 +29,7 @@
 
     <link rel="canonical" href="https://netsalaire.com/fr/italie/simulateur-impot/">
     <link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/italie/simulateur-impot/">
+    <link rel="alternate" hreflang="en" href="https://netsalaire.com/en/italy/income-tax/">
 <link rel="alternate" hreflang="x-default" href="https://netsalaire.com/fr/italie/simulateur-impot/">
 <meta property="og:title" content="Impôt Italie 2026 : IRPEF, INPS et salaire net réel">
     <meta property="og:description" content="Calculez vos impôts en Italie gratuitement. Simulation détaillée avec cotisations sociales. Barèmes 2026.">
@@ -158,7 +159,7 @@
             "name": "Quelles cotisations INPS sont retenues sur le salaire ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "La part du salarié avoisine 9,5 % du brut, dont 9,19 % au titre de l'IVS, qui finance retraite, invalidité et pensions de réversion, et 0,30 % pour le fonds de garantie du TFR. L'employeur verse environ 26 % supplémentaires, ce qui porte le coût social total à près de 33 % du brut."
+                "text": "La part du salarié avoisine 9,5 % du brut, dont 9,19 % au titre de l'IVS, qui finance retraite, invalidité et pensions de réversion, et 0,30 % pour le fonds de garantie du TFR. L'employeur verse environ 26 % supplémentaires, ce qui porte le coût social total à près de 33 % du brut. Au-delà de 56 224 EUR de salaire annuel, le salarié verse 1 % de plus, et les cotisations s'arrêtent à 122 295 EUR pour les salariés affiliés depuis 1996."
             }
         },
         {
@@ -188,7 +189,7 @@
     "description": "Calculez votre IRPEF en Italie avec cotisations INPS et impôts régionaux et communaux. Résultat salaire net en euros instantané. Barèmes officiels 2026.",
     "url": "https://netsalaire.com/fr/italie/simulateur-impot/",
     "datePublished": "2026-09-01",
-    "dateModified": "2026-10-02",
+    "dateModified": "2026-12-16",
     "author": {
         "@type": "Organization",
         "name": "Radif Partners",
@@ -646,6 +647,7 @@
                             <li>Revenus de 15 001 a 28 000 EUR : <strong>1 910 EUR</strong> + supplément dégressif</li>
                             <li>Revenus de 28 001 a 50 000 EUR : <strong>1 910 EUR</strong> x coefficient dégressif</li>
                             <li>Au-dela de 50 000 EUR : réduction progressive jusqu'a 0</li>
+                            <li>Jusqu'a 20 000 EUR de revenu : somme non imposable (cuneo fiscale) de 7,1 % du revenu jusqu'a 8 500 EUR, 5,3 % jusqu'a 15 000 EUR et 4,8 % jusqu'a 20 000 EUR</li>
                         </ul>
                     </div>
 
@@ -815,7 +817,7 @@
                         <h3 class="font-semibold text-slate-800">Quelles cotisations INPS sont retenues sur le salaire ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La part du salarié avoisine 9,5&nbsp;% du brut, dont 9,19&nbsp;% au titre de l'IVS, qui finance retraite, invalidité et pensions de réversion, et 0,30&nbsp;% pour le fonds de garantie du TFR. L'employeur verse environ 26&nbsp;% supplémentaires, ce qui porte le coût social total à près de 33&nbsp;% du brut.</p>
+                    <p class="text-slate-600 mt-3">La part du salarié avoisine 9,5&nbsp;% du brut, dont 9,19&nbsp;% au titre de l'IVS, qui finance retraite, invalidité et pensions de réversion, et 0,30&nbsp;% pour le fonds de garantie du TFR. L'employeur verse environ 26&nbsp;% supplémentaires, ce qui porte le coût social total à près de 33&nbsp;% du brut. Au-delà de 56&nbsp;224&nbsp;EUR de salaire annuel, le salarié verse 1&nbsp;% de plus, et les cotisations s'arrêtent à 122&nbsp;295&nbsp;EUR pour les salariés affiliés depuis 1996.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -913,7 +915,7 @@
             </div>
         </div>
     
-      <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-10-02">2 octobre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
+      <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
     <script>
@@ -926,6 +928,20 @@
         const SOCIAL_RATE = 0.10; // ~10% total (INPS ~9.5% + regional/municipal ~2-3% averaged)
         const INPS_RATE = 0.0949; // 9.19% IVS + 0.30% CIGS // INPS employee contribution
         const REGIONAL_RATE = 0.025; // Average regional/municipal tax
+        // Circolare INPS 6/2026 : +1 % au-delà de 56 224 EUR/an, massimale 122 295 EUR (assurés depuis 1996)
+        const INPS_SOGLIA_1PCT = 56224;
+        const INPS_MASSIMALE = 122295;
+
+        function inpsContribution(gross) {
+            const base = Math.min(Math.max(0, gross), INPS_MASSIMALE);
+            return base * INPS_RATE + Math.max(0, base - INPS_SOGLIA_1PCT) * 0.01;
+        }
+
+        // Cuneo fiscale (L. 207/2024, art. 1 c. 4) : somme non imposable jusqu'à 20 000 EUR de revenu
+        function cuneoSomma(r) {
+            if (r <= 0 || r > 20000) return 0;
+            return r * (r <= 8500 ? 0.071 : r <= 15000 ? 0.053 : 0.048);
+        }
         const CURRENCY = ' EUR';
 
         function getAnnualIncome() {
@@ -947,7 +963,7 @@
         function calculateItalianTax(gross) {
             if (gross <= 0) return 0;
             // Taxable income: gross salary minus INPS contributions
-            const income = gross * (1 - INPS_RATE);
+            const income = gross - inpsContribution(gross);
 
             let tax = 0;
             let remainingIncome = income;
@@ -973,8 +989,8 @@
 
             tax = Math.max(0, tax - employeeCredit(income));
 
-            // Add regional/municipal taxes (~2.5% average)
-            tax += income * REGIONAL_RATE;
+            // Add regional/municipal taxes (~2.5% average), dues seulement si l'IRPEF nette est due
+            if (tax > 0) tax += income * REGIONAL_RATE;
 
             return Math.max(0, tax);
         }
@@ -987,8 +1003,9 @@
             const income = getAnnualIncome();
 
             const incomeTax = calculateItalianTax(income);
-            const socialTax = income * INPS_RATE;
-            const totalTax = incomeTax + socialTax;
+            const socialTax = inpsContribution(income);
+            const somma = cuneoSomma(income - socialTax);
+            const totalTax = incomeTax + socialTax - somma;
             const netIncome = income - totalTax;
 
             document.getElementById('income-tax').textContent = formatNumber(Math.round(incomeTax)) + CURRENCY;
