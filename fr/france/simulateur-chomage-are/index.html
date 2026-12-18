@@ -539,7 +539,10 @@
                 <p class="text-xs text-slate-600 mb-3" id="hypotheses">Hypothèses : salaire régulier et emploi continu sur la période. Le salaire journalier de référence vaut alors le brut mensuel × 12 / 365.</p>
                 <!-- Results -->
                 <div class="bg-gradient-to-br from-blue-50 to-brand-50 rounded-xl p-6 border border-blue-200" id="resultat" data-resultat aria-live="polite">
-                    <p class="text-sm text-slate-700 hidden" id="message-resultat"></p>
+                    <div class="hidden" id="message-resultat">
+                        <p class="text-lg font-bold text-amber-700 mb-2" id="message-titre"></p>
+                        <p class="text-sm text-slate-700" id="message-texte"></p>
+                    </div>
                     <div id="bloc-montants">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="text-center">
@@ -1073,24 +1076,23 @@ el('resume-mobile').textContent = montre
                 ? formatNumber(r.areMois) + ' € brut par mois pendant ' + r.dureeJours + ' jours · voir le détail'
                 : invalide
                     ? 'À corriger : ' + r.erreurs[0].message
-                    : 'Droit non établi avec cette durée : il faut environ ' + r.seuilMois + ' mois de travail · voir pourquoi';
+                    : 'Durée trop courte pour estimer : ' + r.seuilMois + ' mois de travail nécessaires · voir pourquoi';
             if (!montre) {
                 // Une saisie invalide efface l'ancien résultat.
                 SORTIES.forEach(id => { el(id).textContent = '—'; });
                 el('duree-mois').textContent = '';
-                if (invalide) {
-                    message.textContent = 'Complétez ou corrigez les champs signalés pour afficher une estimation.';
+if (invalide) {
+                    el('message-titre').textContent = 'Saisie à compléter';
+                    el('message-texte').textContent = r.erreurs[0].message + ' Le montant s\'affiche dès que les champs signalés sont remplis.';
                     nsMesure.erreur(r.erreurs[0].champ);
                 } else {
-                    const seuil = detail
-                        ? 'environ ' + r.seuilJours + ' jours travaillés (5 par semaine au plus)'
-                        : r.seuilMois + ' mois de travail';
-                    message.textContent = 'Avec cette saisie, l\'ouverture de droits n\'est pas établie : il faut '
+                    el('message-titre').textContent = detail
+                        ? 'Durée trop courte pour estimer : environ ' + r.seuilJours + ' jours travaillés nécessaires'
+                        : 'Durée trop courte pour estimer : ' + formatSaisie(parseNumber(el('duree-travail').value)) + ' mois saisis, ' + r.seuilMois + ' nécessaires';
+                    el('message-texte').textContent = 'L\'allocation s\'ouvre à partir de '
                         + (r.reduit ? '108 jours travaillés ou 758 heures' : '130 jours travaillés ou 910 heures')
-                        + ' sur les ' + r.refMois + ' derniers mois, soit ' + seuil + '. France Travail compte en jours et en heures, pas en mois : '
-                        + 'votre droit peut exister si vous atteignez ce seuil'
-                        + (r.reduit ? '.' : ', ou si vous êtes saisonnier ou jamais indemnisé depuis 20 ans (5 mois suffisent).')
-                        + ' Aucun montant n\'est affiché tant que la condition n\'est pas vérifiée.';
+                        + ' sur les ' + r.refMois + ' derniers mois. France Travail compte en jours et en heures : si vous atteignez ce seuil, augmentez la durée saisie pour voir votre montant.'
+                        + (r.reduit ? '' : ' Saisonnier, ou jamais indemnisé depuis 20 ans : 5 mois suffisent, à choisir dans « Votre situation ».');
                 }
                 return;
             }
