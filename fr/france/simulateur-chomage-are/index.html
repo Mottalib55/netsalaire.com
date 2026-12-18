@@ -470,6 +470,7 @@
                             <span>150k€</span>
                         </div>
                     </div>
+                    <a href="#resultat" id="resume-mobile" class="lg:hidden block mt-3 p-3 rounded-lg bg-blue-50 border border-blue-200 text-sm font-medium text-blue-700 text-center"></a>
                     <p class="text-xs text-slate-600 mt-2">Salaire brut habituel, primes comprises, sur la période travaillée. À temps partiel, saisissez le salaire réellement perçu.</p>
                 </div>
 
@@ -552,7 +553,7 @@
                 <div class="ns-pe-resultat">
                 <p class="text-xs text-slate-600 mb-3" id="hypotheses">Hypothèses : salaire régulier et emploi continu sur la période. Le salaire journalier de référence vaut alors le brut mensuel × 12 / 365.</p>
                 <!-- Results -->
-                <div class="bg-gradient-to-br from-blue-50 to-brand-50 rounded-xl p-6 border border-blue-200" data-resultat aria-live="polite">
+                <div class="bg-gradient-to-br from-blue-50 to-brand-50 rounded-xl p-6 border border-blue-200" id="resultat" data-resultat aria-live="polite">
                     <p class="text-sm text-slate-700 hidden" id="message-resultat"></p>
                     <div id="bloc-montants">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1052,6 +1053,9 @@
             el('bloc-net').classList.toggle('hidden', !montre);
             message.classList.toggle('hidden', montre);
 
+            el('resume-mobile').textContent = montre
+                ? 'Allocation estimée : ' + formatNumber(r.areMois) + ' € brut par mois · voir le détail'
+                : 'Pas encore d\'estimation · voir pourquoi';
             if (!montre) {
                 // Une saisie invalide efface l'ancien résultat.
                 SORTIES.forEach(id => { el(id).textContent = '—'; });
