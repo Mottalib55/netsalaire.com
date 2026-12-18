@@ -1403,7 +1403,7 @@
             ctx.fill();
 
             // Update center percentage
-            const netPercent = Math.round((net / total) * 100);
+            const netPercent = total ? Math.round((net / total) * 100) : 0;
             document.getElementById('pie-center-value').textContent = netPercent + '%';
         }
 

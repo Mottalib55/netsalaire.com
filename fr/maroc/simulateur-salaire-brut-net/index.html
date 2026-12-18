@@ -1414,9 +1414,9 @@
             document.getElementById('bar-ir').style.width = (irMois / maxBar * 100) + '%';
 
             // Chart percentages
-            const netRate = result.net / result.brut;
-            const cotisRate = (result.cnss + result.amo) / result.brut;
-            const irRate = result.ir / result.brut;
+            const netRate = result.brut ? result.net / result.brut : 0;
+            const cotisRate = result.brut ? (result.cnss + result.amo) / result.brut : 0;
+            const irRate = result.brut ? result.ir / result.brut : 0;
 
             document.getElementById('taux-net').textContent = Math.round(netRate * 100) + '%';
             document.getElementById('legend-net').textContent = Math.round(netRate * 100) + '%';

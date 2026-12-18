@@ -492,6 +492,7 @@
                     <p class="text-sm text-slate-600 font-medium mb-2">Estimation de votre APL mensuelle</p>
                     <p id="montant-apl" class="text-5xl font-bold text-slate-900 mb-2">0 €</p>
                     <p id="apl-annuel" class="text-slate-600">soit <span class="font-semibold">0 €</span> par an</p>
+                    <p id="apl-message" class="hidden mt-3 text-sm font-semibold text-amber-700" role="status"></p>
                 </div>
 
                 <div class="mt-6 pt-6 border-t border-slate-200">
@@ -1040,8 +1041,17 @@
             if (apl > aplMax) apl = aplMax;
 
             // APL minimum versable
+            var aplCalculee = apl;
             if (apl < APL_MIN) apl = 0;
             if (apl < 0) apl = 0;
+
+            // Un « 0 € » sans explication laisse croire que le simulateur est en panne.
+            var msg = document.getElementById('apl-message');
+            msg.textContent = apl > 0 ? ''
+                : !(loyer > 0) ? 'Indiquez votre loyer mensuel pour obtenir une estimation.'
+                : aplCalculee > 0 ? 'Aide calculée inférieure à 15 € par mois : en dessous de ce seuil, l\'APL n\'est pas versée.'
+                : 'Pas d\'APL avec cette saisie : vos revenus sont trop élevés pour ce loyer. Votre participation personnelle dépasse le loyer pris en compte.';
+            msg.classList.toggle('hidden', apl > 0);
 
             // ---- 5. Affichage ----
             document.getElementById('montant-apl').textContent = Math.round(apl) + ' \u20AC';

@@ -1140,6 +1140,7 @@
                                 <span class="text-5xl font-bold tracking-tight" id="result-tax">0 EUR</span>
                             </div>
                             <p class="text-sm text-slate-300 mb-4">Impôt sur le revenu estime</p>
+                            <p id="result-zero" class="hidden text-sm font-semibold text-amber-400 mb-4" role="status">Non imposable avec ces revenus : après application du barème et de la décote, l'impôt calculé est nul.</p>
 
                             <div class="h-1.5 w-full bg-slate-700 rounded-full mb-6 overflow-hidden">
                                 <div id="tax-progress-bar" class="h-full bg-gradient-to-r from-brand-600 to-brand-500 chart-transition rounded-full" style="width: 0%"></div>
@@ -2099,6 +2100,8 @@
             }
 
             $('#result-tax').textContent = formatMoney(data.tax);
+            // Un « 0 EUR » sans explication laisse croire que le simulateur est en panne.
+            $('#result-zero').classList.toggle('hidden', !(data.grossIncome > 0 && data.tax === 0));
             $('#result-avg-rate').textContent = formatPercent(data.avgRate);
             $('#result-marginal-rate').textContent = (data.marginalRate * 100).toFixed(0) + '%';
             $('#tax-progress-bar').style.width = Math.min(data.avgRate * 2.5, 100) + '%';
