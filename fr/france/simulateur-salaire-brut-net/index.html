@@ -637,7 +637,12 @@
                                             <button type="button" onclick="setNombreMois(16)" id="btn-mois-16" class="py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50">16</button>
                                         </div>
                                     </div>
-                                    <p class="text-xs text-slate-600 mt-1.5 text-center">Prime = salaire annuel / nb mois</p>
+                                    <label for="mois-base" class="block text-xs font-medium text-slate-600 mt-2 mb-1">Quand le nombre de mois change</label>
+                                    <select id="mois-base" class="w-full text-xs border border-slate-200 rounded-md py-2 px-2 bg-white text-slate-700" onchange="setNombreMois(getNombreMois())">
+                                        <option value="mensuel">Mon brut mensuel reste le même, l'annuel augmente</option>
+                                        <option value="annuel">Mon brut annuel reste le même, il est réparti sur plus de mois</option>
+                                    </select>
+                                    <p class="text-xs text-slate-600 mt-1.5">Un 13e mois ou une prime équivalente compte pour un mois de salaire : annuel = mensuel × nombre de mois.</p>
                                     <input type="hidden" id="nombre-mois" value="12">
                                 </div>
                             </div>
@@ -1214,7 +1219,8 @@
                     btn.className = 'py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50';
                 }
             }
-            updateFromBrutMensuel();
+            // 13e mois en plus du salaire actuel, ou même enveloppe annuelle répartie autrement : au visiteur de le dire.
+            if (document.getElementById('mois-base').value === 'annuel') syncAll('brutAnnuel', parseNumber(brutAnnuel.value)); else updateFromBrutMensuel();
         }
 
         // === UTILITIES ===
