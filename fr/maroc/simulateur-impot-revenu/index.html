@@ -1239,6 +1239,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-10-02">2 octobre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/mesure.js"></script>
     <script>
         // Init Icons
         lucide.createIcons();
@@ -1307,22 +1308,9 @@
         const moneyFmt = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
         const pctFmt = new Intl.NumberFormat('fr-MA', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-        // === GA4 EVENT TRACKING ===
-        let lastTrackedIncome = 0;
-        let trackingTimeout = null;
+        // === Mesure d'usage : aucune saisie transmise (voir /assets/js/mesure.js) ===
         function trackTaxCalculation(income, status) {
-            clearTimeout(trackingTimeout);
-            trackingTimeout = setTimeout(() => {
-                if (Math.abs(income - lastTrackedIncome) < 1000) return;
-                lastTrackedIncome = income;
-                if (typeof gtag === 'function') {
-                    gtag('event', 'tax_calculation', {
-                        'event_category': 'Simulateur Impot MA',
-                        'event_label': status,
-                        'value': Math.round(income)
-                    });
-                }
-            }, 1500);
+            nsMesure.resultat('tax_calculation');
         }
 
         // Format number with spaces (1000000 -> 1 000 000)

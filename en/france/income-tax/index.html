@@ -1924,7 +1924,8 @@
                 if (state.dons66 > 0) params.set('dons66', state.dons66);
                 if (state.dons75 > 0) params.set('dons75', state.dons75);
             }
-            history.replaceState(null, '', window.location.pathname + '?' + params.toString());
+            // Les revenus ne sont pas écrits dans l'adresse : elle est transmise aux outils de mesure d'audience.
+            if (window.location.search) history.replaceState(null, '', window.location.pathname);
         }
 
         function loadFromURL() {
@@ -1937,6 +1938,8 @@
             if (params.has('foncier')) { state.incomeFoncier = parseInt(params.get('foncier')) || 0; $('#income-foncier').value = state.incomeFoncier; }
             if (params.has('per')) { state.hasPer = true; state.perAmount = parseInt(params.get('per')) || 0; $('#has-per').checked = true; $('#per-amount').value = state.perAmount; $('#per-slider').value = Math.min(state.perAmount, 30000); $('#per-details').classList.remove('hidden'); if (params.has('plafond')) { state.perPlafond = parseInt(params.get('plafond')) || 0; $('#per-plafond').value = state.perPlafond; } }
             if (params.has('dons66') || params.has('dons75')) { state.hasDons = true; $('#has-dons').checked = true; $('#dons-details').classList.remove('hidden'); if (params.has('dons66')) { state.dons66 = parseInt(params.get('dons66')) || 0; $('#dons-66').value = state.dons66; $('#dons-66-slider').value = Math.min(state.dons66, 10000); } if (params.has('dons75')) { state.dons75 = parseInt(params.get('dons75')) || 0; $('#dons-75').value = state.dons75; $('#dons-75-slider').value = Math.min(state.dons75, 2000); } }
+            // Lien reçu : les valeurs sont lues, puis retirées de l'adresse avant le chargement des mesures d'audience.
+            if (window.location.search) history.replaceState(null, '', window.location.pathname);
             updateVisibility();
         }
 

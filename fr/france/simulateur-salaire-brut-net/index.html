@@ -1132,41 +1132,20 @@
     </footer>
 
     <script src="/assets/js/brut-net-fr.js"></script>
+    <script src="/assets/js/mesure.js"></script>
     <script>
         // === CONFIGURATION ===
         // Taux et plafonds 2026 : assets/js/brut-net-fr.js (sources en tête du fichier)
         const MOTEUR = window.BRUT_NET_FR;
         const WEEKS_PER_YEAR = 52;
 
-        // === GA4 EVENT TRACKING ===
-        let lastTrackedValue = 0;
-        let trackingTimeout = null;
-
+        // === Mesure d'usage : aucune saisie transmise (voir /assets/js/mesure.js) ===
         function trackCalculation(brutAnnuel, statut) {
-            // Debounce: track only after 1.5s of inactivity
-            clearTimeout(trackingTimeout);
-            trackingTimeout = setTimeout(() => {
-                // Avoid duplicate tracking for same value
-                if (Math.abs(brutAnnuel - lastTrackedValue) < 1000) return;
-                lastTrackedValue = brutAnnuel;
-
-                if (typeof gtag === 'function') {
-                    gtag('event', 'calculation', {
-                        'event_category': 'Simulateur Brut Net',
-                        'event_label': statut,
-                        'value': Math.round(brutAnnuel)
-                    });
-                }
-            }, 1500);
+            nsMesure.resultat('calculation');
         }
 
         function trackStatusChange(statut) {
-            if (typeof gtag === 'function') {
-                gtag('event', 'select_status', {
-                    'event_category': 'Simulateur Brut Net',
-                    'event_label': statut
-                });
-            }
+            nsMesure.action('select_status');
         }
 
         // === DOM ELEMENTS ===

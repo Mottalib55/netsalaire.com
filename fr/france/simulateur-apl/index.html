@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8509347331076245" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        function loadGA() {
+            if (window.gaLoaded) return;
+            window.gaLoaded = true;
+            var script = document.createElement('script');
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z328SB8DZ8';
+            script.async = true;
+            document.head.appendChild(script);
+            gtag('js', new Date());
+            gtag('config', 'G-Z328SB8DZ8');
+        }
+        ['scroll', 'click', 'touchstart', 'keydown'].forEach(function(evt) {
+            window.addEventListener(evt, loadGA, {once: true, passive: true});
+        });
+        setTimeout(loadGA, 3000);
+    </script>
     <title>APL 2026 : calcul de l'aide au logement versée par la CAF</title>
     <meta name="description" content="Combien allez-vous toucher ? Estimez votre APL avec les barèmes CAF 2026 : locataires, étudiants et colocataires. Résultat immédiat, sans inscription.">
     <meta name="keywords" content="simulateur APL 2026, calcul aide logement gratuit, APL CAF simulation, eligibilite APL locataire, allocation logement calcul">
@@ -847,6 +866,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-10-02">2 octobre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/mesure.js"></script>
     <script>
         // ============================================================
         // Barème APL 2026 – Formule officielle CAF
@@ -972,22 +992,9 @@
             const v = parseNum(this.value); if (v > 0) this.value = formatNum(v);
         });
 
-        // === GA4 EVENT TRACKING ===
-        let lastTrackedLoyer = 0;
-        let trackingTimeout = null;
+        // === Mesure d'usage : aucune saisie transmise (voir /assets/js/mesure.js) ===
         function trackAPLCalculation(loyer, zone) {
-            clearTimeout(trackingTimeout);
-            trackingTimeout = setTimeout(function() {
-                if (Math.abs(loyer - lastTrackedLoyer) < 50) return;
-                lastTrackedLoyer = loyer;
-                if (typeof gtag === 'function') {
-                    gtag('event', 'calculation', {
-                        'event_category': 'Simulateur APL',
-                        'event_label': 'Zone ' + zone,
-                        'value': Math.round(loyer)
-                    });
-                }
-            }, 1500);
+            nsMesure.resultat('calculation');
         }
 
         function calculerAPL() {
