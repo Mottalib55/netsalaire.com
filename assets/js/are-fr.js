@@ -23,6 +23,7 @@
  *
  * shortcut: le seuil d'exonération CSG/CRDS est déduit du SMIC horaire du 1er décembre 2026 (12,51 € × 35 / 7) ;
  * l'Unédic publiait 61 € au 1er janvier 2026. À remplacer par le chiffre publié dès qu'il paraît.
+ * Le simulateur France Travail, le 2026-12-18, ne retient ni CSG ni CRDS sur 62,14 € par jour : le seuil dépasse bien 62,14 €.
  */
 (function (racine) {
     'use strict';
@@ -57,6 +58,8 @@
     };
 
     function fini(x) { return typeof x === 'number' && isFinite(x); }
+    // France Travail arrondit au centime l'allocation journalière et chaque retenue (recette du 2026-12-18).
+    function centime(x) { return Math.round(x * 100 + 1e-9) / 100; }
 
     // Montant journalier brut. quotite = heures travaillées / heures d'un temps plein (1 pour un temps plein).
     function montant(sjr, quotite) {
@@ -64,7 +67,7 @@
         var m2 = sjr * P.TAUX_2 + P.PARTIE_FIXE * quotite;
         var minimum = P.ARE_MIN * quotite;
         var plafond = sjr * P.PLAFOND;
-        var are = Math.min(Math.max(m1, m2, minimum), plafond);
+        var are = centime(Math.min(Math.max(m1, m2, minimum), plafond));
         return { m1: m1, m2: m2, minimum: minimum, plafond: plafond, are: are };
     }
 
@@ -77,13 +80,13 @@
 
     // Retenues sur une journée d'allocation. csg : 'normal', 'reduit' ou 'exonere'.
     function net(are, sjr, csg, tauxImpot) {
-        var retraite = Math.min(sjr * P.RETRAITE, Math.max(0, are - P.ARE_MIN));
+        var retraite = centime(Math.min(sjr * P.RETRAITE, Math.max(0, are - P.ARE_MIN)));
         var apres = are - retraite;
         var assiette = apres * P.ASSIETTE;
         // Les contributions ne peuvent pas faire passer l'allocation sous le SMIC journalier.
         var marge = Math.max(0, apres - P.SEUIL_CSG);
-        var csgJour = Math.min(assiette * P.CSG[csg], marge);
-        var crds = csg === 'exonere' ? 0 : Math.min(assiette * P.CRDS, marge - csgJour);
+        var csgJour = centime(Math.min(assiette * P.CSG[csg], marge));
+        var crds = csg === 'exonere' ? 0 : centime(Math.min(assiette * P.CRDS, marge - csgJour));
         var avantImpot = apres - csgJour - crds;
         var imposable = apres - Math.min(csgJour, assiette * P.CSG_DEDUCTIBLE);
         var impot = fini(tauxImpot) ? imposable * tauxImpot : null;
@@ -167,7 +170,21 @@
         return r;
     }
 
-    var api = { P: P, montant: montant, duree: duree, net: net, calculer: calculer };
+    /*
+     * Mois avec un emploi salarié repris (unedic.org, « Cumul ARE-Rémunération », mise à jour le 5 octobre 2026) :
+     * jours payés = (allocation × 30 − 70 % du salaire brut) / allocation, arrondi à l'entier le plus proche ;
+     * salaire + allocation ne dépasse pas le salaire de référence, SJR × 30,42.
+     * shortcut: au plafond, la fiche ne donne pas l'arrondi ; les jours sont arrondis vers le bas pour ne pas le dépasser.
+     */
+    function reprise(are, sjr, salaire) {
+        var jours = Math.max(0, Math.min(30, Math.round((are * 30 - salaire * 0.70) / are)));
+        var plafond = sjr * 30.42;
+        var plafonne = salaire + jours * are > plafond;
+        if (plafonne) jours = Math.max(0, Math.floor((plafond - salaire) / are));
+        return { jours: jours, are: jours * are, total: salaire + jours * are, plafond: plafond, plafonne: plafonne };
+    }
+
+    var api = { P: P, montant: montant, duree: duree, net: net, reprise: reprise, calculer: calculer };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     racine.ARE_FR = api;
 })(typeof window !== 'undefined' ? window : globalThis);

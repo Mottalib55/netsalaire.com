@@ -80,7 +80,7 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   const r = calc({ salaireMensuel: 8000 });
   const are = 8000 * 12 / 365 * 0.57;
   verifier(proche(r.are, are) && proche(r.areDegressive, are * 0.7), '8 000 € : allocation réduite de 30 % au 7e mois');
-  verifier(proche(r.total, are * 182 + are * 0.7 * (548 - 182), 0.5), '8 000 € : total avec dégressivité');
+  verifier(proche(r.total, are * 182 + are * 0.7 * (548 - 182), 2), '8 000 € : total avec dégressivité');
   verifier(calc({ salaireMensuel: 8000, age: '53-54' }).areDegressive === null, '55 ans et plus : pas de dégressivité');
   verifier(calc({ salaireMensuel: 3000 }).areDegressive === null, '3 000 € : pas de dégressivité');
   const plancher = calc({ salaireMensuel: 5500 });
@@ -120,6 +120,38 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   verifier(champs(calc({ detail: { salaires: 9000, joursContrat: 700, joursSans: 100 } })) === 'detail-jours', 'détaillé : hors période de référence');
 }
 
+// 7 bis. Reprise d'activité : exemple de la fiche Unédic (SJR 100 €, allocation 57 €, salaire repris 2 100 € → 4 jours, 228 €)
+{
+  const ex = A.reprise(57, 100, 2100);
+  verifier(ex.jours === 4 && proche(ex.are, 228) && proche(ex.total, 2328) && !ex.plafonne, `reprise Unédic : ${ex.jours} jours, ${ex.are} €`);
+  verifier(A.reprise(57, 100, 0).jours === 30, 'reprise : sans salaire, 30 jours payés');
+  verifier(A.reprise(57, 100, 5000).jours === 0, 'reprise : salaire élevé, aucun jour payé, jamais de montant négatif');
+  const haut = A.reprise(57, 60, 1500); // cas d'école : le plafond ne joue pas avec les taux habituels
+  verifier(haut.total <= haut.plafond + 0.005 && haut.plafonne, 'reprise : salaire + allocation plafonnés au salaire de référence');
+}
+
+// 7 ter. Recette : comparaison avec le simulateur France Travail « Perte d'un emploi salarié », relevée le 2026-12-18.
+// Entrées fictives : né(e) le 15/06/1990, un seul contrat à 35 h terminé le 30/11/2026 (fin de CDD), sans congés payés
+// ni suspension, hors Alsace-Moselle, déjà indemnisé(e) dans les 20 ans. Résultat officiel : net pour 30 jours, durée.
+// Écart constaté : 0,00 € et 0 jour sur les six cas. Non comparés : 4 mois de travail, temps partiel à 50 %, 55 ans et plus.
+{
+  const FT = [
+    // [brut mensuel, mois travaillés, quotité, net officiel pour 30 jours, durée officielle]
+    [1500, 24, 100, 963.9, 548],
+    [1500, 6, 100, 963.9, 182],
+    [1500, 24, 80, 914.1, 548],   // 28 h par semaine
+    [3500, 24, 100, 1864.2, 548], // sous le SMIC journalier après retenue retraite : ni CSG ni CRDS
+    [4000, 24, 100, 1989.9, 548],
+    [8000, 24, 100, 3980.4, null], // l'officiel affiche 182 jours à taux plein avant dégressivité
+  ];
+  for (const [brut, mois, quotite, netOfficiel, dureeOfficielle] of FT) {
+    const r = calc({ salaireMensuel: brut, mois, temps: quotite < 100 ? 'partiel' : 'plein', quotite });
+    const netMois = Math.round(r.net[0].avantImpot * 30 * 10) / 10;
+    verifier(proche(netMois, netOfficiel, 0.051), `France Travail ${brut} €, ${mois} mois, ${quotite} % : net ${netMois} (officiel ${netOfficiel})`);
+    if (dureeOfficielle) verifier(r.dureeJours === dureeOfficielle, `France Travail ${brut} €, ${mois} mois : ${r.dureeJours} jours (officiel ${dureeOfficielle})`);
+  }
+}
+
 // 8. Page : plus de durée forcée, de promesse de délai de carence ni de montant envoyé aux mesures d'audience
 {
   const page = readFileSync(join(racine, 'fr/france/simulateur-chomage-are/index.html'), 'utf8');
@@ -127,6 +159,8 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   verifier(!/carence\./.test(page.slice(0, 3000)), 'page : la description promet encore un délai de carence');
   verifier(!/75(\s|&nbsp;)?% du (SJR|salaire journalier)/.test(page), 'page : plafond de 75 % encore cité (70 % depuis le 1er avril 2025)');
   verifier(page.includes('/assets/js/are-fr.js'), 'page : moteur are-fr.js non chargé');
+  verifier(!/salaire-annuel|salaire-slider/.test(page), 'page : il reste plusieurs champs de salaire modifiables');
+  verifier(!/\.value = formatNumber\(/.test(page), 'page : un champ est encore réécrit pendant la frappe');
   for (const f of ['fr/france/simulateur-chomage-are', 'fr/france/simulateur-salaire-brut-net', 'fr/france/simulateur-apl',
     'fr/france/simulateur-impot-revenu', 'fr/france/simulateur-indemnite-kilometrique', 'fr/france/creche-tarifs',
     'fr/maroc/simulateur-salaire-brut-net', 'fr/maroc/simulateur-impot-revenu']) {
