@@ -674,7 +674,7 @@
                             <li><strong>AMO</strong>: 2.26% of gross, no cap</li>
                             <li><strong>Professional expenses</strong>: 35% of gross up to 78,000 MAD/year, 25% above (max 35,000 MAD/year)</li>
                             <li><strong>IR</strong>: Progressive brackets from 0% to 37%</li>
-                            <li><strong>Family allowance</strong>: 500 MAD/year per dependent (max 3,000 MAD)</li>
+                            <li><strong>Family allowance</strong>: 600 MAD/year per dependent (max 3,600 MAD)</li>
                         </ul>
                         <p class="mt-4">The overall deduction rate varies by salary: the higher the salary, the higher the marginal IR rate.</p>
                     </div>
@@ -692,7 +692,7 @@
                         <p>The <strong>CNSS</strong> (National Social Security Fund) deducts 4.48% of gross salary, but this rate only applies up to a ceiling of 6,000 MAD per month. <strong>AMO</strong> (Mandatory Health Insurance) represents 2.26% with no ceiling.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Income Tax (IR)</h3>
-                        <p>Morocco's IR uses <strong>progressive brackets</strong> ranging from 0% to 37%. Income below 40,000 MAD/year is exempt. Family allowances reduce tax by 500 MAD per dependent.</p>
+                        <p>Morocco's IR uses <strong>progressive brackets</strong> ranging from 0% to 37%. Income below 40,000 MAD/year is exempt. Family allowances reduce tax by 600 MAD per dependent.</p>
                     </div>
                 </div>
             </section>
@@ -853,7 +853,7 @@
                             <li>Subtract CNSS and AMO contributions</li>
                             <li>Subtract the professional expenses deduction (35% of gross up to 78,000 MAD a year, 25% above, capped at 35,000 MAD)</li>
                             <li>Apply the progressive IR brackets to the resulting taxable income</li>
-                            <li>Subtract the family allowance deduction (500 MAD per dependent per year, max 6 dependents = 3,000 MAD)</li>
+                            <li>Subtract the family allowance deduction (600 MAD per dependent per year, max 6 dependents = 3,600 MAD)</li>
                         </ul>
                         <p>The use of a <strong>deduction amount</strong> (somme a deduire) for each bracket simplifies the calculation. Rather than computing tax on each bracket separately, you apply the marginal rate to the full taxable income and subtract the cumulative deduction for that bracket.</p>
 
@@ -1007,8 +1007,8 @@
         const FP_RATE_HIGH = 0.25;
         const FP_THRESHOLD = 78000;
         const FP_CAP_ANNUAL = 35000; // MAD/year
-        const FAMILY_DEDUCTION = 500; // MAD/year per dependent
-        const FAMILY_DEDUCTION_CAP = 3000; // MAD/year max
+        const FAMILY_DEDUCTION = 600; // MAD/year per dependent
+        const FAMILY_DEDUCTION_CAP = 3600; // MAD/year max
         const WEEKS_PER_YEAR = 52;
         const MONTHS_PER_YEAR = 12;
         const HOURS_PER_WEEK = 44; // Morocco standard

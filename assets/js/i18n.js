@@ -205,8 +205,8 @@ const translations = {
     },
     'faq.maroc_family_title': { fr: 'Comment fonctionne l\'abattement familial au Maroc ?', en: 'How does the family allowance work in Morocco?' },
     'faq.maroc_family_text': {
-        fr: 'L\'abattement familial réduit l\'IR de 500 DH par an et par personne à charge (conjoint et enfants), dans la limite de 3 000 DH par an (soit 6 personnes maximum).',
-        en: 'The family allowance reduces income tax by 500 DH per year per dependent (spouse and children), up to a limit of 3,000 DH per year (maximum 6 people).'
+        fr: 'L\'abattement familial réduit l\'IR de 600 DH par an et par personne à charge (conjoint et enfants), dans la limite de 3 600 DH par an (soit 6 personnes maximum).',
+        en: 'The family allowance reduces income tax by 600 DH per year per dependent (spouse and children), up to a limit of 3,600 DH per year (maximum 6 people).'
     },
     'faq.maroc_pro_title': { fr: 'Que sont les frais professionnels de 20% ?', en: 'What is the 20% professional expenses deduction?' },
     'faq.maroc_pro_text': {
@@ -255,7 +255,7 @@ const translations = {
     'sim.divorced': { fr: 'Divorcé(e)', en: 'Divorced' },
     'sim.widowed': { fr: 'Veuf(ve)', en: 'Widowed' },
     'sim.children': { fr: 'Enfants à charge', en: 'Dependent children' },
-    'sim.children_note': { fr: 'Enfants à charge (-21 ans ou handicap)', en: 'Dependent children (under 21 or disabled)' },
+    'sim.children_note': { fr: 'Enfants à charge (27 ans au plus ou handicap)', en: 'Dependent children (27 or under, or disabled)' },
     'sim.net_salary': { fr: 'Salaire Net', en: 'Net Salary' },
     'sim.net_before_tax': { fr: 'Salaire Net avant IR', en: 'Net Salary before Tax' },
     'sim.net_after_tax': { fr: 'Salaire Net après IR', en: 'Net Salary after Tax' },
@@ -584,7 +584,7 @@ const translations = {
     'sim_ma.cnss_desc': { fr: '(Caisse Nationale de S\u00e9curit\u00e9 Sociale) : 4.48% du brut, plafonn\u00e9 \u00e0 6 000 MAD/mois.', en: '(National Social Security Fund): 4.48% of gross, capped at 6,000 MAD/month.' },
     'sim_ma.amo_desc': { fr: '(Assurance Maladie Obligatoire) : 2.26% du brut, sans plafond.', en: '(Mandatory Health Insurance): 2.26% of gross, no cap.' },
     'sim_ma.pro_expenses_desc': { fr: 'D\u00e9duction forfaitaire de 20% du brut apr\u00e8s cotisations (plafonn\u00e9e \u00e0 30 000 MAD/an).', en: 'Flat 20% deduction from gross after contributions (capped at 30,000 MAD/year).' },
-    'sim_ma.family_allowance_desc': { fr: '500 MAD/an par personne \u00e0 charge (conjoint + enfants), plafonn\u00e9 \u00e0 3 000 MAD/an.', en: '500 MAD/year per dependent (spouse + children), capped at 3,000 MAD/year.' },
+    'sim_ma.family_allowance_desc': { fr: '600 MAD/an par personne \u00e0 charge (conjoint + enfants), plafonn\u00e9 \u00e0 3 600 MAD/an.', en: '600 MAD/year per dependent (spouse + children), capped at 3,600 MAD/year.' },
     'sim_ma.netsalaire_desc': { fr: 'Simulateurs fiscaux gratuits pour la France et le Maroc. Comparez, simulez, optimisez.', en: 'Free tax simulators for France and Morocco. Compare, simulate, optimize.' },
 
     // ==========================================
