@@ -2184,7 +2184,7 @@
                 const rowClass = isActive ? 'text-slate-900 font-medium' : 'text-slate-600';
                 const bgClass = isActive ? 'bg-brand-50/50' : '';
                 let trancheLabel;
-                if (i === 0) trancheLabel = `Jusqu'a ${formatMoney(t.to)}`;
+                if (i === 0) trancheLabel = `Jusqu'à ${formatMoney(t.to)}`;
                 else if (t.to === Infinity) trancheLabel = `Au-delà de ${formatMoney(t.from)}`;
                 else trancheLabel = `${formatMoney(t.from + 1)} - ${formatMoney(t.to)}`;
                 return `<tr class="${bgClass}"><td class="py-1.5 pr-2 ${rowClass}">${trancheLabel}</td><td class="py-1.5 text-right ${rowClass}">${formatMoney(t.amount)}</td><td class="py-1.5 text-right ${rowClass}">${(t.rate * 100).toFixed(0)}%</td><td class="py-1.5 text-right ${isActive ? 'text-brand-600 font-semibold' : 'text-slate-600'}">${formatMoney(t.tax)}</td></tr>`;
