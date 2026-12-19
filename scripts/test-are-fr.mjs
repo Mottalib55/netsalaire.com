@@ -57,7 +57,9 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   const haut = calc({ salaireMensuel: 3000 });
   verifier(proche(haut.are, 3000 * 12 / 365 * 0.57), '3 000 € : 57 % du SJR');
   const bas = calc({ salaireMensuel: 1000 });
-  verifier(proche(bas.are, 1000 * 12 / 365 * 0.70), '1 000 € : plafond de 70 % du SJR');
+  verifier(proche(bas.are, 1000 * 12 / 365 * 0.75) && Math.round(bas.areMois) === 740, '1 000 € : plafond de 75 % du SJR, 740 € par mois');
+  // Tableau Unédic « Paramètres utiles avril 2026 » p. 23 : 75 % sous 1 303,05 €, allocation minimale au-dessus
+  verifier(proche(calc({ salaireMensuel: 1303 }).are, 32.13, 0.01) && proche(calc({ salaireMensuel: 1350 }).are, 32.13), '1 303 € et 1 350 € : allocation minimale 32,13 €');
 }
 
 // 4. Temps partiel : partie fixe et minimum proratisés, salaire non réduit
@@ -72,7 +74,7 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   verifier(p50.are < p80.are && p80.are < p100.are, 'temps partiel : 50 % < 80 % < 100 % à 1 500 € brut');
   verifier(champs(calc({ temps: 'partiel', quotite: NaN })) === 'quotite', 'temps partiel sans quotité : la quotité est demandée');
   const m = A.montant(20, 0.5);
-  verifier(proche(m.minimum, 16.065) && proche(m.are, 14), 'minimum proratisé (16,07 €) puis plafond de 70 % du SJR');
+  verifier(proche(m.minimum, 16.065) && proche(m.are, 15), 'minimum proratisé (16,07 €) puis plafond de 75 % du SJR');
 }
 
 // 5. Dégressivité : moins de 55 ans, au-delà de 92,57 € par jour, −30 % après 182 jours, plancher 92,57 €
@@ -157,7 +159,7 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   const page = readFileSync(join(racine, 'fr/france/simulateur-chomage-are/index.html'), 'utf8');
   verifier(!/Math\.max\(6/.test(page), 'page : la durée de travail est encore forcée à 6');
   verifier(!/carence\./.test(page.slice(0, 3000)), 'page : la description promet encore un délai de carence');
-  verifier(!/75(\s|&nbsp;)?% du (SJR|salaire journalier)/.test(page), 'page : plafond de 75 % encore cité (70 % depuis le 1er avril 2025)');
+  verifier(!/70(\s|&nbsp;)?% du (SJR|salaire journalier)/.test(page), 'page : plafond de 70 % cité (l\'Unédic et France Travail écrivent 75 %)');
   verifier(page.includes('/assets/js/are-fr.js'), 'page : moteur are-fr.js non chargé');
   verifier(!/salaire-annuel|salaire-slider/.test(page), 'page : il reste plusieurs champs de salaire modifiables');
   verifier(!/\.value = formatNumber\(/.test(page), 'page : un champ est encore réécrit pendant la frappe');

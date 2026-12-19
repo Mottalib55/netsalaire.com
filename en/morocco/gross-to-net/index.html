@@ -485,17 +485,17 @@
                             </div>
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
-                                    <label class="salary-label">Annual (Dh)</label>
+                                    <label class="salary-label" for="brut-annuel">Annual (Dh)</label>
                                     <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="180,000" value="180,000">
                                     <div class="text-xs text-slate-400 text-right mt-1" id="brut-annuel-eur">≈ €16,667</div>
                                 </div>
                                 <div>
-                                    <label class="salary-label">Monthly (Dh)</label>
+                                    <label class="salary-label" for="brut-mensuel">Monthly (Dh)</label>
                                     <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="15,000" value="15,000">
                                     <div class="text-xs text-slate-400 text-right mt-1" id="brut-mensuel-eur">≈ €1,389</div>
                                 </div>
                                 <div>
-                                    <label class="salary-label">Hourly (Dh)</label>
+                                    <label class="salary-label" for="brut-horaire">Hourly (Dh)</label>
                                     <input type="text" inputmode="numeric" id="brut-horaire" class="input-salary" placeholder="86.54" value="86.54">
                                     <div class="text-xs text-slate-400 text-right mt-1" id="brut-horaire-eur">≈ €8.01</div>
                                 </div>
@@ -504,7 +504,7 @@
                             <div class="mt-3">
                                 <input type="range" id="brut-slider" min="36000" max="600000" step="6000" value="180000"
                                        class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600 touch-pan-x"
-                                       style="-webkit-appearance: none; padding: 8px 0;">
+                                       style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual gross salary">
                                 <div class="flex justify-between text-xs text-slate-400 mt-1">
                                     <span>3,000 Dh/mo</span>
                                     <span>50,000 Dh/mo</span>
@@ -521,17 +521,17 @@
                             </div>
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
-                                    <label class="salary-label">Annual (Dh)</label>
+                                    <label class="salary-label" for="net-annuel">Annual (Dh)</label>
                                     <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="145,000">
                                     <div class="text-xs text-slate-400 text-right mt-1" id="net-annuel-eur">≈ €13,426</div>
                                 </div>
                                 <div>
-                                    <label class="salary-label">Monthly (Dh)</label>
+                                    <label class="salary-label" for="net-mensuel">Monthly (Dh)</label>
                                     <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="12,083">
                                     <div class="text-xs text-slate-400 text-right mt-1" id="net-mensuel-eur">≈ €1,119</div>
                                 </div>
                                 <div>
-                                    <label class="salary-label">Hourly (Dh)</label>
+                                    <label class="salary-label" for="net-horaire">Hourly (Dh)</label>
                                     <input type="text" inputmode="numeric" id="net-horaire" class="input-salary input-salary-net" placeholder="69.71">
                                     <div class="text-xs text-slate-400 text-right mt-1" id="net-horaire-eur">≈ €6.45</div>
                                 </div>

@@ -408,7 +408,7 @@
                     <div class="sticky top-0 bg-white pb-2 pt-1 z-10">
                         <div class="relative">
                             <iconify-icon icon="lucide:search" width="16" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600"></iconify-icon>
-                            <input id="mobile-country-search" type="text" placeholder="Rechercher un pays..." class="w-full pl-9 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-brand-300 focus:ring-2 focus:ring-brand-100 outline-none transition-all" autocomplete="off">
+                            <input id="mobile-country-search" type="text" placeholder="Rechercher un pays..." class="w-full pl-9 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-brand-300 focus:ring-2 focus:ring-brand-100 outline-none transition-all" autocomplete="off" aria-label="Rechercher un pays">
                         </div>
                     </div>
                     <div id="mobile-country-list" class="space-y-3 px-1"></div>
@@ -464,7 +464,7 @@
 
                         <!-- France Input -->
                         <div class="relative group order-1 sm:order-2">
-                            <label class="block text-xs font-medium text-slate-600 mb-1.5">France (EUR)</label>
+                            <label class="block text-xs font-medium text-slate-600 mb-1.5" for="input-eur">France (EUR)</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 font-medium text-sm">€</span>
                                 <input type="text" inputmode="numeric" id="input-eur" class="w-full pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all-300" placeholder="0">
@@ -479,7 +479,7 @@
 
                         <!-- Morocco Input -->
                         <div class="relative group order-3 sm:order-1">
-                            <label class="block text-xs font-medium text-slate-600 mb-1.5">Maroc (MAD)</label>
+                            <label class="block text-xs font-medium text-slate-600 mb-1.5" for="input-mad">Maroc (MAD)</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 font-medium text-sm">Dh</span>
                                 <input type="text" inputmode="numeric" id="input-mad" class="w-full pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all-300" placeholder="0">
@@ -489,7 +489,7 @@
 
                     <div class="flex items-center gap-2 mt-2">
                         <span class="text-[10px] text-slate-600 font-medium" data-i18n="comp.exchange_rate">Taux DH/EUR du jour :</span>
-                        <input type="number" id="exchange-rate" value="10.8" class="w-16 py-0.5 px-1 text-[10px] font-mono text-slate-600 bg-slate-50 border border-slate-200 rounded text-center focus:outline-none focus:border-slate-400">
+                        <input type="number" id="exchange-rate" value="10.8" class="w-16 py-0.5 px-1 text-[10px] font-mono text-slate-600 bg-slate-50 border border-slate-200 rounded text-center focus:outline-none focus:border-slate-400" aria-label="Taux DH/EUR du jour">
                         <span id="rate-status" class="text-[10px] text-emerald-700"></span>
                     </div>
                 </div>

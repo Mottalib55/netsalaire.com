@@ -668,14 +668,14 @@
                         <label class="text-sm font-medium text-slate-700 mb-3 block">Net taxable income</label>
                         <div class="grid grid-cols-2 gap-3 mb-3">
                             <div>
-                                <label class="block text-xs text-slate-500 mb-1">Monthly</label>
+                                <label class="block text-xs text-slate-500 mb-1" for="income1-monthly">Monthly</label>
                                 <div class="relative">
                                     <input type="number" id="income1-monthly" value="3333" min="0" max="100000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs text-slate-500 mb-1">Annual</label>
+                                <label class="block text-xs text-slate-500 mb-1" for="income1-input">Annual</label>
                                 <div class="relative">
                                     <input type="number" id="income1-input" value="40000" min="0" max="500000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
@@ -684,7 +684,7 @@
                         </div>
                         <input type="range" id="income1-slider" min="0" max="200000" step="500" value="40000"
                                class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                               style="-webkit-appearance: none; padding: 8px 0;">
+                               style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual net taxable income">
                         <div class="flex justify-between text-xs text-slate-400 mt-1">
                             <span>0€</span>
                             <span>200k€</span>
@@ -710,14 +710,14 @@
                         <label class="text-sm font-medium text-slate-700 mb-3 block">Net taxable income <span class="text-slate-400 font-normal">(spouse)</span></label>
                         <div class="grid grid-cols-2 gap-3 mb-3">
                             <div>
-                                <label class="block text-xs text-slate-500 mb-1">Monthly</label>
+                                <label class="block text-xs text-slate-500 mb-1" for="income2-monthly">Monthly</label>
                                 <div class="relative">
                                     <input type="number" id="income2-monthly" value="0" min="0" max="100000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs text-slate-500 mb-1">Annual</label>
+                                <label class="block text-xs text-slate-500 mb-1" for="income2-input">Annual</label>
                                 <div class="relative">
                                     <input type="number" id="income2-input" value="0" min="0" max="500000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
@@ -726,7 +726,7 @@
                         </div>
                         <input type="range" id="income2-slider" min="0" max="200000" step="500" value="0"
                                class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                               style="-webkit-appearance: none; padding: 8px 0;">
+                               style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual net taxable income (spouse)">
                         <div class="flex justify-between text-xs text-slate-400 mt-1">
                             <span>0€</span>
                             <span>200k€</span>
@@ -744,7 +744,7 @@
                         </summary>
                         <div class="mt-4 space-y-4 animate-in">
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-2">Net property income</label>
+                                <label class="block text-xs font-medium text-slate-500 mb-2" for="income-foncier">Net property income</label>
                                 <div class="relative">
                                     <input type="number" id="income-foncier" value="0" min="0" class="block w-full rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
@@ -784,14 +784,14 @@
                     <div id="per-details" class="hidden space-y-4 animate-in">
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="text-sm font-medium text-slate-700">Amount contributed to PER</label>
+                                <label class="text-sm font-medium text-slate-700" for="per-amount">Amount contributed to PER</label>
                                 <div class="relative">
                                     <input type="number" id="per-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="per-slider" min="0" max="30000" step="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Amount contributed to PER">
                             <div class="flex justify-between mt-1">
                                 <span class="text-xs text-slate-400">0 EUR</span>
                                 <span class="text-xs text-slate-400">30 000 EUR</span>
@@ -806,7 +806,7 @@
                         <div id="per-plafond-container">
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Available deduction ceiling</label>
+                                    <label class="text-sm font-medium text-slate-700" for="per-plafond">Available deduction ceiling</label>
                                     <span class="tooltip cursor-help" data-tip="Visible on your last tax notice">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-400"></i>
                                     </span>
@@ -871,7 +871,7 @@
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Charity donations (66%)</label>
+                                    <label class="text-sm font-medium text-slate-700" for="dons-66">Charity donations (66%)</label>
                                     <span class="tooltip cursor-help" data-tip="Non-profit organizations, foundations...">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-400"></i>
                                     </span>
@@ -882,14 +882,14 @@
                                 </div>
                             </div>
                             <input type="range" id="dons-66-slider" min="0" max="10000" step="50" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Charity donations (66%)">
                         </div>
 
                         <!-- Donations 75% -->
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Aid organizations (75%)</label>
+                                    <label class="text-sm font-medium text-slate-700" for="dons-75">Aid organizations (75%)</label>
                                     <span class="tooltip cursor-help" data-tip="Food banks, homeless shelters... (capped at 2000 EUR)">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-400"></i>
                                     </span>
@@ -900,7 +900,7 @@
                                 </div>
                             </div>
                             <input type="range" id="dons-75-slider" min="0" max="2000" step="50" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Aid organizations (75%)">
                             <p class="text-xs text-slate-400 mt-1">75% up to 2000 EUR, then 66% beyond</p>
                         </div>
 

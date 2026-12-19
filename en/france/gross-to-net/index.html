@@ -510,11 +510,11 @@
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="salary-label">Annual (€)</label>
+                                    <label class="salary-label" for="brut-annuel">Annual (€)</label>
                                     <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="36,000" value="36 000">
                                 </div>
                                 <div>
-                                    <label class="salary-label">Monthly (€)</label>
+                                    <label class="salary-label" for="brut-mensuel">Monthly (€)</label>
                                     <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="3,000" value="3 000">
                                 </div>
                             </div>
@@ -523,7 +523,7 @@
                                 <input type="range" id="brut-slider" min="15000" max="150000" step="1000" value="36000"
                                        class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                                        style="-webkit-appearance: none; padding: 8px 0;"
-                                       oninput="updateFromSlider()">
+                                       oninput="updateFromSlider()" aria-label="Annual gross salary">
                                 <div class="flex justify-between text-xs text-slate-400 mt-1">
                                     <span>€15k</span>
                                     <span>€150k</span>
@@ -540,11 +540,11 @@
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="salary-label">Annual (€)</label>
+                                    <label class="salary-label" for="net-annuel">Annual (€)</label>
                                     <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="28,497">
                                 </div>
                                 <div>
-                                    <label class="salary-label">Monthly (€)</label>
+                                    <label class="salary-label" for="net-mensuel">Monthly (€)</label>
                                     <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="2,375">
                                 </div>
                             </div>
@@ -643,7 +643,7 @@
                                         <input type="range" id="temps-partiel" min="10" max="100" value="100" step="5"
                                                class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                                                style="-webkit-appearance: none; padding: 8px 0;"
-                                               oninput="updateTempsPartiel(this.value)">
+                                               oninput="updateTempsPartiel(this.value)" aria-label="Working time">
                                         <div class="flex justify-between text-xs text-slate-400 mt-1">
                                             <span>10%</span>
                                             <span>50%</span>

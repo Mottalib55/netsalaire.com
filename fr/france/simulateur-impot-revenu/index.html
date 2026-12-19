@@ -588,7 +588,7 @@
                     <div class="sticky top-0 bg-white pb-2 pt-1 z-10">
                         <div class="relative">
                             <iconify-icon icon="lucide:search" width="16" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600"></iconify-icon>
-                            <input id="mobile-country-search" type="text" placeholder="Rechercher un pays..." class="w-full pl-9 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-brand-300 focus:ring-2 focus:ring-brand-100 outline-none transition-all" autocomplete="off">
+                            <input id="mobile-country-search" type="text" placeholder="Rechercher un pays..." class="w-full pl-9 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-brand-300 focus:ring-2 focus:ring-brand-100 outline-none transition-all" autocomplete="off" aria-label="Rechercher un pays">
                         </div>
                     </div>
                     <div id="mobile-country-list" class="space-y-3 px-1"></div>
@@ -713,7 +713,7 @@
                     <!-- Revenu Principal -->
                     <div class="mb-5">
                         <div class="flex items-center justify-between mb-3">
-                            <label class="text-sm font-medium text-slate-700">Revenu du foyer</label>
+                            <label class="text-sm font-medium text-slate-700" for="income1-status-select">Revenu du foyer</label>
                             <select id="income1-status-select" class="text-xs border border-slate-200 rounded-lg py-1 px-2 text-slate-600 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 cursor-pointer">
                                 <option value="noncadre" selected>Non-cadre</option>
                                 <option value="cadre">Cadre</option>
@@ -726,29 +726,29 @@
                             <div class="inc-row">
                                 <span class="inc-lbl">Brut</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-brut-monthly" value="4 215">
+                                    <input type="text" inputmode="numeric" id="income1-brut-monthly" value="4 215" aria-label="Brut mensuel">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-brut-annual" value="50 582">
+                                    <input type="text" inputmode="numeric" id="income1-brut-annual" value="50 582" aria-label="Brut annuel">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
                             <div class="inc-row inc-row-net">
                                 <span class="inc-lbl">Net</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-monthly" value="3 333">
+                                    <input type="text" inputmode="numeric" id="income1-monthly" value="3 333" aria-label="Net mensuel">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-input" value="40 000">
+                                    <input type="text" inputmode="numeric" id="income1-input" value="40 000" aria-label="Net annuel">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
                         </div>
                         <div style="padding:0 2px;">
                             <input type="range" id="income1-slider" min="0" max="200000" step="500" value="40000"
-                                   class="w-full cursor-pointer" style="-webkit-appearance:none; padding:4px 0;">
+                                   class="w-full cursor-pointer" style="-webkit-appearance:none; padding:4px 0;" aria-label="Revenu du foyer">
                             <div class="flex justify-between text-xs text-slate-600" style="margin-top:2px;">
                                 <span>0€</span>
                                 <span>200k€</span>
@@ -773,7 +773,7 @@
                     <!-- Revenu Conjoint -->
                     <div id="income2-container" class="hidden mb-5 animate-in">
                         <div class="flex items-center justify-between mb-3">
-                            <label class="text-sm font-medium text-slate-700">Revenu du foyer <span class="text-slate-600 font-normal">(conjoint)</span></label>
+                            <label class="text-sm font-medium text-slate-700" for="income2-status-select">Revenu du foyer <span class="text-slate-600 font-normal">(conjoint)</span></label>
                             <select id="income2-status-select" class="text-xs border border-slate-200 rounded-lg py-1 px-2 text-slate-600 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 cursor-pointer">
                                 <option value="noncadre" selected>Non-cadre</option>
                                 <option value="cadre">Cadre</option>
@@ -786,29 +786,29 @@
                             <div class="inc-row">
                                 <span class="inc-lbl">Brut</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-brut-monthly" value="0">
+                                    <input type="text" inputmode="numeric" id="income2-brut-monthly" value="0" aria-label="Brut mensuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-brut-annual" value="0">
+                                    <input type="text" inputmode="numeric" id="income2-brut-annual" value="0" aria-label="Brut annuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
                             <div class="inc-row inc-row-net">
                                 <span class="inc-lbl">Net</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-monthly" value="0">
+                                    <input type="text" inputmode="numeric" id="income2-monthly" value="0" aria-label="Net mensuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-input" value="0">
+                                    <input type="text" inputmode="numeric" id="income2-input" value="0" aria-label="Net annuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
                         </div>
                         <div style="padding:0 2px;">
                             <input type="range" id="income2-slider" min="0" max="200000" step="500" value="0"
-                                   class="w-full cursor-pointer" style="-webkit-appearance:none; padding:4px 0;">
+                                   class="w-full cursor-pointer" style="-webkit-appearance:none; padding:4px 0;" aria-label="Revenu du foyer (conjoint)">
                             <div class="flex justify-between text-xs text-slate-600" style="margin-top:2px;">
                                 <span>0€</span>
                                 <span>200k€</span>
@@ -827,7 +827,7 @@
                         </summary>
                         <div class="mt-4 space-y-4 animate-in">
                             <div>
-                                <label class="block text-xs font-medium text-slate-600 mb-2">Revenus fonciers nets</label>
+                                <label class="block text-xs font-medium text-slate-600 mb-2" for="income-foncier">Revenus fonciers nets</label>
                                 <div class="relative">
                                     <input type="number" id="income-foncier" value="0" min="0" class="block w-full rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
@@ -887,7 +887,7 @@
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Frais de garde annuels (total)</label>
+                                    <label class="text-sm font-medium text-slate-700" for="creche-amount">Frais de garde annuels (total)</label>
                                     <span class="tooltip cursor-help" data-tip="Crèche, assistante maternelle, garde à domicile...">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-600"></i>
                                     </span>
@@ -898,7 +898,7 @@
                                 </div>
                             </div>
                             <input type="range" id="creche-slider" min="0" max="20000" step="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Frais de garde annuels (total)">
                             <div class="flex justify-between mt-1">
                                 <span class="text-xs text-slate-600">0 EUR</span>
                                 <span class="text-xs text-slate-600">20 000 EUR</span>
@@ -957,14 +957,14 @@
                     <div id="per-details" class="hidden space-y-4 animate-in">
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="text-sm font-medium text-slate-700">Montant verse sur le PER</label>
+                                <label class="text-sm font-medium text-slate-700" for="per-amount">Montant verse sur le PER</label>
                                 <div class="relative">
                                     <input type="number" id="per-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="per-slider" min="0" max="30000" step="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Montant verse sur le PER">
                             <div class="flex justify-between mt-1">
                                 <span class="text-xs text-slate-600">0 EUR</span>
                                 <span class="text-xs text-slate-600">30 000 EUR</span>
@@ -979,7 +979,7 @@
                         <div id="per-plafond-container">
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Plafond de déduction disponible</label>
+                                    <label class="text-sm font-medium text-slate-700" for="per-plafond">Plafond de déduction disponible</label>
                                     <span class="tooltip cursor-help" data-tip="Visible sur votre dernier avis d'imposition">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-600"></i>
                                     </span>
@@ -1066,7 +1066,7 @@
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Dons associations (66%)</label>
+                                    <label class="text-sm font-medium text-slate-700" for="dons-66">Dons associations (66%)</label>
                                     <span class="tooltip cursor-help" data-tip="Associations d'interet general, fondations...">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-600"></i>
                                     </span>
@@ -1077,14 +1077,14 @@
                                 </div>
                             </div>
                             <input type="range" id="dons-66-slider" min="0" max="10000" step="50" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Dons associations (66%)">
                         </div>
 
                         <!-- Dons 75% -->
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
-                                    <label class="text-sm font-medium text-slate-700">Dons aide aux personnes (75%)</label>
+                                    <label class="text-sm font-medium text-slate-700" for="dons-75">Dons aide aux personnes (75%)</label>
                                     <span class="tooltip cursor-help" data-tip="Restos du Coeur, Secours Populaire... (plafonne a 1000EUR)">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-600"></i>
                                     </span>
@@ -1095,7 +1095,7 @@
                                 </div>
                             </div>
                             <input type="range" id="dons-75-slider" min="0" max="2000" step="50" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                           style="-webkit-appearance: none; padding: 8px 0;">
+                           style="-webkit-appearance: none; padding: 8px 0;" aria-label="Dons aide aux personnes (75%)">
                             <p class="text-xs text-slate-600 mt-1">75% jusqu'a 2 000 EUR, puis 66% au-dela</p>
                         </div>
 

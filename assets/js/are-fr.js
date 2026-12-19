@@ -4,13 +4,15 @@
  *
  * Sources (relevées le 2026-12-18) :
  *  - service-public.gouv.fr F38881 (vérifié le 23 juillet 2026) : 40,4 % du SJR + partie fixe ou 57 % du SJR,
- *    plafond 70 % du SJR, allocation minimale, 130 jours ou 910 heures sur 24 mois (36 mois dès 55 ans),
+ *    allocation minimale, 130 jours ou 910 heures sur 24 mois (36 mois dès 55 ans),
  *    durées maximales 548 / 685 / 822 jours, 30 jours payés par mois, dégressivité de 30 % au 7e mois ;
  *  - unedic.org, fiche « Allocation d'aide au retour à l'emploi » (mise à jour le 5 octobre 2026) : durée =
  *    jours calendaires du premier au dernier contrat, jours non travaillés retenus dans la limite de 70 %
  *    des jours travaillés, coefficient 0,75, minimum 182 jours (152 pour les saisonniers), âges appréciés à
  *    la fin du contrat, dégressivité au-delà de 92,57 € par jour avant 55 ans, temps partiel = heures
  *    travaillées / heures d'un temps plein ;
+ *  - unedic.org, « Paramètres utiles avril 2026 » p. 5 et 23, et francetravail.fr (relus le 2026-12-19) : allocation
+ *    « dans la limite de 75 % du SJR ». La fiche service-public F38881 écrit 70 % : elle n'est pas suivie ;
  *  - unedic.org, communiqué du 30 juin 2026 : pas de revalorisation au 1er juillet 2026, donc allocation
  *    minimale 32,13 € et partie fixe 13,18 € (montants du 1er juillet 2025) ;
  *  - unedic.org, « Une condition d'accès assouplie pour les primo-entrants » (1er avril 2026) : 108 jours ou
@@ -33,7 +35,7 @@
         PARTIE_FIXE: 13.18,
         TAUX_1: 0.57,
         TAUX_2: 0.404,
-        PLAFOND: 0.70,
+        PLAFOND: 0.75,
         COEFF_DUREE: 0.75,
         NON_TRAVAILLES_MAX: 0.70,
         DUREE_MIN: 182,

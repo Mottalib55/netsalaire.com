@@ -432,7 +432,7 @@
                     <div class="sticky top-0 bg-white pb-2 pt-1 z-10">
                         <div class="relative">
                             <iconify-icon icon="lucide:search" width="16" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600"></iconify-icon>
-                            <input id="mobile-country-search" type="text" placeholder="Rechercher un pays..." class="w-full pl-9 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-brand-300 focus:ring-2 focus:ring-brand-100 outline-none transition-all" autocomplete="off">
+                            <input id="mobile-country-search" type="text" placeholder="Rechercher un pays..." class="w-full pl-9 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-brand-300 focus:ring-2 focus:ring-brand-100 outline-none transition-all" autocomplete="off" aria-label="Rechercher un pays">
                         </div>
                     </div>
                     <div id="mobile-country-list" class="space-y-3 px-1"></div>
@@ -484,11 +484,11 @@
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="salary-label">Annuel (€)</label>
+                                    <label class="salary-label" for="brut-annuel">Annuel (€)</label>
                                     <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="36 000" value="36 000">
                                 </div>
                                 <div>
-                                    <label class="salary-label">Mensuel (€)</label>
+                                    <label class="salary-label" for="brut-mensuel">Mensuel (€)</label>
                                     <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="3 000" value="3 000">
                                 </div>
                             </div>
@@ -497,7 +497,7 @@
                                 <input type="range" id="brut-slider" min="15000" max="150000" step="1000" value="36000"
                                        class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                                        style="-webkit-appearance: none; padding: 8px 0;"
-                                       oninput="updateFromSlider()">
+                                       oninput="updateFromSlider()" aria-label="Salaire brut annuel">
                                 <div class="flex justify-between text-xs text-slate-600 mt-1">
                                     <span>15k€</span>
                                     <span>150k€</span>
@@ -514,11 +514,11 @@
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="salary-label">Annuel (€)</label>
+                                    <label class="salary-label" for="net-annuel">Annuel (€)</label>
                                     <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="28 498">
                                 </div>
                                 <div>
-                                    <label class="salary-label">Mensuel (€)</label>
+                                    <label class="salary-label" for="net-mensuel">Mensuel (€)</label>
                                     <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="2 375">
                                 </div>
                             </div>
@@ -617,7 +617,7 @@
                                         <input type="range" id="temps-partiel" min="10" max="100" value="100" step="5"
                                                class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                                                style="-webkit-appearance: none; padding: 8px 0;"
-                                               oninput="updateTempsPartiel(this.value)">
+                                               oninput="updateTempsPartiel(this.value)" aria-label="Temps de travail">
                                         <div class="flex justify-between text-xs text-slate-600 mt-1">
                                             <span>10%</span>
                                             <span>50%</span>
