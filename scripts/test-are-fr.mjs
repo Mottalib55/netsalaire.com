@@ -176,6 +176,25 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   }
 }
 
+// Différés et délai d'attente : exemples des fiches Unédic « Différé congés payés » (26 août 2026) et
+// « Différé d'indemnisation spécifique » (5 octobre 2026).
+{
+  const j = (fin, n) => { const d = new Date(fin[0], fin[1] - 1, fin[2] + n); return `${d.getDate()}/${d.getMonth() + 1}`; };
+  let d = A.differes(38, 646, 0, false); // ICCP 646 € ÷ SJR 38 € = 17 jours, + 7 = 24 ; 1er décembre + 24 jours = 25 décembre
+  verifier(d.conges === 17 && d.specifique === 0 && d.attente === 7 && d.total === 24 && j([2026, 12, 1], d.total) === '25/12', `différé congés payés Unédic : ${JSON.stringify(d)}`);
+  d = A.differes(38, 0, 1372, false); // 1 372 ÷ 111,8 = 12 jours ; 1er novembre + 12 + 7 = 20 novembre
+  verifier(d.specifique === 12 && d.total === 19 && j([2026, 11, 1], d.total) === '20/11', `différé spécifique Unédic : ${JSON.stringify(d)}`);
+  verifier(A.differes(50, 0, 0, false).total === 7, 'sans indemnité : seul le délai d\'attente de 7 jours');
+  verifier(A.differes(50, NaN, NaN, false).total === 7 && A.differes(50, -100, -5, true).total === 7, 'champs vides ou négatifs : 7 jours');
+  verifier(A.differes(50, 5000, 0, false).conges === 30, 'différé congés payés plafonné à 30 jours');
+  verifier(A.differes(50, 0, 50000, false).specifique === 150 && A.differes(50, 0, 50000, true).specifique === 75, 'différé spécifique plafonné à 150 jours, 75 pour motif économique');
+  verifier(A.differes(50, 0, 111.8 * 150, false).specifique === 150 && A.differes(50, 0, 111.8 * 149.99, false).specifique === 149, 'bornes du différé spécifique');
+  verifier(A.differes(50, 1500, 16770, false).total === 30 + 150 + 7, 'cumul des trois délais : 187 jours');
+  verifier(j([2026, 12, 20], 24) === '13/1', 'date : passage d\'année');
+  const page = readFileSync(join(racine, 'fr/france/simulateur-chomage-are/index.html'), 'utf8');
+  verifier(page.includes('111,8') && page.includes('id="debut-date"') && !page.includes('Ne sont pas calculés : le délai d\'attente'), 'page ARE : bloc « Quand commence le versement ? » absent ou ancien avertissement resté');
+}
+
 if (echecs.length) {
   console.log(echecs.map((e) => 'ÉCHEC ' + e).join('\n'));
   process.exit(1);

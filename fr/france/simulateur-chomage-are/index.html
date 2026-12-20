@@ -197,7 +197,7 @@
     </style>
 <style>/* Premier écran (RECETTE §5, 2026-10-11) : résultat à côté des champs sur ordinateur */@media (min-width:1024px){.ns-pe{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.75rem;align-items:start}.ns-pe-resultat{position:sticky;top:5.5rem}.ns-pe-resultat>:first-child{margin-top:0}}</style>
 </head>
-<body style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
+<body data-clarity-mask="true" style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
     <!-- Navbar -->
     <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -623,6 +623,7 @@
                 <details class="mt-4 p-4 bg-white border border-slate-200 rounded-lg" id="bloc-reprise">
                     <summary class="font-semibold text-slate-800 cursor-pointer">Et si je reprends un emploi pendant mes droits ?</summary>
                     <p class="text-xs text-slate-600 mt-3">France Travail retire de l'allocation du mois 70 % du salaire brut repris, puis paie le nombre de jours correspondant. Les jours non payés ne sont pas perdus.</p>
+                    <p class="text-xs text-slate-700 mt-3 hidden" id="reprise-transmis">Le salaire de l'emploi repris vient du simulateur brut-net. Saisissez en haut de page votre ancien salaire et votre durée de travail : la comparaison se met à jour.</p>
                     <label for="reprise-salaire" class="block text-sm font-medium text-slate-700 mt-3 mb-1">Salaire brut mensuel de l'emploi repris</label>
                     <div class="relative">
                         <input type="text" inputmode="decimal" autocomplete="off" id="reprise-salaire" class="input-field text-right pr-14" placeholder="1 200" oninput="calculate()">
@@ -637,11 +638,40 @@
                     <p class="text-xs text-slate-600 mt-2">Règle Unédic « Cumul ARE-rémunération » (mise à jour le 5 octobre 2026), activité salariée reprise. Activité conservée, création d'entreprise ou intermittence : voir les <a href="https://candidat.francetravail.fr/portail-simulateurs/" class="underline" rel="noopener">simulateurs de France Travail</a>.</p>
                 </details>
 
+                <!-- Premier jour indemnisé : différés et délai d'attente -->
+                <details class="mt-4 p-4 bg-white border border-slate-200 rounded-lg" id="bloc-debut">
+                    <summary class="font-semibold text-slate-800 cursor-pointer" data-mesure="detail_open">Quand commence le versement ?</summary>
+                    <p class="text-xs text-slate-600 mt-3">L'allocation ne part pas du lendemain de la fin du contrat. Trois délais s'ajoutent : un différé pour les indemnités de rupture supérieures au minimum légal, un différé pour les congés payés non pris, puis un délai d'attente de 7 jours.</p>
+                    <label for="debut-fin" class="block text-sm font-medium text-slate-700 mt-3 mb-1">Date de fin du contrat (facultatif)</label>
+                    <input type="date" id="debut-fin" class="input-field" oninput="calculate()">
+                    <label for="debut-conges" class="block text-sm font-medium text-slate-700 mt-3 mb-1">Indemnité compensatrice de congés payés, brute</label>
+                    <div class="relative">
+                        <input type="text" inputmode="decimal" autocomplete="off" id="debut-conges" class="input-field text-right pr-14" placeholder="0" oninput="calculate()">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600">€</span>
+                    </div>
+                    <label for="debut-supra" class="block text-sm font-medium text-slate-700 mt-3 mb-1">Indemnités de rupture au-dessus du minimum légal</label>
+                    <div class="relative">
+                        <input type="text" inputmode="decimal" autocomplete="off" id="debut-supra" class="input-field text-right pr-14" placeholder="0" aria-describedby="aide-supra" oninput="calculate()">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600">€</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1" id="aide-supra">Seulement la part qui dépasse l'indemnité légale de licenciement. L'indemnité légale elle-même ne compte pas.</p>
+                    <label class="flex items-center gap-2 text-sm text-slate-700 mt-3"><input type="checkbox" id="debut-eco" onchange="calculate()"> Rupture pour motif économique (différé limité à 75 jours)</label>
+                    <div id="debut-resultat" class="mt-3 space-y-2 text-sm">
+                        <div class="flex justify-between gap-3"><span class="text-slate-600">Différé spécifique (indemnités ÷ 111,8)</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-specifique">—</span></div>
+                        <div class="flex justify-between gap-3"><span class="text-slate-600">Différé congés payés (indemnité ÷ salaire journalier)</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-cp">—</span></div>
+                        <div class="flex justify-between gap-3"><span class="text-slate-600">Délai d'attente</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-attente">—</span></div>
+                        <div class="flex justify-between gap-3"><span class="text-slate-700 font-medium">Total avant le premier jour indemnisé</span><span class="font-bold text-blue-700 whitespace-nowrap" id="debut-total">—</span></div>
+                        <div class="flex justify-between gap-3"><span class="text-slate-700 font-medium">Premier jour indemnisé, au plus tôt</span><span class="font-bold text-blue-700 whitespace-nowrap" id="debut-date">—</span></div>
+                        <p class="text-xs text-slate-600" id="debut-note"></p>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">Règles Unédic : <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-dindemnisation-specifique-en-cas-dindemnites-supra-legales" class="underline" rel="noopener">différé spécifique</a> (fiche mise à jour le 5 octobre 2026 ; diviseur 111,8 pour 2026 ; 150 jours au plus, 75 pour un motif économique) et <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-conges-payes" class="underline" rel="noopener">différé congés payés</a> (fiche mise à jour le 26 août 2026 ; 30 jours au plus). Les jours sont comptés en nombre entier, comme dans l'exemple de l'Unédic (1 372 € ÷ 111,8 = 12 jours). Les différés ne réduisent pas vos droits : ils en repoussent le début. Le délai d'attente ne s'applique qu'une fois par période de 12 mois. Si vous vous inscrivez à France Travail après la fin des différés, les 7 jours partent de l'inscription. Non couverts : contrat de sécurisation professionnelle, caisses de congés payés, plusieurs fins de contrat sur 6 mois.</p>
+                </details>
+
                 <!-- Warning -->
                 <div class="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                     <div class="flex gap-3">
                         <iconify-icon icon="lucide:alert-triangle" width="20" class="text-amber-700 flex-shrink-0 mt-0.5"></iconify-icon>
-                        <p class="text-sm text-amber-700">Estimation indicative, qui ne vaut pas ouverture de droits. Ne sont pas calculés : le délai d'attente de 7 jours, les différés liés aux congés payés et aux indemnités de rupture, le cumul avec une activité. Pour un calcul sur vos contrats réels, utilisez les <a href="https://candidat.francetravail.fr/portail-simulateurs/" class="underline" rel="noopener">simulateurs de France Travail</a>.</p>
+                        <p class="text-sm text-amber-700">Estimation indicative, qui ne vaut pas ouverture de droits. Le premier jour indemnisé (délai d'attente de 7 jours, différés liés aux congés payés et aux indemnités de rupture) et le cumul avec un emploi repris se calculent dans les deux blocs dépliables ci-dessus, pas dans le montant principal. Pour un calcul sur vos contrats réels, utilisez les <a href="https://candidat.francetravail.fr/portail-simulateurs/" class="underline" rel="noopener">simulateurs de France Travail</a>.</p>
                     </div>
                 </div>
                 </div>
@@ -787,7 +817,7 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-6">Comprendre son indemnisation</h2>
 
                 <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Les différés qui retardent le premier versement</h3>
-                <p class="text-slate-700 mb-4">L'inscription à France Travail n'ouvre pas le versement immédiat de l'allocation. Trois délais se cumulent avant le premier paiement. Le délai d'attente de sept jours s'applique à tout le monde, une seule fois par période de douze mois. Le différé congés payés correspond au nombre de jours d'indemnité compensatrice versée par l'employeur&nbsp;: percevoir vingt jours de congés non pris repousse l'indemnisation d'autant. Le différé spécifique, enfin, vise les indemnités de rupture supérieures au minimum légal&nbsp;: il est plafonné à 150 jours, réduits à 75 jours en cas de licenciement économique. Un salarié partant avec une indemnité transactionnelle confortable peut donc attendre cinq mois avant son premier euro, ce que la simulation ne montre pas et qu'il faut anticiper dans sa trésorerie.</p>
+                <p class="text-slate-700 mb-4">L'inscription à France Travail n'ouvre pas le versement immédiat de l'allocation. Trois délais se cumulent avant le premier paiement. Le délai d'attente de sept jours s'applique à tout le monde, une seule fois par période de douze mois. Le différé congés payés correspond au nombre de jours d'indemnité compensatrice versée par l'employeur&nbsp;: percevoir vingt jours de congés non pris repousse l'indemnisation d'autant. Le différé spécifique, enfin, vise les indemnités de rupture supérieures au minimum légal&nbsp;: il est plafonné à 150 jours, réduits à 75 jours en cas de licenciement économique. Un salarié partant avec une indemnité transactionnelle confortable peut donc attendre cinq mois avant son premier euro, ce qu'il faut anticiper dans sa trésorerie : le bloc « Quand commence le versement ? », sous le résultat, en donne l'estimation.</p>
 
                 <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">La dégressivité pour les salaires élevés</h3>
                 <p class="text-slate-700 mb-4">Les allocataires de moins de 55 ans dont le salaire journalier de référence dépasse un seuil élevé, correspondant à environ 4&nbsp;900&nbsp;EUR bruts par mois, voient leur allocation réduite de 30&nbsp;% à partir du septième mois d'indemnisation, sans pouvoir descendre sous un plancher. La mesure ne concerne qu'une minorité d'allocataires, mais son effet est brutal pour les cadres&nbsp;: une allocation de 3&nbsp;500&nbsp;EUR tombe à 2&nbsp;450&nbsp;EUR du jour au lendemain. La simulation ci-dessus donne le montant de départ&nbsp;; il faut donc la relire à la lumière de cette échéance lorsque la recherche d'emploi s'annonce longue.</p>
@@ -1023,7 +1053,8 @@ function parseNumber(str) {
         const CHAMPS = { 'salaire': 'salaire-brut', 'mois': 'duree-travail', 'quotite': 'quotite',
                          'detail-salaires': 'detail-salaires', 'detail-jours': 'detail-jours', 'detail-sans': 'detail-sans' };
         const SORTIES = ['are-jour', 'are-mois', 'taux', 'duree-indem', 'total', 'sjr', 'methode1', 'methode2', 'are-retenue',
-                         'net-brut', 'net-retenues', 'net-avant', 'net-apres', 'net-retraite', 'net-csg', 'net-crds', 'net-ancien', 'net-part'];
+                         'net-brut', 'net-retenues', 'net-avant', 'net-apres', 'net-retraite', 'net-csg', 'net-crds', 'net-ancien', 'net-part',
+                         'debut-specifique', 'debut-cp', 'debut-attente', 'debut-total', 'debut-date'];
 
         function afficherErreurs(erreurs) {
             Object.keys(CHAMPS).forEach(champ => {
@@ -1081,6 +1112,7 @@ el('resume-mobile').textContent = montre
                 // Une saisie invalide efface l'ancien résultat.
                 SORTIES.forEach(id => { el(id).textContent = '—'; });
                 el('duree-mois').textContent = '';
+                el('debut-note').textContent = '';
 if (invalide) {
                     el('message-titre').textContent = 'Saisie à compléter';
                     el('message-texte').textContent = r.erreurs[0].message + ' Le montant s\'affiche dès que les champs signalés sont remplis.';
@@ -1141,6 +1173,7 @@ if (invalide) {
             const rep = isFinite(repris) && repris >= 0 ? ARE_FR.reprise(r.are, r.sjr, repris) : null;
             el('reprise-resultat').classList.toggle('hidden', !rep);
             if (rep) {
+                nsMesure.action('reprise_comparison');
                 el('reprise-jours').textContent = rep.jours + ' sur 30';
                 el('reprise-are').textContent = formatNumber(rep.are) + ' €';
                 el('reprise-total').textContent = formatNumber(rep.total) + ' €';
@@ -1148,8 +1181,36 @@ if (invalide) {
                     + (30 - rep.jours) + ' jours non payés ce mois-là sont reportés : ils repoussent la fin de vos droits.';
             }
 
+            // Premier jour indemnisé : différés et délai d'attente (bloc « Quand commence le versement ? »).
+            const cp = parseNumber(el('debut-conges').value), supra = parseNumber(el('debut-supra').value);
+            const dif = ARE_FR.differes(r.sjr, cp, supra, el('debut-eco').checked);
+            const jours = (n) => n + (n > 1 ? ' jours' : ' jour');
+            el('debut-specifique').textContent = jours(dif.specifique);
+            el('debut-cp').textContent = jours(dif.conges);
+            el('debut-attente').textContent = jours(dif.attente);
+            el('debut-total').textContent = jours(dif.total);
+            const fin = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el('debut-fin').value);
+            el('debut-date').textContent = fin
+                ? new Date(+fin[1], fin[2] - 1, +fin[3] + dif.total).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+                : 'fin du contrat + ' + jours(dif.total);
+            el('debut-note').textContent = (cp < 0 || supra < 0 ? 'Un montant négatif est compté pour zéro. ' : '')
+                + (dif.specifique === (el('debut-eco').checked ? 75 : 150) ? 'Le différé spécifique est à son maximum. ' : '')
+                + (dif.conges === 30 ? 'Le différé congés payés est à son maximum de 30 jours. ' : '')
+                + 'Calcul fait avec un salaire journalier de référence de ' + formatDecimal(r.sjr) + ' €.';
+
             nsMesure.resultat();
         }
+
+        // Arrivée depuis « Je reprends un emploi » du simulateur brut-net : le salaire y a été confié par un clic.
+        try {
+            const transmis = sessionStorage.getItem('ns-reprise-brut');
+            if (transmis && location.hash === '#bloc-reprise') {
+                sessionStorage.removeItem('ns-reprise-brut');
+                el('reprise-salaire').value = formatSaisie(Number(transmis));
+                el('bloc-reprise').open = true;
+                el('reprise-transmis').classList.remove('hidden');
+            }
+        } catch (e) {}
 
         // Init
         calculate();

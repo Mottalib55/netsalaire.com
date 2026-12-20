@@ -227,7 +227,7 @@
       .ns-ad:has(ins[data-ad-status="filled"]) .ns-ad__label { display: block; }
     </style>
 </head>
-<body style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
+<body data-clarity-mask="true" style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
     <!-- Navbar -->
     <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -651,6 +651,8 @@
                 </div>
             </div>
 
+            <!-- Reprise d'emploi : passage volontaire du brut vers le simulateur chômage -->
+            <p class="mt-6 text-sm text-slate-600">Vous reprenez un emploi pendant vos droits au chômage ? Le brut est le salaire du contrat, le net ce qui arrive sur votre compte, et l'allocation un revenu de remplacement calculé sur votre ancien salaire. <a href="/fr/france/simulateur-chomage-are/#bloc-reprise" id="vers-reprise" class="underline font-medium text-brand-700">Comparer ce salaire à mon allocation chômage</a>. En cliquant, le brut mensuel saisi ici est repris dans le simulateur chômage ; il reste dans votre navigateur.</p>
 
             <section id="en-bref" class="bg-brand-50 border border-brand-100 rounded-xl p-6 mt-8">
                 <h2 class="text-lg font-bold text-slate-900 mb-3">L&#x27;essentiel sur le passage du brut au net</h2>
@@ -1412,6 +1414,12 @@
             e.target.value = formatInputNumber(e.target.value);
             if (e.target.value.trim() === '') return;   // champ vidé : on n'y réécrit rien
             syncAll('brutAnnuel', parseNumber(e.target.value));
+        });
+
+        // Reprise d'emploi : le brut mensuel n'est confié qu'au clic, à sessionStorage, jamais à l'adresse.
+        document.getElementById('vers-reprise').addEventListener('click', () => {
+            const b = parseNumber(brutMensuel.value);
+            try { if (b > 0) sessionStorage.setItem('ns-reprise-brut', String(b)); } catch (e) {}
         });
 
         brutMensuel.addEventListener('input', (e) => {

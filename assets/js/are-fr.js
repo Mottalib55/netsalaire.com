@@ -56,7 +56,12 @@
         CRDS: 0.005,
         ASSIETTE: 0.9825,
         SEUIL_CSG: 62.55,
-        JOURS_PAR_MOIS: 30
+        JOURS_PAR_MOIS: 30,
+        DIVISEUR_SPECIFIQUE: 111.8, // 2026 ; revu chaque année avec le plafond de la Sécurité sociale
+        DIFFERE_SPECIFIQUE_MAX: 150,
+        DIFFERE_SPECIFIQUE_MAX_ECO: 75,
+        DIFFERE_CONGES_MAX: 30,
+        DELAI_ATTENTE: 7
     };
 
     function fini(x) { return typeof x === 'number' && isFinite(x); }
@@ -186,7 +191,24 @@
         return { jours: jours, are: jours * are, total: salaire + jours * are, plafond: plafond, plafonne: plafonne };
     }
 
-    var api = { P: P, montant: montant, duree: duree, net: net, reprise: reprise, calculer: calculer };
+    /*
+     * Point de départ de l'indemnisation (unedic.org, fiches « Différé d'indemnisation spécifique en cas d'indemnités
+     * supra-légales », mise à jour le 5 octobre 2026, et « Différé congés payés », mise à jour le 26 août 2026) :
+     * différé spécifique = indemnités de rupture au-dessus du minimum légal ÷ 111,8 (2026), 150 jours au plus,
+     * 75 en cas de motif économique ; différé congés payés = indemnités compensatrices ÷ SJR, 30 jours au plus ;
+     * puis délai d'attente de 7 jours. Premier jour indemnisé = fin de contrat + total, comme les exemples des fiches
+     * (1er décembre + 24 jours = 25 décembre), pour une inscription faite avant la fin des différés.
+     * shortcut: aucune règle d'arrondi n'est écrite dans les fiches ; partie entière retenue, comme l'exemple
+     * 1 372 ÷ 111,8 = 12 jours. À revoir si le règlement dit autre chose.
+     */
+    function differes(sjr, conges, supra, economique) {
+        var entier = function (x) { return fini(x) && x > 0 ? Math.floor(x + 1e-9) : 0; };
+        var specifique = Math.min(entier(supra / P.DIVISEUR_SPECIFIQUE), economique ? P.DIFFERE_SPECIFIQUE_MAX_ECO : P.DIFFERE_SPECIFIQUE_MAX);
+        var cp = Math.min(entier(conges / sjr), P.DIFFERE_CONGES_MAX);
+        return { specifique: specifique, conges: cp, attente: P.DELAI_ATTENTE, total: specifique + cp + P.DELAI_ATTENTE };
+    }
+
+    var api = { P: P, montant: montant, duree: duree, net: net, reprise: reprise, differes: differes, calculer: calculer };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     racine.ARE_FR = api;
 })(typeof window !== 'undefined' ? window : globalThis);
