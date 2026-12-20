@@ -348,11 +348,11 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 mb-6">
                 <h2 class="text-lg font-semibold text-slate-900 mb-4">Simulateur Pays-Bas 2027, comparé à 2026</h2>
                 <div class="mb-6">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label for="income-monthly" class="block text-sm font-medium text-slate-700 mb-2">Brut mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="5 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="5 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -360,7 +360,7 @@
                         <div>
                             <label for="income-annual" class="block text-sm font-medium text-slate-700 mb-2">Brut annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="60 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="60 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -388,7 +388,7 @@
                         <p class="text-xs text-slate-600 mt-1">Par mois : <span id="deltam" class="font-medium">0</span></p>
                     </div>
                 </div>
-                <div class="overflow-x-auto"><table class="res-tbl w-full text-xs sm:text-sm">
+                <div class="overflow-x-auto" role="region" tabindex="0" data-depend aria-label="Simulateur Pays-Bas 2027, comparé à 2026"><table class="res-tbl w-full text-xs sm:text-sm">
                     <thead><tr class="text-slate-600 text-xs"><th class="text-left font-medium"></th><th class="text-right font-medium">2026</th><th class="text-right font-medium">2027</th><th class="text-right font-medium">Gain</th></tr></thead>
                     <tbody>
                         <tr><td class="text-slate-600">Loonheffing nette</td><td class="text-right" id="tax26">0</td><td class="text-right" id="tax27">0</td><td class="text-right font-medium" id="taxd">0</td></tr>
@@ -407,7 +407,7 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Ce qui change entre 2026 et 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Tranche 1 : taux et plafond</td><td class="border p-2 text-right">35,75&nbsp;% jusqu’à 38&nbsp;883</td><td class="border p-2 text-right font-semibold">35,84&nbsp;% jusqu’à 39&nbsp;337</td></tr><tr><td class="border p-2">Tranche 2 : taux et plafond</td><td class="border p-2 text-right">37,56&nbsp;% jusqu’à 78&nbsp;426</td><td class="border p-2 text-right font-semibold">38,02&nbsp;% jusqu’à 80&nbsp;819</td></tr><tr><td class="border p-2">Tranche 3</td><td class="border p-2 text-right">49,50&nbsp;%</td><td class="border p-2 text-right font-semibold">49,50&nbsp;% (inchangé)</td></tr><tr><td class="border p-2">Algemene heffingskorting maximale</td><td class="border p-2 text-right">3&nbsp;115&nbsp;EUR</td><td class="border p-2 text-right font-semibold">3&nbsp;164&nbsp;EUR</td></tr><tr><td class="border p-2">Début de la dégressivité du crédit général</td><td class="border p-2 text-right">29&nbsp;736&nbsp;EUR, −6,398&nbsp;%</td><td class="border p-2 text-right font-semibold">30&nbsp;910&nbsp;EUR, −6,340&nbsp;%</td></tr><tr><td class="border p-2">Arbeidskorting maximale</td><td class="border p-2 text-right">5&nbsp;685&nbsp;EUR (à 45&nbsp;592)</td><td class="border p-2 text-right font-semibold">5&nbsp;791&nbsp;EUR (à 47&nbsp;784)</td></tr><tr><td class="border p-2">Pente du 2e segment de l’arbeidskorting</td><td class="border p-2 text-right">31,009&nbsp;%</td><td class="border p-2 text-right font-semibold">30,297&nbsp;%</td></tr><tr><td class="border p-2">Arbeidskorting nulle à partir de</td><td class="border p-2 text-right">environ 132&nbsp;900&nbsp;EUR</td><td class="border p-2 text-right font-semibold">136&nbsp;740&nbsp;EUR</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen" target="_blank" rel="noopener" class="text-brand-700 underline">Belastingdienst, tarieven en heffingskortingen 2027 (voorlopige aanslag)</a>, tables 2027</li><li><a href="https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027" target="_blank" rel="noopener" class="text-brand-700 underline">Eerste Kamer, wetsvoorstel 37022 Belastingplan 2027</a>, adopté le 15&nbsp;décembre 2026, publication au Staatsblad en attente</li></ul>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Ce qui change entre 2026 et 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Tranche 1 : taux et plafond</td><td class="border p-2 text-right">35,75&nbsp;% jusqu’à 38&nbsp;883</td><td class="border p-2 text-right font-semibold">35,84&nbsp;% jusqu’à 39&nbsp;337</td></tr><tr><td class="border p-2">Tranche 2 : taux et plafond</td><td class="border p-2 text-right">37,56&nbsp;% jusqu’à 78&nbsp;426</td><td class="border p-2 text-right font-semibold">38,02&nbsp;% jusqu’à 80&nbsp;819</td></tr><tr><td class="border p-2">Tranche 3</td><td class="border p-2 text-right">49,50&nbsp;%</td><td class="border p-2 text-right font-semibold">49,50&nbsp;% (inchangé)</td></tr><tr><td class="border p-2">Algemene heffingskorting maximale</td><td class="border p-2 text-right">3&nbsp;115&nbsp;EUR</td><td class="border p-2 text-right font-semibold">3&nbsp;164&nbsp;EUR</td></tr><tr><td class="border p-2">Début de la dégressivité du crédit général</td><td class="border p-2 text-right">29&nbsp;736&nbsp;EUR, −6,398&nbsp;%</td><td class="border p-2 text-right font-semibold">30&nbsp;910&nbsp;EUR, −6,340&nbsp;%</td></tr><tr><td class="border p-2">Arbeidskorting maximale</td><td class="border p-2 text-right">5&nbsp;685&nbsp;EUR (à 45&nbsp;592)</td><td class="border p-2 text-right font-semibold">5&nbsp;791&nbsp;EUR (à 47&nbsp;784)</td></tr><tr><td class="border p-2">Pente du 2e segment de l’arbeidskorting</td><td class="border p-2 text-right">31,009&nbsp;%</td><td class="border p-2 text-right font-semibold">30,297&nbsp;%</td></tr><tr><td class="border p-2">Arbeidskorting nulle à partir de</td><td class="border p-2 text-right">environ 132&nbsp;900&nbsp;EUR</td><td class="border p-2 text-right font-semibold">136&nbsp;740&nbsp;EUR</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen" target="_blank" rel="noopener" class="text-brand-700 underline">Belastingdienst, tarieven en heffingskortingen 2027 (voorlopige aanslag)</a>, tables 2027</li><li><a href="https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027" target="_blank" rel="noopener" class="text-brand-700 underline">Eerste Kamer, wetsvoorstel 37022 Belastingplan 2027</a>, adopté le 15&nbsp;décembre 2026, publication au Staatsblad en attente</li></ul>
                     <p>Le relèvement des limites suit l'inflation, mais la hausse des taux des deux premières tranches en reprend une partie. Ce qui protège le net, ce sont les crédits : l'arbeidskorting maximale gagne 106&nbsp;EUR et s'éteint plus tard, à 136&nbsp;740&nbsp;EUR au lieu d'environ 132&nbsp;900. En bas de l'échelle, la pente d'entrée de l'arbeidskorting baisse (8,273&nbsp;% puis 30,297&nbsp;%) : un salaire de 20&nbsp;000&nbsp;EUR reçoit un crédit plus faible qu'en 2026 et perd environ 137&nbsp;EUR sur l'année.</p>
                 </div>
             </section>
@@ -419,8 +419,8 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Trois salaires calculés au barème 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <p>Salarié seul, sans 30 % ruling, revenu de la box 1 uniquement. Les montants sont arrondis à l'euro.</p>
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">30&nbsp;000 EUR</td><td class="border p-2 text-right">27 754 EUR</td><td class="border p-2 text-right">27 871 EUR</td><td class="border p-2 text-right font-semibold">+117 EUR</td></tr><tr><td class="border p-2">60&nbsp;000 EUR</td><td class="border p-2 text-right">44 094 EUR</td><td class="border p-2 text-right">44 361 EUR</td><td class="border p-2 text-right font-semibold">+267 EUR</td></tr><tr><td class="border p-2">120&nbsp;000 EUR</td><td class="border p-2 text-right">71 509 EUR</td><td class="border p-2 text-right">71 825 EUR</td><td class="border p-2 text-right font-semibold">+316 EUR</td></tr></tbody></table></div>
+                    <p>Salarié seul, sans 30 % ruling, revenu de la box 1 uniquement. Les montants sont arrondis à l'euro.</p>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Trois salaires calculés au barème 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">30&nbsp;000 EUR</td><td class="border p-2 text-right">27 754 EUR</td><td class="border p-2 text-right">27 871 EUR</td><td class="border p-2 text-right font-semibold">+117 EUR</td></tr><tr><td class="border p-2">60&nbsp;000 EUR</td><td class="border p-2 text-right">44 094 EUR</td><td class="border p-2 text-right">44 361 EUR</td><td class="border p-2 text-right font-semibold">+267 EUR</td></tr><tr><td class="border p-2">120&nbsp;000 EUR</td><td class="border p-2 text-right">71 509 EUR</td><td class="border p-2 text-right">71 825 EUR</td><td class="border p-2 text-right font-semibold">+316 EUR</td></tr></tbody></table></div>
                     <p>À 30&nbsp;000&nbsp;EUR, la hausse des crédits compense de justesse celle du taux de première tranche (+117&nbsp;EUR). À 60&nbsp;000&nbsp;EUR, le salarié profite de tranches plus larges et d'une arbeidskorting plus longue (+267&nbsp;EUR). À 120&nbsp;000&nbsp;EUR, l'essentiel du gain vient de l'arbeidskorting qui n'est pas encore éteinte et du crédit général qui disparaît plus tard (+316&nbsp;EUR). Au-delà de 137&nbsp;000&nbsp;EUR environ, les deux crédits sont à zéro les deux années et seul le déplacement des limites joue : à 200&nbsp;000&nbsp;EUR, le gain retombe à 68&nbsp;EUR.</p>
                 </div>
             </section>
@@ -450,14 +450,14 @@
                         <h3 class="font-semibold text-slate-800">Pourquoi mon salaire net baisse-t-il en 2027 alors que les tranches sont relevées ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Pour un petit salaire, l'arbeidskorting 2027 démarre avec une pente plus faible (8,273 % puis 30,297 % au lieu de 8,324 % et 31,009 %) et le taux de première tranche monte de 0,09 point. Vers 20 000 EUR brut par an, la perte est d'environ 137 EUR sur l'année.</p>
+                    <p class="text-slate-600 mt-3">Pour un petit salaire, l'arbeidskorting 2027 démarre avec une pente plus faible (8,273 % puis 30,297 % au lieu de 8,324 % et 31,009 %) et le taux de première tranche monte de 0,09 point. Vers 20 000 EUR brut par an, la perte est d'environ 137 EUR sur l'année.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">À partir de quel salaire l'arbeidskorting disparaît-elle en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">À 136 740 EUR de revenu du travail. Entre 47 784 EUR et ce seuil, elle baisse de 6,51 % de chaque euro gagné en plus, à partir de son maximum de 5 791 EUR.</p>
+                    <p class="text-slate-600 mt-3">À 136 740 EUR de revenu du travail. Entre 47 784 EUR et ce seuil, elle baisse de 6,51 % de chaque euro gagné en plus, à partir de son maximum de 5 791 EUR.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -468,10 +468,10 @@
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">La tranche à 49,50 % change-t-elle en 2027 ?</h3>
+                        <h3 class="font-semibold text-slate-800">La tranche à 49,50 % change-t-elle en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non, le taux reste à 49,50 %. Seule sa limite d'entrée monte, de 78 426 à 80 819 EUR, ce qui fait passer 2 393 EUR de revenu de 49,50 % à 38,02 %.</p>
+                    <p class="text-slate-600 mt-3">Non, le taux reste à 49,50 %. Seule sa limite d'entrée monte, de 78 426 à 80 819 EUR, ce qui fait passer 2 393 EUR de revenu de 49,50 % à 38,02 %.</p>
                 </details>
                 </div>
             </section>
@@ -559,6 +559,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Pays-Bas : paramètres 2026 (page /fr/pays-bas/simulateur-impot/) et 2027 (sources officielles citées dans la page)
         const CUR_PRE = "", CUR_SUF = " EUR", SLIDER_MAX = 300000;
@@ -585,8 +586,9 @@
             return { tax: tax, social: 0, net: g - tax };
         }
 
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
         function brk(x, lims, rates) {
             let t = 0, prev = 0;
             for (let i = 0; i < rates.length; i++) {

@@ -472,11 +472,11 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Revenu Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="5 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="5 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -484,7 +484,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Revenu Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="60 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="60 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -493,7 +493,7 @@
                     <input type="range" id="income-slider" min="0" max="300000" step="1000" value="60000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Revenu Annuel">
-                    <p class="text-xs text-slate-600 mt-2 text-right"><span id="conv-gross-usd">~$0</span></p>
+                    <p class="text-xs text-slate-600 mt-2 text-right" data-depend><span id="conv-gross-usd">~$0</span></p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -504,7 +504,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Impôt sur le Revenu</span>
                         </div>
-                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">Taux effectif: <span id="tax-rate">0%</span></p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 p-5">
@@ -514,7 +514,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Cotisations Sociales</span>
                         </div>
-                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">~21,7% (employé)</p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-emerald-50 to-white rounded-xl border border-emerald-200 p-5">
@@ -524,14 +524,14 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Revenu Net Annuel</span>
                         </div>
-                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
-                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
+                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
+                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Répartition de votre revenu</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#047857 0% 60%, #1f6a80 60% 80%, #f59e0b 80% 100%);"></div>
                             <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
@@ -565,10 +565,10 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                <div class="bg-slate-50 rounded-xl p-4 mt-4" data-depend>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Charge Fiscale Totale</span>
-                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
+                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
                     </div>
                     <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
                         <div class="h-full bg-gradient-to-r from-brand-500 to-amber-500 rounded-full transition-all duration-300" id="tax-bar" style="width: 0%"></div>
@@ -583,10 +583,10 @@
                     Barèmes Allemagne 2026
                 </h2>
                 <div class="space-y-2 text-sm">
-                    <div class="flex justify-between"><span class="text-slate-600">0 - 12 348 EUR</span><span class="font-medium text-emerald-700">0%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">12 348 - 17 799 EUR</span><span class="font-medium">14-24%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">17 799 - 69 878 EUR</span><span class="font-medium">24-42%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">69 878 - 277 825 EUR</span><span class="font-medium">42%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">0 - 12 348 EUR</span><span class="font-medium text-emerald-700">0%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">12 348 - 17 799 EUR</span><span class="font-medium">14-24%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">17 799 - 69 878 EUR</span><span class="font-medium">24-42%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">69 878 - 277 825 EUR</span><span class="font-medium">42%</span></div>
                     <div class="flex justify-between"><span class="text-slate-600">277 825+ EUR</span><span class="font-medium text-red-700">45%</span></div>
                 </div>
             </div>
@@ -602,11 +602,11 @@
                     <p>L'impôt allemand utilise un système de <strong>tranches progressives</strong> avec des formules de calcul continues :</p>
                     <div class="bg-slate-50 rounded-lg p-4 my-3">
                         <ul class="space-y-1 text-xs">
-                            <li>0 EUR - 12 348 EUR : <strong>0%</strong> (Grundfreibetrag - abattement de base)</li>
-                            <li>12 348 EUR - 17 799 EUR : <strong>14-24%</strong> (progression linéaire)</li>
-                            <li>17 799 EUR - 69 878 EUR : <strong>24-42%</strong> (progression linéaire)</li>
-                            <li>69 878 EUR - 277 825 EUR : <strong>42%</strong> (taux proportionnel)</li>
-                            <li>Au-dela de 277 825 EUR : <strong>45%</strong> (Reichensteuer - impôt sur les hauts revenus)</li>
+                            <li>0 EUR - 12 348 EUR : <strong>0%</strong> (Grundfreibetrag - abattement de base)</li>
+                            <li>12 348 EUR - 17 799 EUR : <strong>14-24%</strong> (progression linéaire)</li>
+                            <li>17 799 EUR - 69 878 EUR : <strong>24-42%</strong> (progression linéaire)</li>
+                            <li>69 878 EUR - 277 825 EUR : <strong>42%</strong> (taux proportionnel)</li>
+                            <li>Au-dela de 277 825 EUR : <strong>45%</strong> (Reichensteuer - impôt sur les hauts revenus)</li>
                         </ul>
                     </div>
                     <p class="text-xs text-slate-600">Note : Les tranches progressives (14-24% et 24-42%) utilisent des formules mathématiques pour une transition fluide, évitant les effets de seuil.</p>
@@ -616,9 +616,9 @@
                         <h4 class="font-semibold text-yellow-800 mb-2">Soli : 5,5% de l'impôt sur le revenu</h4>
                         <ul class="text-xs space-y-1 text-yellow-700">
                             <li>Introduit en 1991 pour financer la réunification allemande</li>
-                            <li><strong>Exonération en 2026</strong> : si l'impôt < 20 350 EUR (célibataire) ou 40 700 EUR (couple)</li>
+                            <li><strong>Exonération en 2026</strong> : si l'impôt < 20 350 EUR (célibataire) ou 40 700 EUR (couple)</li>
                             <li>Zone de transition (Milderungszone) pour éviter les effets de seuil</li>
-                            <li>Concerne principalement les revenus > 86 000 EUR/an pour un célibataire</li>
+                            <li>Concerne principalement les revenus > 86 000 EUR/an pour un célibataire</li>
                         </ul>
                     </div>
 
@@ -636,8 +636,7 @@
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Cotisations sociales (~21% part employé)</h3>
                     <p>Le système social allemand est base sur le principe de <strong>parité</strong> : employeur et employé paient chacun environ 21% du salaire brut.</p>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Cotisations sociales (~21% part employé)"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Cotisation</th>
@@ -647,10 +646,10 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="border p-2">Rentenversicherung (Retraite)</td><td class="border p-2 font-medium">9,3%</td><td class="border p-2">101 400 EUR/an</td><td class="border p-2">Retraite par répartition</td></tr>
-                                <tr><td class="border p-2">Krankenversicherung (Maladie)</td><td class="border p-2 font-medium">7,3% + ~1,45%</td><td class="border p-2">69 750 EUR/an</td><td class="border p-2">Assurance maladie obligatoire</td></tr>
-                                <tr><td class="border p-2">Pflegeversicherung (Dépendance)</td><td class="border p-2 font-medium">1,8% (+0,6% sans enfant)</td><td class="border p-2">69 750 EUR/an</td><td class="border p-2">Soins longue durée</td></tr>
-                                <tr><td class="border p-2">Arbeitslosenversicherung (Chômage)</td><td class="border p-2 font-medium">1,3%</td><td class="border p-2">101 400 EUR/an</td><td class="border p-2">Assurance chômage</td></tr>
+                                <tr><td class="border p-2">Rentenversicherung (Retraite)</td><td class="border p-2 font-medium">9,3%</td><td class="border p-2">101 400 EUR/an</td><td class="border p-2">Retraite par répartition</td></tr>
+                                <tr><td class="border p-2">Krankenversicherung (Maladie)</td><td class="border p-2 font-medium">7,3% + ~1,45%</td><td class="border p-2">69 750 EUR/an</td><td class="border p-2">Assurance maladie obligatoire</td></tr>
+                                <tr><td class="border p-2">Pflegeversicherung (Dépendance)</td><td class="border p-2 font-medium">1,8% (+0,6% sans enfant)</td><td class="border p-2">69 750 EUR/an</td><td class="border p-2">Soins longue durée</td></tr>
+                                <tr><td class="border p-2">Arbeitslosenversicherung (Chômage)</td><td class="border p-2 font-medium">1,3%</td><td class="border p-2">101 400 EUR/an</td><td class="border p-2">Assurance chômage</td></tr>
                                 <tr class="bg-amber-50"><td class="border p-2 font-semibold">Total employé</td><td class="border p-2 font-bold text-amber-700">~21%</td><td class="border p-2">-</td><td class="border p-2">L'employeur paie également ~21%</td></tr>
                             </tbody>
                         </table>
@@ -671,19 +670,19 @@
                     <div class="bg-green-50 border border-green-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-green-800 mb-2">Kindergeld / Kinderfreibetrag (Allocations enfants)</h4>
                         <ul class="text-xs space-y-1 text-green-700">
-                            <li><strong>Kindergeld 2026</strong> : 259 EUR/mois par enfant (verse directement)</li>
-                            <li><strong>Kinderfreibetrag</strong> : 9 756 EUR de déduction fiscale par enfant</li>
+                            <li><strong>Kindergeld 2026</strong> : 259 EUR/mois par enfant (verse directement)</li>
+                            <li><strong>Kinderfreibetrag</strong> : 9 756 EUR de déduction fiscale par enfant</li>
                             <li>Le fisc applique automatiquement l'option la plus avantageuse</li>
-                            <li>Kinderfreibetrag plus intéressant à partir de ~85 000 EUR de revenu annuel</li>
+                            <li>Kinderfreibetrag plus intéressant à partir de ~85 000 EUR de revenu annuel</li>
                         </ul>
                     </div>
 
                     <div class="bg-brand-50 border border-brand-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-brand-800 mb-2">Déductions professionnelles (Werbungskosten)</h4>
                         <ul class="text-xs space-y-1 text-brand-700">
-                            <li><strong>Forfait automatique</strong> : 1 230 EUR/an sans justificatifs</li>
-                            <li><strong>Pendlerpauschale</strong> : 0,38 EUR/km dès le premier kilomètre</li>
-                            <li>Frais de formation, equipement professionnel, bureau a domicile (1 260 EUR max)</li>
+                            <li><strong>Forfait automatique</strong> : 1 230 EUR/an sans justificatifs</li>
+                            <li><strong>Pendlerpauschale</strong> : 0,38 EUR/km dès le premier kilomètre</li>
+                            <li>Frais de formation, equipement professionnel, bureau a domicile (1 260 EUR max)</li>
                             <li>Double résidence (doppelte Haushaltsfuhrung) si travail loin du domicile</li>
                         </ul>
                     </div>
@@ -718,8 +717,7 @@
                     <p class="text-xs text-slate-600">Les couples maries peuvent optimiser leur impôt en choisissant la combinaison III/V (si revenus très différents) ou IV/IV avec Faktor (calcul plus précis).</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Comparaison France vs Allemagne</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Comparaison France vs Allemagne"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Critère</th>
@@ -728,13 +726,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="border p-2">Salaire 60 000 EUR brut</td><td class="border p-2">~42 000 EUR net</td><td class="border p-2">~37 500 EUR net</td></tr>
+                                <tr><td class="border p-2">Salaire 60 000 EUR brut</td><td class="border p-2">~42 000 EUR net</td><td class="border p-2">~37 500 EUR net</td></tr>
                                 <tr><td class="border p-2">Taux marginal maximum</td><td class="border p-2">45%</td><td class="border p-2">45% + 5,5% Soli</td></tr>
                                 <tr><td class="border p-2">Cotisations sociales (employé)</td><td class="border p-2">~22%</td><td class="border p-2">~21%</td></tr>
                                 <tr><td class="border p-2">Quotient familial</td><td class="border p-2">Oui (parts)</td><td class="border p-2">Splitting conjugal uniquement</td></tr>
                                 <tr><td class="border p-2">Impôt prélève à la source</td><td class="border p-2">Oui (2019+)</td><td class="border p-2">Oui (Lohnsteuer)</td></tr>
                                 <tr><td class="border p-2">Déclaration obligatoire</td><td class="border p-2">Oui</td><td class="border p-2">Selon situation</td></tr>
-                                <tr><td class="border p-2">Assurance maladie</td><td class="border p-2">Sécurité sociale</td><td class="border p-2">Publique ou privee (au choix si >77 400 EUR)</td></tr>
+                                <tr><td class="border p-2">Assurance maladie</td><td class="border p-2">Sécurité sociale</td><td class="border p-2">Publique ou privee (au choix si >77 400 EUR)</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -744,15 +742,15 @@
                         <li><strong>Date limite</strong> : 31 juillet de l'année suivante (ou 28/29 février avec conseiller fiscal)</li>
                         <li><strong>Obligatoire si</strong> : revenus multiples, classe V, revenus locatifs, indépendant, etc.</li>
                         <li><strong>Logiciels populaires</strong> : ELSTER (gratuit), WISO Steuer, Taxfix, Steuerbot</li>
-                        <li><strong>Remboursement moyen</strong> : environ 1 000 EUR pour les salariés</li>
+                        <li><strong>Remboursement moyen</strong> : environ 1 000 EUR pour les salariés</li>
                         <li><strong>Délai de remboursement</strong> : 6 a 12 semaines après dépôt</li>
                     </ul>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Réformes fiscales récentes en Allemagne</h3>
-                    <p>Le paysage fiscal allemand a connu des évolutions significatives ces dernières années. Le <strong>Grundfreibetrag</strong> (abattement de base) a été releve progressivement pour compenser l'inflation, passant de 10 347 EUR en 2022 a 12 096 EUR en 2025 puis 12 348 EUR en 2026. Le gouvernement de coalition a également adopte le <strong>Wachstumschancengesetz</strong> (loi sur les opportunites de croissance) qui prevoit des allegements fiscaux pour les entreprises et les indépendants. La réforme du <strong>Solidaritatszuschlag</strong> reste un sujet de debat : depuis 2021, environ 90% des contribuables en sont exonérés, mais les hauts revenus continuent de le payer à hauteur de 5,5% de l'impôt sur le revenu. Le <strong>Inflationsausgleichsgesetz</strong> a ajuste les tranches d'imposition pour éviter la "kalte Progression" (progression froide), phenomene par lequel l'inflation pousse les contribuables dans des tranches supérieures sans augmentation réelle de leur pouvoir d'achat. Enfin, les regles de déduction du <strong>Homeoffice</strong> ont été simplifiees avec un forfait de 6 EUR par jour travaille a domicile, plafonne a 1 260 EUR par an.</p>
+                    <p>Le paysage fiscal allemand a connu des évolutions significatives ces dernières années. Le <strong>Grundfreibetrag</strong> (abattement de base) a été releve progressivement pour compenser l'inflation, passant de 10 347 EUR en 2022 a 12 096 EUR en 2025 puis 12 348 EUR en 2026. Le gouvernement de coalition a également adopte le <strong>Wachstumschancengesetz</strong> (loi sur les opportunites de croissance) qui prevoit des allegements fiscaux pour les entreprises et les indépendants. La réforme du <strong>Solidaritatszuschlag</strong> reste un sujet de debat : depuis 2021, environ 90% des contribuables en sont exonérés, mais les hauts revenus continuent de le payer à hauteur de 5,5% de l'impôt sur le revenu. Le <strong>Inflationsausgleichsgesetz</strong> a ajuste les tranches d'imposition pour éviter la "kalte Progression" (progression froide), phenomene par lequel l'inflation pousse les contribuables dans des tranches supérieures sans augmentation réelle de leur pouvoir d'achat. Enfin, les regles de déduction du <strong>Homeoffice</strong> ont été simplifiees avec un forfait de 6 EUR par jour travaille a domicile, plafonne a 1 260 EUR par an.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Qui doit déclarer ses impôts en Allemagne</h3>
-                    <p>Contrairement à la France, la déclaration fiscale n'est <strong>pas obligatoire pour tous</strong> les salariés en Allemagne. Si vous êtes célibataire en classe d'impôt I ou IV avec un seul employeur et sans revenus complémentaires, votre impôt est considéré comme solde par le prélèvement mensuel (Lohnsteuer) et aucune déclaration n'est requise. Toutefois, la déclaration devient <strong>obligatoire</strong> dans plusieurs situations : si vous êtes en classe V, si vous avez percu des allocations chômage, Kurzarbeit ou Elterngeld supérieures a 410 EUR, si vous avez des revenus locatifs, ou si vous êtes travailleur indépendant. Les couples maries en combinaison III/V doivent imperativement déposer une déclaration commune. Même lorsqu'elle est facultative, la déclaration est fortement recommandee car la majorité des contribuables obtiennent un <strong>remboursement d'environ 1 000 EUR</strong> en moyenne, grâce aux déductions non prises en compte dans le prélèvement mensuel. Les personnes nouvellement installees en Allemagne doivent obtenir un <strong>Steueridentifikationsnummer</strong> (numéro d'identification fiscale a 11 chiffres), attribue automatiquement lors de l'enregistrement au Einwohnermeldeamt.</p>
+                    <p>Contrairement à la France, la déclaration fiscale n'est <strong>pas obligatoire pour tous</strong> les salariés en Allemagne. Si vous êtes célibataire en classe d'impôt I ou IV avec un seul employeur et sans revenus complémentaires, votre impôt est considéré comme solde par le prélèvement mensuel (Lohnsteuer) et aucune déclaration n'est requise. Toutefois, la déclaration devient <strong>obligatoire</strong> dans plusieurs situations : si vous êtes en classe V, si vous avez percu des allocations chômage, Kurzarbeit ou Elterngeld supérieures a 410 EUR, si vous avez des revenus locatifs, ou si vous êtes travailleur indépendant. Les couples maries en combinaison III/V doivent imperativement déposer une déclaration commune. Même lorsqu'elle est facultative, la déclaration est fortement recommandee car la majorité des contribuables obtiennent un <strong>remboursement d'environ 1 000 EUR</strong> en moyenne, grâce aux déductions non prises en compte dans le prélèvement mensuel. Les personnes nouvellement installees en Allemagne doivent obtenir un <strong>Steueridentifikationsnummer</strong> (numéro d'identification fiscale a 11 chiffres), attribue automatiquement lors de l'enregistrement au Einwohnermeldeamt.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Conseils pour les expatriés français en Allemagne</h3>
                     <p>La France et l'Allemagne disposent d'une <strong>convention fiscale bilaterale</strong> solide, signee en 1959 et révisée a plusieurs reprises. Pour les Français s'installant en Allemagne, il est primordial de déterminer correctement son statut de <strong>résidence fiscale</strong>. Toute personne disposant d'un logement en Allemagne ou y sejournant plus de 183 jours par an est considérée comme résident fiscal allemand. Les travailleurs frontaliers bénéficient de regles spécifiques : ils sont généralement imposables dans leur pays de résidence, sauf s'ils ne rentrent pas a leur domicile plus de 45 jours par an. L'inscription a l'<strong>Anmeldung</strong> (enregistrement obligatoire au bureau des résidents) declenche l'attribution d'un numéro fiscal et potentiellement l'adhesion automatique à la Kirchensteuer si une religion est déclarée. Pour les détachés temporaires, il est possible de rester affilie au régime social français pendant 24 mois maximum via le formulaire <strong>A1</strong>. Les Français doivent également savoir que l'Allemagne ne pratique pas le quotient familial : les avantages pour enfants passent par le Kindergeld et le Kinderfreibetrag. Il est vivement conseille de faire appel a un <strong>Steuerberater</strong> (conseiller fiscal agree) pour la première déclaration, les honoraires étant eux-memes déductibles.</p>
@@ -794,7 +792,7 @@
                         <h3 class="font-semibold text-slate-800">Qu&#x27;est-ce que le Grundfreibetrag et à partir de quel revenu paie-t-on l&#x27;impôt ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Le Grundfreibetrag est l'abattement de base de l'Einkommensteuer : en 2026, aucun impôt n'est dû sur les premiers 12 348 EUR de revenu annuel pour une personne seule, le double pour un couple imposé conjointement. Au-delà, le taux part de 14&nbsp;% et progresse de façon continue, sans palier, jusqu'à 42&nbsp;% à partir de 69 879 EUR.</p>
+                    <p class="text-slate-600 mt-3">Le Grundfreibetrag est l'abattement de base de l'Einkommensteuer : en 2026, aucun impôt n'est dû sur les premiers 12 348 EUR de revenu annuel pour une personne seule, le double pour un couple imposé conjointement. Au-delà, le taux part de 14&nbsp;% et progresse de façon continue, sans palier, jusqu'à 42&nbsp;% à partir de 69 879 EUR.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -815,14 +813,14 @@
                         <h3 class="font-semibold text-slate-800">Dois-je payer le Solidaritätszuschlag et la Kirchensteuer ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Le Soli représente 5,5&nbsp;% de l'impôt dû, mais il ne concerne plus, depuis la réforme, que les revenus élevés, au-delà d'environ 86 000 EUR par an pour une personne seule. La Kirchensteuer, elle, n'est prélevée que si vous êtes inscrit auprès d'une Église reconnue : 8&nbsp;% de l'impôt en Bavière et dans le Bade-Wurtemberg, 9&nbsp;% ailleurs.</p>
+                    <p class="text-slate-600 mt-3">Le Soli représente 5,5&nbsp;% de l'impôt dû, mais il ne concerne plus, depuis la réforme, que les revenus élevés, au-delà d'environ 86 000 EUR par an pour une personne seule. La Kirchensteuer, elle, n'est prélevée que si vous êtes inscrit auprès d'une Église reconnue : 8&nbsp;% de l'impôt en Bavière et dans le Bade-Wurtemberg, 9&nbsp;% ailleurs.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">Quelles cotisations sociales sont retenues sur un salaire allemand ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La part salariale avoisine 21 % du brut et se répartit entre retraite (9,3&nbsp;%), assurance maladie (7,3&nbsp;% plus une cotisation additionnelle), dépendance (1,8 %, majorée sans enfant) et chômage (1,3&nbsp;%). Chaque branche s'arrête à un plafond, ce qui allège le taux effectif des hauts salaires. L'employeur verse une part équivalente.</p>
+                    <p class="text-slate-600 mt-3">La part salariale avoisine 21 % du brut et se répartit entre retraite (9,3&nbsp;%), assurance maladie (7,3&nbsp;% plus une cotisation additionnelle), dépendance (1,8 %, majorée sans enfant) et chômage (1,3&nbsp;%). Chaque branche s'arrête à un plafond, ce qui allège le taux effectif des hauts salaires. L'employeur verse une part équivalente.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -916,6 +914,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // German tax brackets 2026
         const BRACKETS = [
@@ -1024,8 +1023,9 @@
         }
 
         
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
 
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value);

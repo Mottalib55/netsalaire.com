@@ -518,7 +518,7 @@
                 <div class="mb-6">
                     <label class="block text-sm font-medium text-slate-700 mb-2" for="distance">Distance annuelle (km)</label>
                     <div class="relative">
-                        <input type="text" id="distance" class="input-field input-text-label text-right" placeholder="5 000" value="5 000" oninput="calculate()">
+                        <input type="text" inputmode="decimal" id="distance" class="input-field input-text-label text-right" placeholder="5 000" value="5 000" oninput="calculate()">
                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">km</span>
                     </div>
                     <p class="text-xs text-slate-600 mt-1">Distance domicile-travail x 2 x jours travailles</p>
@@ -563,8 +563,7 @@
             <!-- Barème Table -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
                 <h2 class="font-semibold text-slate-800 mb-4">Barème kilométrique 2026 - Voitures</h2>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm">
+                <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Barème kilométrique 2026 - Voitures"><table class="w-full text-sm">
                         <thead>
                             <tr class="border-b border-slate-200">
                                 <th class="text-left py-3 px-2 text-slate-600 font-medium">Puissance</th>
@@ -825,6 +824,7 @@
     </footer>
 
     <script src="/assets/js/mesure.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Bareme voiture 2026
         const BAREME_VOITURE = {
@@ -904,9 +904,11 @@
             calculate();
         }
 
+        // assets/js/saisie.js : virgule, espaces, signe moins refusé ; vide ou invalide = calcul arrêté, résultat masqué.
         function parseNumber(str) {
-            return parseFloat(str.replace(/\s/g, '').replace(',', '.')) || 0;
+            return NSSaisie.lire(str).valeur || 0;
         }
+        NSSaisie.brancher([['distance']]);
 
         function formatNumber(num) {
             return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -960,9 +962,6 @@
             document.getElementById('result').textContent = formatNumber(indemnite) + ' €';
             document.getElementById('cout-km').textContent = formatDecimal(coutKm) + ' €';
             document.getElementById('par-mois').textContent = formatNumber(parMois) + ' €';
-
-            // Format input
-            document.getElementById('distance').value = formatNumber(distance);
 
             // GA4 tracking
             trackKilometriqueCalculation(distance, vehicleType);

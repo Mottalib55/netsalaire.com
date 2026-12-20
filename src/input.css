@@ -25,3 +25,120 @@
     }
   }
 }
+
+/* Avis du testeur du 2026-12-20 (8 à 12) : mots et montants coupés sur téléphone
+   --------------------------------------------------------------------------------
+   La règle ci-dessus laisse un enfant de flex descendre à 0 px ; avec
+   overflow-wrap, le texte se coupe alors n'importe où : « Ca / dre »,
+   « 2,9 / 6 / € ». Plutôt que de laisser rétrécir, on change la disposition :
+   - ligne libellé / montant : le montant garde sa largeur (insécable, chiffres
+     tabulaires) et passe sous le libellé quand les deux ne tiennent pas ;
+   - répartition : le graphique passe au-dessus de la légende quand la carte
+     est étroite ;
+   - tableaux : ils défilent dans leur cadre, jamais la page. */
+@media (max-width: 640px) {
+  main .justify-between {
+    flex-wrap: wrap;
+    row-gap: 0.125rem;
+  }
+  main .justify-between > span[id]:last-child,
+  main .ns-montant {
+    flex-shrink: 0;
+    min-width: auto;
+    margin-left: auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+main [id^="legend-"] {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ns-repartition-carte {
+  container-type: inline-size;
+}
+@container (max-width: 22rem) {
+  .ns-repartition {
+    flex-direction: column;
+  }
+  .ns-repartition > .flex-grow {
+    align-self: stretch;
+  }
+}
+main [role="region"].overflow-x-auto:focus-visible {
+  outline: 2px solid #1f6a80;
+  outline-offset: 2px;
+}
+/* Ombre au bord qui défile : le tableau continue à droite. */
+main [role="region"].overflow-x-auto {
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right / 1.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.18), transparent) left / 0.6rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.18), transparent) right / 0.6rem 100% no-repeat scroll;
+}
+
+/* Résultat périmé (assets/js/saisie.js) : champ vide ou invalide, aucune
+   estimation précédente ne reste lisible ; la place est gardée. */
+main .ns-perime {
+  position: relative;
+}
+main .ns-perime > * {
+  visibility: hidden;
+}
+main [data-depend].ns-perime {
+  visibility: hidden;
+}
+main [data-resultat].ns-perime::before {
+  content: attr(data-perime-msg);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #334155;
+  visibility: visible;
+}
+
+/* Statut professionnel (brut-net France, français et anglais) : libellé et
+   taux chacun sur sa ligne, icônes retirées quand la place manque, SMIC sur
+   sa propre ligne en très petit. Cibles de 44 px au moins. */
+.ns-statut-zone {
+  container-type: inline-size;
+}
+.ns-statut > button {
+  min-height: 44px;
+}
+.ns-statut > button > span {
+  white-space: nowrap;
+}
+@container (max-width: 30rem) {
+  .ns-statut > button {
+    flex-direction: column;
+    gap: 0;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  .ns-statut iconify-icon {
+    display: none;
+  }
+}
+@container (max-width: 17rem) {
+  .ns-statut {
+    flex-wrap: wrap;
+  }
+  .ns-statut > #btn-smic {
+    flex-basis: 100%;
+  }
+}
+
+/* Entrée ignorée (mode détaillé du simulateur chômage) : gardée, visiblement inactive. */
+main input:disabled,
+main button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f1f5f9;
+}

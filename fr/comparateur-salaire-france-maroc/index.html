@@ -467,7 +467,7 @@
                             <label class="block text-xs font-medium text-slate-600 mb-1.5" for="input-eur">France (EUR)</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 font-medium text-sm">€</span>
-                                <input type="text" inputmode="numeric" id="input-eur" class="w-full pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all-300" placeholder="0">
+                                <input type="text" inputmode="decimal" id="input-eur" class="w-full pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all-300" placeholder="0">
                             </div>
                             <div class="flex items-center justify-end gap-2 mt-2">
                                 <span class="text-[10px] text-slate-600 font-medium" data-i18n="comp.cadre_status">Statut Cadre</span>
@@ -482,7 +482,7 @@
                             <label class="block text-xs font-medium text-slate-600 mb-1.5" for="input-mad">Maroc (MAD)</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 font-medium text-sm">Dh</span>
-                                <input type="text" inputmode="numeric" id="input-mad" class="w-full pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all-300" placeholder="0">
+                                <input type="text" inputmode="decimal" id="input-mad" class="w-full pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all-300" placeholder="0">
                             </div>
                         </div>
                     </div>
@@ -541,7 +541,7 @@
 
                 <div class="p-6 flex-1 flex flex-col gap-6">
                     <!-- KPIs -->
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 min-[400px]:grid-cols-2 gap-4">
                         <div class="p-4 rounded-lg bg-slate-50 border border-slate-100">
                             <p class="text-[11px] font-medium uppercase text-slate-600 mb-1">Net "En Poche"</p>
                             <p class="text-2xl font-semibold text-slate-900 tracking-tight" id="ma-net">0 <span class="text-sm font-normal text-slate-600">MAD</span></p>
@@ -580,7 +580,7 @@
 
                     <!-- Breakdown Table -->
                     <div class="mt-2 border rounded-lg border-slate-200 overflow-hidden">
-                        <div class="overflow-x-auto"><table class="w-full text-sm text-left">
+                        <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Maroc"><table class="w-full text-sm text-left">
                             <thead class="bg-slate-50 text-[10px] uppercase text-slate-600 font-semibold border-b border-slate-200">
                                 <tr>
                                     <th class="px-4 py-3">Poste</th>
@@ -607,11 +607,11 @@
 
                 <div class="p-6 flex-1 flex flex-col gap-6">
                     <!-- KPIs -->
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 min-[400px]:grid-cols-2 gap-4">
                         <div class="p-4 rounded-lg bg-slate-50 border border-slate-100">
                             <p class="text-[11px] font-medium uppercase text-slate-600 mb-1">Net "En Poche"</p>
                             <p class="text-2xl font-semibold text-slate-900 tracking-tight" id="fr-net">0 <span class="text-sm font-normal text-slate-600">€</span></p>
-                            <p class="text-[10px] text-slate-600 mt-1" id="fr-net-mad">≈ 0 MAD</p>
+                            <p class="text-[10px] text-slate-600 mt-1" id="fr-net-mad">≈ 0 MAD</p>
                         </div>
                         <div class="p-4 rounded-lg bg-slate-50 border border-slate-100">
                             <p class="text-[11px] font-medium uppercase text-slate-600 mb-1">Taux d'Imposition</p>
@@ -646,7 +646,7 @@
 
                     <!-- Breakdown Table -->
                     <div class="mt-2 border rounded-lg border-slate-200 overflow-hidden">
-                        <div class="overflow-x-auto"><table class="w-full text-sm text-left">
+                        <div class="overflow-x-auto" role="region" tabindex="0" aria-label="France"><table class="w-full text-sm text-left">
                             <thead class="bg-slate-50 text-[10px] uppercase text-slate-600 font-semibold border-b border-slate-200">
                                 <tr>
                                     <th class="px-4 py-3">Poste</th>
@@ -664,7 +664,7 @@
         </div>
 
         <!-- Verdict Banner -->
-        <div class="bg-slate-900 text-white rounded-xl shadow-lg p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div data-depend class="bg-slate-900 text-white rounded-xl shadow-lg p-6 flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <span class="iconify w-8 h-8 text-yellow-400" data-icon="lucide:trophy"></span>
                 <div>
@@ -722,7 +722,7 @@
             <div class="prose prose-slate max-w-none">
                 <h3 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Deux systèmes fiscaux différents</h3>
                 <p class="text-slate-600 mb-4">
-                    La <strong>France</strong> et le <strong>Maroc</strong> ont des systèmes fiscaux fondamentalement différents. En France, le système repose sur le <strong>quotient familial</strong> qui divise le revenu imposable par le nombre de parts du foyer, réduisant ainsi l'impôt pour les familles. Au Maroc, c'est un système d'<strong>abattement familial</strong> forfaitaire qui s'applique : 600 MAD par personne à charge, avec un plafond de 3 600 MAD par an (6 personnes max).
+                    La <strong>France</strong> et le <strong>Maroc</strong> ont des systèmes fiscaux fondamentalement différents. En France, le système repose sur le <strong>quotient familial</strong> qui divise le revenu imposable par le nombre de parts du foyer, réduisant ainsi l'impôt pour les familles. Au Maroc, c'est un système d'<strong>abattement familial</strong> forfaitaire qui s'applique : 600 MAD par personne à charge, avec un plafond de 3 600 MAD par an (6 personnes max).
                 </p>
                 <p class="text-slate-600 mb-4">
                     Les <strong>cotisations sociales</strong> représentent également une différence majeure. En France, elles atteignent environ 21% du salaire brut (cadre comme non-cadre), finançant un système de protection sociale complet. Au Maroc, les cotisations CNSS et AMO sont plus faibles (environ 6,7%), mais la couverture sociale est également moins étendue.
@@ -733,7 +733,7 @@
                     Ce comparateur est indispensable pour les <strong>Marocains Résidant en France (MRE)</strong> qui envisagent un retour au pays, les <strong>expatriés français</strong> considérant une mobilité au Maroc, ou les <strong>binationaux</strong> hésitant entre les deux pays. Il permet de comparer objectivement la <strong>pression fiscale totale</strong> (cotisations + impôts) et le <strong>salaire net réel</strong> dans chaque pays.
                 </p>
                 <p class="text-slate-600 mb-4">
-                    Le comparateur prend en compte le <strong>taux de change EUR/MAD en temps réel</strong>, permettant une comparaison précise des montants. Il intègre également les spécificités de chaque système : quotient familial français, déduction pour frais professionnels marocaine (35 % ou 25 %, plafonnée à 35 000 MAD), plafond CNSS, etc.
+                    Le comparateur prend en compte le <strong>taux de change EUR/MAD en temps réel</strong>, permettant une comparaison précise des montants. Il intègre également les spécificités de chaque système : quotient familial français, déduction pour frais professionnels marocaine (35 % ou 25 %, plafonnée à 35 000 MAD), plafond CNSS, etc.
                 </p>
 
                 <h3 class="text-xl font-semibold text-slate-800 mt-8 mb-3">Les facteurs à considérer</h3>
@@ -759,14 +759,14 @@
                     <p class="text-xs text-slate-600 mb-3">Célibataire, sans enfant</p>
                     <div class="space-y-2 text-sm border-t pt-3">
                         <div class="flex justify-between"><span class="text-slate-600"><iconify-icon icon="circle-flags:fr" width="18" style="vertical-align:middle"></iconify-icon> France</span></div>
-                        <div class="text-xs text-slate-600 ml-4">Cotisations: ~7 700 € | IR: ~1 427 €</div>
-                        <div class="font-semibold text-brand-700 ml-4">Net: ~25 870 €/an</div>
+                        <div class="text-xs text-slate-600 ml-4">Cotisations: ~7 700 € | IR: ~1 427 €</div>
+                        <div class="font-semibold text-brand-700 ml-4">Net: ~25 870 €/an</div>
 
-                        <div class="flex justify-between mt-3"><span class="text-slate-600"><iconify-icon icon="circle-flags:ma" width="18" style="vertical-align:middle"></iconify-icon> Maroc (378 000 MAD)</span></div>
-                        <div class="text-xs text-slate-600 ml-4">CNSS/AMO: ~11 800 MAD | IR: ~95 200 MAD</div>
-                        <div class="font-semibold text-emerald-700 ml-4">Net: ~271 100 MAD (~25 100 €)</div>
+                        <div class="flex justify-between mt-3"><span class="text-slate-600"><iconify-icon icon="circle-flags:ma" width="18" style="vertical-align:middle"></iconify-icon> Maroc (378 000 MAD)</span></div>
+                        <div class="text-xs text-slate-600 ml-4">CNSS/AMO: ~11 800 MAD | IR: ~95 200 MAD</div>
+                        <div class="font-semibold text-emerald-700 ml-4">Net: ~271 100 MAD (~25 100 €)</div>
                     </div>
-                    <p class="text-xs text-brand-700 mt-4 font-semibold">→ France +770 €/an</p>
+                    <p class="text-xs text-brand-700 mt-4 font-semibold">→ France +770 €/an</p>
                 </div>
 
                 <!-- Example 2 -->
@@ -776,14 +776,14 @@
                     <p class="text-xs text-slate-600 mb-3">Marié, 2 enfants</p>
                     <div class="space-y-2 text-sm border-t pt-3">
                         <div class="flex justify-between"><span class="text-slate-600"><iconify-icon icon="circle-flags:fr" width="18" style="vertical-align:middle"></iconify-icon> France</span></div>
-                        <div class="text-xs text-slate-600 ml-4">Cotisations: ~13 200 € | IR: ~805 € (3 parts)</div>
-                        <div class="font-semibold text-brand-700 ml-4">Net: ~46 000 €/an</div>
+                        <div class="text-xs text-slate-600 ml-4">Cotisations: ~13 200 € | IR: ~805 € (3 parts)</div>
+                        <div class="font-semibold text-brand-700 ml-4">Net: ~46 000 €/an</div>
 
-                        <div class="flex justify-between mt-3"><span class="text-slate-600"><iconify-icon icon="circle-flags:ma" width="18" style="vertical-align:middle"></iconify-icon> Maroc (648 000 MAD)</span></div>
-                        <div class="text-xs text-slate-600 ml-4">CNSS/AMO: ~17 900 MAD | IR: ~191 000 MAD</div>
-                        <div class="font-semibold text-emerald-700 ml-4">Net: ~439 100 MAD (~40 700 €)</div>
+                        <div class="flex justify-between mt-3"><span class="text-slate-600"><iconify-icon icon="circle-flags:ma" width="18" style="vertical-align:middle"></iconify-icon> Maroc (648 000 MAD)</span></div>
+                        <div class="text-xs text-slate-600 ml-4">CNSS/AMO: ~17 900 MAD | IR: ~191 000 MAD</div>
+                        <div class="font-semibold text-emerald-700 ml-4">Net: ~439 100 MAD (~40 700 €)</div>
                     </div>
-                    <p class="text-xs text-brand-700 mt-4 font-semibold">→ France +5 300 €/an</p>
+                    <p class="text-xs text-brand-700 mt-4 font-semibold">→ France +5 300 €/an</p>
                 </div>
 
                 <!-- Example 3 -->
@@ -793,19 +793,19 @@
                     <p class="text-xs text-slate-600 mb-3">Marié, 3 enfants, statut cadre</p>
                     <div class="space-y-2 text-sm border-t pt-3">
                         <div class="flex justify-between"><span class="text-slate-600"><iconify-icon icon="circle-flags:fr" width="18" style="vertical-align:middle"></iconify-icon> France</span></div>
-                        <div class="text-xs text-slate-600 ml-4">Cotisations: ~30 000 € | IR: ~3 806 € (4 parts)</div>
-                        <div class="font-semibold text-brand-700 ml-4">Net: ~86 190 €/an</div>
+                        <div class="text-xs text-slate-600 ml-4">Cotisations: ~30 000 € | IR: ~3 806 € (4 parts)</div>
+                        <div class="font-semibold text-brand-700 ml-4">Net: ~86 190 €/an</div>
 
-                        <div class="flex justify-between mt-3"><span class="text-slate-600"><iconify-icon icon="circle-flags:ma" width="18" style="vertical-align:middle"></iconify-icon> Maroc (1 296 000 MAD)</span></div>
-                        <div class="text-xs text-slate-600 ml-4">CNSS/AMO: ~32 500 MAD | IR: ~424 700 MAD</div>
-                        <div class="font-semibold text-emerald-700 ml-4">Net: ~838 700 MAD (~77 700 €)</div>
+                        <div class="flex justify-between mt-3"><span class="text-slate-600"><iconify-icon icon="circle-flags:ma" width="18" style="vertical-align:middle"></iconify-icon> Maroc (1 296 000 MAD)</span></div>
+                        <div class="text-xs text-slate-600 ml-4">CNSS/AMO: ~32 500 MAD | IR: ~424 700 MAD</div>
+                        <div class="font-semibold text-emerald-700 ml-4">Net: ~838 700 MAD (~77 700 €)</div>
                     </div>
-                    <p class="text-xs text-brand-700 mt-4 font-semibold">→ France +8 500 €/an</p>
+                    <p class="text-xs text-brand-700 mt-4 font-semibold">→ France +8 500 €/an</p>
                 </div>
             </div>
 
             <p class="text-xs text-slate-600 text-center mt-6">
-                * Estimations basées sur les barèmes 2026. Taux de change: 1 EUR = 10,8 MAD. Les montants réels peuvent varier.
+                * Estimations basées sur les barèmes 2026. Taux de change: 1 EUR = 10,8 MAD. Les montants réels peuvent varier.
             </p>
         </section>
 
@@ -835,7 +835,7 @@
                         <h3 class="font-semibold text-slate-800">Qu'est-ce que l'abattement familial au Maroc ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Au Maroc, l'abattement familial est une réduction forfaitaire de 600 MAD par an et par personne à charge (conjoint + enfants), plafonnée à 3 600 MAD par an (soit 6 personnes maximum). C'est beaucoup moins avantageux que le quotient familial français, surtout pour les familles nombreuses.</p>
+                    <p class="text-slate-600 mt-3">Au Maroc, l'abattement familial est une réduction forfaitaire de 600 MAD par an et par personne à charge (conjoint + enfants), plafonnée à 3 600 MAD par an (soit 6 personnes maximum). C'est beaucoup moins avantageux que le quotient familial français, surtout pour les familles nombreuses.</p>
                 </details>
 
                 <details class="group border-b border-slate-200 pb-4">
@@ -851,7 +851,7 @@
                         <h3 class="font-semibold text-slate-800">Quelle est la différence entre CNSS et Sécurité sociale ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La CNSS (Caisse Nationale de Sécurité Sociale) marocaine prélève environ 4,48% du salaire (plafonné à 6 000 MAD/mois) contre environ 21 % pour les cotisations sociales françaises. La différence majeure : la France finance chômage, retraite complète et allocations familiales, tandis que la CNSS offre une couverture plus limitée.</p>
+                    <p class="text-slate-600 mt-3">La CNSS (Caisse Nationale de Sécurité Sociale) marocaine prélève environ 4,48% du salaire (plafonné à 6 000 MAD/mois) contre environ 21 % pour les cotisations sociales françaises. La différence majeure : la France finance chômage, retraite complète et allocations familiales, tandis que la CNSS offre une couverture plus limitée.</p>
                 </details>
 
                 <details class="group border-b border-slate-200 pb-4">
@@ -859,7 +859,7 @@
                         <h3 class="font-semibold text-slate-800">Les frais professionnels sont-ils déduits pareil ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">En France, un abattement forfaitaire de 10% est appliqué automatiquement sur le revenu imposable. Au Maroc, c'est 35% du salaire brut jusqu'à 78 000 MAD par an et 25% au-delà, dans la limite de 35 000 MAD par an. Le système marocain est donc plus généreux pour les salaires moyens.</p>
+                    <p class="text-slate-600 mt-3">En France, un abattement forfaitaire de 10% est appliqué automatiquement sur le revenu imposable. Au Maroc, c'est 35% du salaire brut jusqu'à 78 000 MAD par an et 25% au-delà, dans la limite de 35 000 MAD par an. Le système marocain est donc plus généreux pour les salaires moyens.</p>
                 </details>
 
                 <details class="group border-b border-slate-200 pb-4">
@@ -885,7 +885,7 @@
             <h2 class="text-2xl font-bold text-slate-900 mb-4">Coût de la vie et pouvoir d'achat : au-delà de la fiscalité</h2>
             <div class="prose prose-slate max-w-none">
                 <p class="text-slate-600 mb-4">
-                    La comparaison strictement fiscale ne raconte qu'une partie de l'histoire. Le <strong>coût de la vie au Maroc</strong> est en moyenne 40 à 60% inférieur à celui de la France, selon les villes comparées. Un loyer à Casablanca représente environ la moitié de son équivalent à Lyon ou Marseille, et un tiers par rapport à Paris. Les dépenses alimentaires, les services de proximité et les transports sont également bien moins onéreux. En tenant compte de la <strong>parité de pouvoir d'achat</strong>, un salaire net de 12 000 MAD au Maroc procure un niveau de vie comparable à environ 2 200 à 2 500 euros nets en province française. Les expatriés planifiant un déménagement entre les deux pays doivent donc pondérer le salaire net par le coût réel de la vie locale pour obtenir une image fidèle de leur situation financière future.
+                    La comparaison strictement fiscale ne raconte qu'une partie de l'histoire. Le <strong>coût de la vie au Maroc</strong> est en moyenne 40 à 60% inférieur à celui de la France, selon les villes comparées. Un loyer à Casablanca représente environ la moitié de son équivalent à Lyon ou Marseille, et un tiers par rapport à Paris. Les dépenses alimentaires, les services de proximité et les transports sont également bien moins onéreux. En tenant compte de la <strong>parité de pouvoir d'achat</strong>, un salaire net de 12 000 MAD au Maroc procure un niveau de vie comparable à environ 2 200 à 2 500 euros nets en province française. Les expatriés planifiant un déménagement entre les deux pays doivent donc pondérer le salaire net par le coût réel de la vie locale pour obtenir une image fidèle de leur situation financière future.
                 </p>
             </div>
         </section>
@@ -989,6 +989,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-10-02">2 octobre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 <script src="/assets/js/brut-net-fr.js"></script>
+<script src="/assets/js/saisie.js"></script>
 <script>
         // --- CONSTANTS & CONFIG ---
         const TAX_CONFIG = {
@@ -1072,24 +1073,16 @@
 
         // --- FORMATTERS ---
         const formatNumber = (num) => {
-            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); // espace fine insécable
         };
         const formatMoney = (amount, currency) => {
             const formatted = formatNumber(amount);
-            if (currency === 'MAD') return formatted + ' MAD';
-            if (currency === 'EUR') return formatted + ' €';
+            if (currency === 'MAD') return formatted + '\u00a0MAD';
+            if (currency === 'EUR') return formatted + '\u00a0€';
             return formatted + ' ' + currency;
         };
         const formatPct = (val) => (val * 100).toFixed(1).replace('.', ',') + '%';
 
-        const formatInputValue = (value) => {
-            const num = value.toString().replace(/\s/g, '').replace(/[^\d]/g, '');
-            if (!num) return '';
-            return num.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        };
-        const parseInputValue = (value) => {
-            return parseFloat(value.replace(/\s/g, '')) || 0;
-        };
 
         function toggleTranches(country) {
             const rows = document.querySelectorAll(`.${country}-tranches-row`);
@@ -1430,60 +1423,31 @@
 
         // --- EVENT LISTENERS ---
 
-        els.inputMad.addEventListener('input', (e) => {
-            const cursorPos = e.target.selectionStart;
-            const oldLen = e.target.value.length;
-
-            if(!e.target.value.replace(/\s/g, '')) {
-                state.salaryInput = 0;
-                e.target.value = '';
-                els.inputEur.value = '';
-                render();
-                return;
-            }
-
-            const val = parseInputValue(e.target.value);
-            state.salaryInput = val;
-            state.salaryCurrency = 'MAD';
-
-            e.target.value = formatInputValue(e.target.value);
-            els.inputEur.value = formatInputValue(Math.round(val / state.exchangeRate));
-
-            const newLen = e.target.value.length;
-            const newPos = cursorPos + (newLen - oldLen);
-            e.target.setSelectionRange(newPos, newPos);
-
+        // Un seul montant source (state.salaryInput, dans state.salaryCurrency) et un seul taux (state.exchangeRate) :
+        // l'autre champ, les cartes, les tableaux et le verdict en découlent. Saisie lue par assets/js/saisie.js
+        // (virgule, centimes, signe moins refusé) ; vide ou invalide = autre champ vidé, résultats et verdict masqués.
+        NSSaisie.brancher([['input-eur', 'input-mad']]);
+        function afficherConversion() {
+            if (NSSaisie.estPerime() || !(state.salaryInput >= 0)) return;
+            const autre = state.salaryCurrency === 'EUR' ? els.inputMad : els.inputEur;
+            const v = state.salaryCurrency === 'EUR' ? state.salaryInput * state.exchangeRate : state.salaryInput / state.exchangeRate;
+            if (document.activeElement !== autre) autre.value = NSSaisie.ecrire(Math.round(v));
+        }
+        const saisirMontant = (devise) => (e) => {
+            state.salaryInput = NSSaisie.lire(e.target.value).valeur;
+            state.salaryCurrency = devise;
+            afficherConversion();
             render();
-        });
-
-        els.inputEur.addEventListener('input', (e) => {
-            const cursorPos = e.target.selectionStart;
-            const oldLen = e.target.value.length;
-
-            if(!e.target.value.replace(/\s/g, '')) {
-                state.salaryInput = 0;
-                e.target.value = '';
-                els.inputMad.value = '';
-                render();
-                return;
-            }
-
-            const val = parseInputValue(e.target.value);
-            state.salaryInput = val;
-            state.salaryCurrency = 'EUR';
-
-            e.target.value = formatInputValue(e.target.value);
-            els.inputMad.value = formatInputValue(Math.round(val * state.exchangeRate));
-
-            const newLen = e.target.value.length;
-            const newPos = cursorPos + (newLen - oldLen);
-            e.target.setSelectionRange(newPos, newPos);
-
-            render();
-        });
+        };
+        els.inputMad.addEventListener('input', saisirMontant('MAD'));
+        els.inputEur.addEventListener('input', saisirMontant('EUR'));
 
         els.inputRate.addEventListener('change', (e) => {
-            state.exchangeRate = parseFloat(e.target.value) || 10.8;
+            const t = parseFloat(String(e.target.value).replace(',', '.'));
+            if (!(t > 0)) { e.target.value = state.exchangeRate; return; } // taux nul, négatif ou vide : on garde le précédent
+            state.exchangeRate = t;
+            document.getElementById('rate-status').textContent = '(saisi)';
+            afficherConversion();
             render();
         });
 
@@ -1553,14 +1517,18 @@
                 const data = await response.json();
                 if (data.rates && data.rates.MAD) {
                     const rate = data.rates.MAD;
+                    // Le visiteur a pu saisir son propre taux pendant le chargement : on ne l'écrase pas.
+                    if (rateStatus.textContent === '(saisi)') return;
                     els.inputRate.value = rate.toFixed(2);
                     state.exchangeRate = rate;
-                    rateStatus.textContent = '✓';
+                    const jour = data.time_last_update_unix ? new Date(data.time_last_update_unix * 1000).toLocaleDateString('fr-FR') : '';
+                    rateStatus.textContent = jour ? 'taux du ' + jour : '✓';
+                    afficherConversion();
                     rateStatus.className = 'text-[10px] text-emerald-700';
                     render();
                 }
             } catch (error) {
-                rateStatus.textContent = '(defaut)';
+                rateStatus.textContent = '(taux par défaut, non daté)';
                 rateStatus.className = 'text-[10px] text-slate-600';
             }
         }

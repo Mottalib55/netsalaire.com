@@ -474,11 +474,11 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Revenu Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="5 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="5 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -486,7 +486,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Revenu Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="60 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="60 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -495,7 +495,7 @@
                     <input type="range" id="income-slider" min="0" max="300000" step="1000" value="60000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Revenu Annuel">
-                    <p class="text-xs text-slate-600 mt-2 text-right"><span id="conv-gross-usd">~$0</span></p>
+                    <p class="text-xs text-slate-600 mt-2 text-right" data-depend><span id="conv-gross-usd">~$0</span></p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -506,7 +506,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Impôt sur le Revenu</span>
                         </div>
-                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">Taux effectif: <span id="tax-rate">0%</span></p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 p-5">
@@ -516,7 +516,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Cotisations Sociales</span>
                         </div>
-                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">Incluses dans les tranches</p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-emerald-50 to-white rounded-xl border border-emerald-200 p-5">
@@ -526,14 +526,14 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Revenu Net Annuel</span>
                         </div>
-                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
-                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
+                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
+                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Répartition de votre revenu</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#047857 0% 60%, #1f6a80 60% 80%, #f59e0b 80% 100%);"></div>
                             <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
@@ -560,10 +560,10 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                <div class="bg-slate-50 rounded-xl p-4 mt-4" data-depend>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Charge Fiscale Totale</span>
-                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
+                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
                     </div>
                     <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
                         <div class="h-full bg-gradient-to-r from-brand-500 to-amber-500 rounded-full transition-all duration-300" id="tax-bar" style="width: 0%"></div>
@@ -589,8 +589,8 @@
                     Barèmes Pays-Bas 2026
                 </h2>
                 <div class="space-y-2 text-sm">
-                    <div class="flex justify-between"><span class="text-slate-600">0 - 38 883 EUR</span><span class="font-medium text-amber-700">35,75%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">38 883 - 78 426 EUR</span><span class="font-medium text-amber-700">37,56%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">0 - 38 883 EUR</span><span class="font-medium text-amber-700">35,75%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">38 883 - 78 426 EUR</span><span class="font-medium text-amber-700">37,56%</span></div>
                     <div class="flex justify-between"><span class="text-slate-600">78 426+ EUR</span><span class="font-medium text-red-700">49,50%</span></div>
                 </div>
                 <p class="text-xs text-slate-600 mt-3">* Les taux incluent l'impôt sur le revenu + cotisations sociales (AOW, ANW, WLZ)</p>
@@ -633,17 +633,16 @@
                     <p>Pour les revenus du travail et assimiles, les taux combines (impôt + cotisations sociales) sont :</p>
                     <div class="bg-slate-50 rounded-lg p-4 my-3">
                         <ul class="space-y-1 text-xs">
-                            <li>0 - 38 883 EUR : <strong>35,75%</strong> (dont 27,65% de cotisations sociales)</li>
-                            <li>38 883 - 78 426 EUR : <strong>37,56%</strong> (impôt pur)</li>
-                            <li>Au-dela de 78 426 EUR : <strong>49,50%</strong> (impôt pur, sans cotisations supplémentaires)</li>
+                            <li>0 - 38 883 EUR : <strong>35,75%</strong> (dont 27,65% de cotisations sociales)</li>
+                            <li>38 883 - 78 426 EUR : <strong>37,56%</strong> (impôt pur)</li>
+                            <li>Au-dela de 78 426 EUR : <strong>49,50%</strong> (impôt pur, sans cotisations supplémentaires)</li>
                         </ul>
                     </div>
                     <p class="text-xs text-slate-600">Note : Les personnes ayant atteint l'âge de l'AOW (67 ans) paient un taux réduit en première tranche (17,85%) car elles ne cotisent plus à l'AOW.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Cotisations sociales intégrées (Volksverzekeringen)</h3>
                     <p>Les cotisations sociales neerlandaises sont uniques car <strong>intégrées dans le taux d'imposition</strong> de la première tranche :</p>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Cotisations sociales intégrées (Volksverzekeringen)"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Cotisation</th>
@@ -663,8 +662,7 @@
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Cotisations employeur separees (Werknemersverzekeringen)</h3>
                     <p>En plus des cotisations incluses dans l'impôt, l'<strong>employeur</strong> paie des cotisations supplémentaires :</p>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Cotisations employeur separees (Werknemersverzekeringen)"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Cotisation</th>
@@ -689,7 +687,7 @@
                         <ul class="text-xs space-y-1 text-orange-700">
                             <li>Être recrute depuis l'étranger (>150 km de la frontière neerlandaise)</li>
                             <li>Avoir une expertise spécifique rare aux Pays-Bas</li>
-                            <li>Salaire minimum : <strong>48 013 EUR</strong> (ou 36 497 EUR si <30 ans avec Master)</li>
+                            <li>Salaire minimum : <strong>48 013 EUR</strong> (ou 36 497 EUR si <30 ans avec Master)</li>
                             <li>Ne pas avoir vecu aux Pays-Bas dans les 25 mois précédents</li>
                         </ul>
                     </div>
@@ -705,11 +703,11 @@
                     </div>
 
                     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 my-3">
-                        <h4 class="font-semibold text-blue-800 mb-2">Exemple : Salaire de 80 000 EUR avec 30% ruling</h4>
+                        <h4 class="font-semibold text-blue-800 mb-2">Exemple : Salaire de 80 000 EUR avec 30% ruling</h4>
                         <ul class="text-xs space-y-1 text-blue-700">
-                            <li>Base imposable : 80 000 x 70% = <strong>56 000 EUR</strong></li>
-                            <li>24 000 EUR exonérés (considérés comme frais)</li>
-                            <li>Économie d'impôt estimee : <strong>~9 000 EUR/an</strong></li>
+                            <li>Base imposable : 80 000 x 70% = <strong>56 000 EUR</strong></li>
+                            <li>24 000 EUR exonérés (considérés comme frais)</li>
+                            <li>Économie d'impôt estimee : <strong>~9 000 EUR/an</strong></li>
                         </ul>
                     </div>
 
@@ -729,11 +727,11 @@
                     <div class="grid md:grid-cols-2 gap-3 my-3">
                         <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
                             <h4 class="font-semibold text-blue-800 text-xs mb-1">Algemene heffingskorting</h4>
-                            <p class="text-xs text-blue-700">Crédit général : 3 115 EUR max, dégressif à partir de 29 736 EUR de revenu (0 à partir de ~78 400 EUR)</p>
+                            <p class="text-xs text-blue-700">Crédit général : 3 115 EUR max, dégressif à partir de 29 736 EUR de revenu (0 à partir de ~78 400 EUR)</p>
                         </div>
                         <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
                             <h4 class="font-semibold text-blue-800 text-xs mb-1">Arbeidskorting</h4>
-                            <p class="text-xs text-blue-700">Crédit travail : 5 685 EUR max pour revenus du travail, dégressif</p>
+                            <p class="text-xs text-blue-700">Crédit travail : 5 685 EUR max pour revenus du travail, dégressif</p>
                         </div>
                         <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
                             <h4 class="font-semibold text-blue-800 text-xs mb-1">Inkomensafhankelijke combinatiekorting</h4>
@@ -748,7 +746,7 @@
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Box 3 : Imposition du patrimoine</h3>
                     <p>Le système d'imposition du patrimoine (Box 3) est unique et en cours de réforme :</p>
                     <ul class="list-disc pl-5 space-y-1 text-xs">
-                        <li><strong>Franchise</strong> : 59 357 EUR par personne (118 714 EUR pour un couple) exonérés</li>
+                        <li><strong>Franchise</strong> : 59 357 EUR par personne (118 714 EUR pour un couple) exonérés</li>
                         <li><strong>Rendement fictif</strong> : le fisc suppose un rendement variable selon la composition du patrimoine</li>
                         <li><strong>Taux</strong> : 36% sur le rendement fictif (pas sur le patrimoine réel)</li>
                         <li><strong>Réforme</strong> : imposition sur les gains réels prévue à partir de 2028</li>
@@ -757,14 +755,13 @@
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Assurance maladie obligatoire (Zorgverzekering)</h3>
                     <p>En plus des impôts, tous les résidents doivent souscrire une <strong>assurance maladie privee</strong> :</p>
                     <ul class="list-disc pl-5 space-y-1 text-xs">
-                        <li>Prime mensuelle : <strong>~155-165 EUR/mois</strong> (base)</li>
-                        <li>Franchise obligatoire : <strong>385 EUR/an</strong> (eigen risico)</li>
-                        <li>Zorgtoeslag : aide pour revenus modestes (jusqu'a ~130 EUR/mois)</li>
+                        <li>Prime mensuelle : <strong>~155-165 EUR/mois</strong> (base)</li>
+                        <li>Franchise obligatoire : <strong>385 EUR/an</strong> (eigen risico)</li>
+                        <li>Zorgtoeslag : aide pour revenus modestes (jusqu'a ~130 EUR/mois)</li>
                     </ul>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Comparaison France vs Pays-Bas</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Comparaison France vs Pays-Bas"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Critère</th>
@@ -773,14 +770,14 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="border p-2">Salaire 60 000 EUR brut</td><td class="border p-2 text-center">~42 000 EUR net</td><td class="border p-2 text-center">~44 100 EUR net</td></tr>
+                                <tr><td class="border p-2">Salaire 60 000 EUR brut</td><td class="border p-2 text-center">~42 000 EUR net</td><td class="border p-2 text-center">~44 100 EUR net</td></tr>
                                 <tr><td class="border p-2">Taux marginal maximum</td><td class="border p-2 text-center">45%</td><td class="border p-2 text-center">49,50%</td></tr>
                                 <tr><td class="border p-2">Cotisations employé</td><td class="border p-2 text-center">~22% (separees)</td><td class="border p-2 text-center">Incluses dans l'impôt</td></tr>
                                 <tr><td class="border p-2">Cotisations employeur</td><td class="border p-2 text-center">~42%</td><td class="border p-2 text-center">~18-20%</td></tr>
                                 <tr><td class="border p-2">Avantage expatrie</td><td class="border p-2 text-center">Régime impatrie (30%)</td><td class="border p-2 text-center">30% ruling (5 ans)</td></tr>
                                 <tr><td class="border p-2">Déduction intérêts prêt</td><td class="border p-2 text-center">Non</td><td class="border p-2 text-center">Oui (résidence principale)</td></tr>
                                 <tr><td class="border p-2">Impôt sur patrimoine</td><td class="border p-2 text-center">IFI (>1.3M EUR)</td><td class="border p-2 text-center">Box 3 (>59k EUR)</td></tr>
-                                <tr><td class="border p-2">Assurance maladie</td><td class="border p-2 text-center">Sécu (incluse)</td><td class="border p-2 text-center">Privee (~160 EUR/mois)</td></tr>
+                                <tr><td class="border p-2">Assurance maladie</td><td class="border p-2 text-center">Sécu (incluse)</td><td class="border p-2 text-center">Privee (~160 EUR/mois)</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -810,12 +807,12 @@
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Conseils pratiques pour les expatriés français aux Pays-Bas</h3>
                     <p>Si vous envisagez une expatriation aux Pays-Bas, plusieurs demarches administratives et fiscales meritent une attention particulière. Tout d'abord, vous devez vous inscrire auprès de la <strong>commune de résidence</strong> (gemeente) dans les 5 jours suivant votre arrivee. Cette inscription vous permet d'obtenir un <strong>BSN (Burgerservicenummer)</strong>, le numéro d'identification personnel indispensable pour travailler, ouvrir un compte bancaire et interagir avec l'administration.</p>
-                    <p>Le <strong>30% ruling</strong> reste l'avantage fiscal le plus attractif pour les travailleurs qualifies recrutes depuis l'étranger. Cette mesure permet à l'employeur de verser 30% du salaire brut sous forme d'<strong>indemnité defiscalisee</strong> pendant 5 ans. Pour en bénéficier, il faut avoir été recrute depuis l'étranger, posseder des competences spécifiques rares sur le marche néerlandais, et avoir un salaire minimum de 48 013 EUR brut par an (2026). Les moins de 30 ans titulaires d'un master bénéficient d'un seuil réduit a 36 497 EUR.</p>
-                    <p>En matière de <strong>couverture sociale</strong>, pensez a demander le formulaire S1 auprès de la CPAM avant votre depart si vous êtes detache, ou inscrivez-vous à l'assurance maladie neerlandaise obligatoire si vous êtes sous contrat local. Le cout annuel moyen d'une assurance maladie de base est d'environ <strong>1 700 EUR</strong>, mais une aide financière (zorgtoeslag) est disponible pour les revenus modestes.</p>
+                    <p>Le <strong>30% ruling</strong> reste l'avantage fiscal le plus attractif pour les travailleurs qualifies recrutes depuis l'étranger. Cette mesure permet à l'employeur de verser 30% du salaire brut sous forme d'<strong>indemnité defiscalisee</strong> pendant 5 ans. Pour en bénéficier, il faut avoir été recrute depuis l'étranger, posseder des competences spécifiques rares sur le marche néerlandais, et avoir un salaire minimum de 48 013 EUR brut par an (2026). Les moins de 30 ans titulaires d'un master bénéficient d'un seuil réduit a 36 497 EUR.</p>
+                    <p>En matière de <strong>couverture sociale</strong>, pensez a demander le formulaire S1 auprès de la CPAM avant votre depart si vous êtes detache, ou inscrivez-vous à l'assurance maladie neerlandaise obligatoire si vous êtes sous contrat local. Le cout annuel moyen d'une assurance maladie de base est d'environ <strong>1 700 EUR</strong>, mais une aide financière (zorgtoeslag) est disponible pour les revenus modestes.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Calendrier fiscal néerlandais : dates a retenir</h3>
                     <p>L'année fiscale aux Pays-Bas coincide avec l'année civile (1er janvier au 31 décembre). Le <strong>Belastingdienst</strong> envoie les invitations a déclarer courant mars. La <strong>date limite de dépôt</strong> de la déclaration annuelle (aangifte inkomstenbelasting) est fixee au <strong>1er mai</strong> de l'année suivante. Un report automatique jusqu'au <strong>1er septembre</strong> peut être demande en ligne. En cas de recours a un fiscaliste agree (belastingadviseur), le délai est etendu au 1er mai de l'année n+2.</p>
-                    <p>Les <strong>avis d'imposition definitifs</strong> sont généralement emis entre juillet et décembre. Le paiement s'effectue par prélèvement mensuel (voorlopige aanslag) ou par virement unique après reception de l'avis. En cas de retard de déclaration ou de paiement, des <strong>pénalités</strong> allant de 385 EUR a 5 514 EUR peuvent être appliquées, en plus d'intérêts de retard au taux de 4% par an.</p>
+                    <p>Les <strong>avis d'imposition definitifs</strong> sont généralement emis entre juillet et décembre. Le paiement s'effectue par prélèvement mensuel (voorlopige aanslag) ou par virement unique après reception de l'avis. En cas de retard de déclaration ou de paiement, des <strong>pénalités</strong> allant de 385 EUR a 5 514 EUR peuvent être appliquées, en plus d'intérêts de retard au taux de 4% par an.</p>
                 </div>
             </div>
 
@@ -860,7 +857,7 @@
                 <div class="space-y-6">
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Pourquoi le taux néerlandais de 35,75 % paraît-il si élevé ?</h3>
+                        <h3 class="font-semibold text-slate-800">Pourquoi le taux néerlandais de 35,75 % paraît-il si élevé ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
                     <p class="text-slate-600 mt-3">Parce qu'il ne s'agit pas seulement d'impôt : les Pays-Bas intègrent les cotisations sociales nationales dans la première tranche. Sur ces 35,75&nbsp;%, 27,65&nbsp;% financent la retraite AOW, l'assurance survivants et les soins de longue durée, et 8,10&nbsp;% seulement constituent l'impôt proprement dit. Le prélèvement n'est donc pas comparable au taux français isolé.</p>
@@ -978,6 +975,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-10-02">2 octobre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Netherlands tax brackets 2026 (combined income tax + social contributions)
         const BRACKET_1_LIMIT = 38883;
@@ -1073,8 +1071,9 @@
         }
 
         
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
 
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value);

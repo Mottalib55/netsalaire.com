@@ -450,7 +450,7 @@
                 <div>
                     <label for="loyer" class="block text-sm font-semibold text-slate-700 mb-2">Loyer mensuel (hors charges)</label>
                     <div class="relative">
-                        <input type="number" id="loyer" value="700" min="0" max="5000" step="any"
+                        <input type="text" inputmode="decimal" id="loyer" value="700"
                                class="w-full px-4 py-3 pr-14 border-2 border-slate-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-200 transition-all text-lg font-semibold"
                                oninput="calculerAPL()">
                         <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 font-medium">€</span>
@@ -460,11 +460,11 @@
                 <!-- Revenus annuels -->
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Revenus nets (12 derniers mois)</label>
-                    <div class="grid grid-cols-2 gap-3 mb-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
                         <div>
                             <label class="block text-xs text-slate-600 mb-1" for="revenus-mensuel">Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="revenus-mensuel" value="1 250"
+                                <input type="text" inputmode="decimal" id="revenus-mensuel" value="1 250"
                                        class="w-full px-4 py-3 pr-14 border-2 border-slate-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-200 transition-all text-lg font-semibold"
                                        oninput="syncFromMensuel()">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 font-medium">€</span>
@@ -473,7 +473,7 @@
                         <div>
                             <label class="block text-xs text-slate-600 mb-1" for="revenus">Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="revenus" value="15 000"
+                                <input type="text" inputmode="decimal" id="revenus" value="15 000"
                                        class="w-full px-4 py-3 pr-14 border-2 border-slate-200 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-200 transition-all text-lg font-semibold"
                                        oninput="syncFromAnnuel()">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 font-medium">€</span>
@@ -496,7 +496,7 @@
                 </div>
 
                 <div class="mt-6 pt-6 border-t border-slate-200">
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div class="bg-slate-50 rounded-lg p-3">
                             <p class="text-slate-600">Loyer plafonné</p>
                             <p id="loyer-plafond" class="font-semibold text-slate-900">0 €</p>
@@ -560,15 +560,15 @@
                 </h2>
                 <ul class="space-y-3 text-sm text-slate-600">
                     <li class="flex items-start">
-                        <span class="font-bold text-brand-700 mr-2">Zone 1:</span>
+                        <span class="font-bold text-brand-700 mr-2 shrink-0 whitespace-nowrap">Zone 1:</span>
                         <span>Paris et communes limitrophes (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne)</span>
                     </li>
                     <li class="flex items-start">
-                        <span class="font-bold text-brand-700 mr-2">Zone 2:</span>
+                        <span class="font-bold text-brand-700 mr-2 shrink-0 whitespace-nowrap">Zone 2:</span>
                         <span>Île-de-France hors zone 1, grandes agglomérations (+100 000 hab.), Corse, DOM</span>
                     </li>
                     <li class="flex items-start">
-                        <span class="font-bold text-brand-700 mr-2">Zone 3:</span>
+                        <span class="font-bold text-brand-700 mr-2 shrink-0 whitespace-nowrap">Zone 3:</span>
                         <span>Reste de la France métropolitaine</span>
                     </li>
                 </ul>
@@ -614,8 +614,7 @@
         <!-- Plafonds de loyer -->
         <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
             <h2 class="text-xl font-bold text-slate-800 mb-6">Plafonds de loyer depuis le 1er octobre 2026 (location)</h2>
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm">
+            <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Plafonds de loyer depuis le 1er octobre 2026 (location)"><table class="w-full text-sm">
                     <thead>
                         <tr class="bg-slate-50">
                             <th class="text-left p-3 font-semibold text-slate-600">Composition</th>
@@ -709,7 +708,7 @@
 
                 <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Comment l'APL est-elle calculée ?</h3>
                 <p>Le calcul de l'APL repose sur une formule complexe qui tient compte de trois paramètres principaux : les <strong>ressources du foyer</strong>, le <strong>montant du loyer</strong> (dans la limite de plafonds par zone géographique), et la <strong>composition familiale</strong>. Les ressources prises en compte sont les revenus nets catégoriels de l'ensemble des membres du foyer sur les 12 derniers mois glissants (depuis la réforme APL en temps réel de 2021). Un forfait charges est ajouté au loyer pour déterminer la dépense de logement retenue dans le calcul.</p>
-                <p>La France est découpée en <strong>trois zones géographiques</strong> pour le calcul de l'APL : la zone 1 (Île-de-France), la zone 2 (agglomérations de plus de 100 000 habitants et certaines communes des DOM) et la zone 3 (reste du territoire). Les plafonds de loyer pris en compte varient sensiblement selon la zone : en 2026, pour une personne seule, le loyer plafond est d'environ 337 euros en zone 1, 294 euros en zone 2 et 276 euros en zone 3 depuis la revalorisation de 1,15 % du 1er octobre 2026. Tout loyer supérieur à ces plafonds n'est pas pris en compte dans le calcul, ce qui explique pourquoi l'APL ne couvre jamais l'intégralité du loyer dans les grandes métropoles.</p>
+                <p>La France est découpée en <strong>trois zones géographiques</strong> pour le calcul de l'APL : la zone 1 (Île-de-France), la zone 2 (agglomérations de plus de 100 000 habitants et certaines communes des DOM) et la zone 3 (reste du territoire). Les plafonds de loyer pris en compte varient sensiblement selon la zone : en 2026, pour une personne seule, le loyer plafond est d'environ 337 euros en zone 1, 294 euros en zone 2 et 276 euros en zone 3 depuis la revalorisation de 1,15 % du 1er octobre 2026. Tout loyer supérieur à ces plafonds n'est pas pris en compte dans le calcul, ce qui explique pourquoi l'APL ne couvre jamais l'intégralité du loyer dans les grandes métropoles.</p>
 
                 <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">APL, ALS, ALF : les trois types d'aides au logement</h3>
                 <p>Le système français d'aides au logement comprend trois allocations distinctes, mais <strong>non cumulables</strong> entre elles. L'<strong>APL (Aide Personnalisée au Logement)</strong> concerne les logements conventionnés, c'est-à-dire ceux dont le propriétaire a signé une convention avec l'État ou avec l'Agence Nationale de l'Habitat (ANAH). La grande majorité des logements HLM sont conventionnés, ainsi que certains logements du parc privé. C'est l'aide la plus courante et celle dont les montants sont généralement les plus élevés.</p>
@@ -868,6 +867,7 @@
     </footer>
 
     <script src="/assets/js/mesure.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // ============================================================
         // Barème APL 2026 – Formule officielle CAF
@@ -971,8 +971,10 @@
             calculerAPL();
         }
 
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // assets/js/saisie.js : centimes gardés
+        const parseNum = s => NSSaisie.lire(s).valeur || 0;
+        // Vide, négatif ou illisible : arrêté avant le calcul, l'autre champ vidé, l'estimation masquée.
+        NSSaisie.brancher([['revenus-mensuel', 'revenus'], ['loyer']]);
 
         function syncFromMensuel() {
             const mensuel = parseNum(document.getElementById('revenus-mensuel').value);
@@ -1001,7 +1003,7 @@
         function calculerAPL() {
             var zone = currentZone;
             var situation = currentSituation;
-            var loyer = parseFloat(document.getElementById('loyer').value) || 0;
+            var loyer = parseNum(document.getElementById('loyer').value);
             var revenus = parseNum(document.getElementById('revenus').value);
 
             // Nombre de personnes dans le foyer

@@ -464,11 +464,11 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Revenu Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="80 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="80 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-red-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">CZK</span>
                             </div>
@@ -476,7 +476,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Revenu Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="960 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="960 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-red-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">CZK</span>
                             </div>
@@ -485,7 +485,7 @@
                     <input type="range" id="income-slider" min="0" max="5000000" step="10000" value="960000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Revenu Annuel">
-                    <p class="text-xs text-slate-600 mt-2 text-right"><span id="conv-gross-eur">~0 EUR</span></p>
+                    <p class="text-xs text-slate-600 mt-2 text-right" data-depend><span id="conv-gross-eur">~0 EUR</span></p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -496,7 +496,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Impôt sur le Revenu</span>
                         </div>
-                        <p class="text-2xl font-bold text-blue-700" id="income-tax">0 CZK</p>
+                        <p class="text-2xl font-bold text-blue-700" id="income-tax">0 CZK</p>
                         <p class="text-xs text-slate-600 mt-1">Taux effectif: <span id="tax-rate">0%</span></p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-red-50 to-white rounded-xl border border-red-100 p-5">
@@ -506,7 +506,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Cotisations Sociales</span>
                         </div>
-                        <p class="text-2xl font-bold text-red-700" id="social-tax">0 CZK</p>
+                        <p class="text-2xl font-bold text-red-700" id="social-tax">0 CZK</p>
                         <p class="text-xs text-slate-600 mt-1">~11,6% (employé)</p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-emerald-50 to-white rounded-xl border border-emerald-200 p-5">
@@ -516,14 +516,14 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Revenu Net Annuel</span>
                         </div>
-                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 CZK</p>
-                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 CZK</span></p>
+                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 CZK</p>
+                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 CZK</span></p>
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Répartition de votre revenu</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#047857 0% 60%, #185563 60% 75%, #dc2626 75% 100%);"></div>
                             <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
@@ -557,10 +557,10 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                <div class="bg-slate-50 rounded-xl p-4 mt-4" data-depend>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Charge Fiscale Totale</span>
-                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 CZK</span>
+                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 CZK</span>
                     </div>
                     <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
                         <div class="h-full bg-gradient-to-r from-blue-500 to-red-500 rounded-full transition-all duration-300" id="tax-bar" style="width: 0%"></div>
@@ -570,7 +570,7 @@
 
             <section id="en-bref" class="bg-brand-50 border border-brand-100 rounded-xl p-6 mt-8">
                 <h2 class="text-lg font-bold text-slate-900 mb-3">L&#x27;essentiel sur l&#x27;impôt tchèque en 2026</h2>
-                <p class="text-slate-700 leading-relaxed">La Tchéquie applique l'un des systèmes les plus simples d'Europe&nbsp;: un taux unique de 15&nbsp;% sur le salaire brut, majoré à 23&nbsp;% sur la seule fraction dépassant trente-six fois le salaire moyen, soit 1&nbsp;762&nbsp;812 CZK par an. Jusqu'en 2020, l'impôt portait sur le superbrut, cotisations patronales comprises&nbsp;; la réforme de 2021 a supprimé ce mécanisme et allégé d'autant la charge des salariés. Les cotisations retenues représentent 11&nbsp;% du brut&nbsp;: 6,5&nbsp;% de sécurité sociale, plafonnés, et 4,5&nbsp;% d'assurance maladie, sans plafond. L'employeur verse 33,8&nbsp;% supplémentaires. Les crédits d'impôt viennent ensuite en déduction, à commencer par le crédit de base de 30&nbsp;840&nbsp;CZK par an, et l'avantage pour enfants peut se transformer en remboursement, dans la limite de 60&nbsp;300&nbsp;CZK.</p>
+                <p class="text-slate-700 leading-relaxed">La Tchéquie applique l'un des systèmes les plus simples d'Europe&nbsp;: un taux unique de 15&nbsp;% sur le salaire brut, majoré à 23&nbsp;% sur la seule fraction dépassant trente-six fois le salaire moyen, soit 1&nbsp;762&nbsp;812 CZK par an. Jusqu'en 2020, l'impôt portait sur le superbrut, cotisations patronales comprises&nbsp;; la réforme de 2021 a supprimé ce mécanisme et allégé d'autant la charge des salariés. Les cotisations retenues représentent 11&nbsp;% du brut&nbsp;: 6,5&nbsp;% de sécurité sociale, plafonnés, et 4,5&nbsp;% d'assurance maladie, sans plafond. L'employeur verse 33,8&nbsp;% supplémentaires. Les crédits d'impôt viennent ensuite en déduction, à commencer par le crédit de base de 30&nbsp;840&nbsp;CZK par an, et l'avantage pour enfants peut se transformer en remboursement, dans la limite de 60&nbsp;300&nbsp;CZK.</p>
                 <p class="mt-3"><a href="/fr/tchequie/impot-2027/" class="font-semibold text-brand-700 underline underline-offset-2">Ce qui change en Tchéquie en 2027 : barème 2027 et simulateur année par année</a></p>
             </section>
             </div>
@@ -581,7 +581,7 @@
                     Barèmes Tchéquie 2026
                 </h2>
                 <div class="space-y-2 text-sm">
-                    <div class="flex justify-between"><span class="text-slate-600">0 - 1 762 812 CZK</span><span class="font-medium text-blue-700">15% (taux forfaitaire)</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">0 - 1 762 812 CZK</span><span class="font-medium text-blue-700">15% (taux forfaitaire)</span></div>
                     <div class="flex justify-between"><span class="text-slate-600">1 762 812+ CZK</span><span class="font-medium text-red-700">23% (sur l'excedent)</span></div>
                 </div>
                 <div class="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
@@ -600,7 +600,7 @@
                     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-blue-800 mb-2">Taux forfaitaires 2026</h4>
                         <ul class="text-xs space-y-1 text-blue-700">
-                            <li><strong>15%</strong> : Taux standard pour les revenus jusqu'a 36x le salaire moyen (1 762 812 CZK/an)</li>
+                            <li><strong>15%</strong> : Taux standard pour les revenus jusqu'a 36x le salaire moyen (1 762 812 CZK/an)</li>
                             <li><strong>23%</strong> : Taux majoré uniquement sur la portion dépassant ce seuil</li>
                             <li>Base de calcul : le "superbrut" (brut + 33,8% cotisations employeur)</li>
                             <li>Depuis 2021, la base "superbrut" a été abolie - l'impôt est calcule sur le brut</li>
@@ -614,7 +614,7 @@
                         <ul class="text-xs space-y-1 text-red-700">
                             <li><strong>Part employé : 7,1%</strong> du salaire brut (retraite 6,5% + maladie 0,6%)</li>
                             <li><strong>Part employeur : 24,8%</strong> (retraite 21,5%, maladie 2,1%, chômage 1,2%)</li>
-                            <li>Plafond de cotisation : 48x le salaire moyen mensuel (2 350 416 CZK/an en 2026)</li>
+                            <li>Plafond de cotisation : 48x le salaire moyen mensuel (2 350 416 CZK/an en 2026)</li>
                             <li>Au-dela du plafond, plus de cotisations de retraite</li>
                         </ul>
                     </div>
@@ -632,8 +632,7 @@
                     </div>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Résumé des cotisations 2026</h3>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Résumé des cotisations 2026"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Cotisation</th>
@@ -643,7 +642,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="border p-2">Sécurité sociale (OSSZ)</td><td class="border p-2 font-medium">7,1%</td><td class="border p-2">24,8%</td><td class="border p-2">2 350 416 CZK/an</td></tr>
+                                <tr><td class="border p-2">Sécurité sociale (OSSZ)</td><td class="border p-2 font-medium">7,1%</td><td class="border p-2">24,8%</td><td class="border p-2">2 350 416 CZK/an</td></tr>
                                 <tr><td class="border p-2">Assurance maladie (VZP)</td><td class="border p-2 font-medium">4,5%</td><td class="border p-2">9%</td><td class="border p-2">Aucun</td></tr>
                                 <tr class="bg-red-50"><td class="border p-2 font-semibold">Total</td><td class="border p-2 font-bold text-red-700">11,6%</td><td class="border p-2 font-bold">33,8%</td><td class="border p-2">-</td></tr>
                             </tbody>
@@ -655,9 +654,9 @@
                     <div class="bg-brand-50 border border-brand-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-brand-800 mb-2">Sleva na dani (Crédits d'impôt)</h4>
                         <ul class="text-xs space-y-1 text-brand-700">
-                            <li><strong>Crédit de base</strong> : 30 840 CZK/an (2 570 CZK/mois) pour tous les contribuables</li>
-                            <li><strong>Conjoint</strong> : 24 840 CZK/an si revenus du conjoint < 68 000 CZK</li>
-                            <li><strong>Invalidité</strong> : 2 520 CZK (partielle) a 16 140 CZK (totale)</li>
+                            <li><strong>Crédit de base</strong> : 30 840 CZK/an (2 570 CZK/mois) pour tous les contribuables</li>
+                            <li><strong>Conjoint</strong> : 24 840 CZK/an si revenus du conjoint < 68 000 CZK</li>
+                            <li><strong>Invalidité</strong> : 2 520 CZK (partielle) a 16 140 CZK (totale)</li>
                             <li><strong>Étudiant</strong> : supprimé depuis 2024</li>
                             <li><strong>Garde d'enfants</strong> : crédit supprimé depuis 2024</li>
                         </ul>
@@ -666,11 +665,11 @@
                     <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-amber-800 mb-2">Daňove zvyhodneni (Avantage fiscal enfants)</h4>
                         <ul class="text-xs space-y-1 text-amber-700">
-                            <li><strong>1er enfant</strong> : 15 204 CZK/an</li>
-                            <li><strong>2e enfant</strong> : 22 320 CZK/an</li>
-                            <li><strong>3e enfant et plus</strong> : 27 840 CZK/an chacun</li>
+                            <li><strong>1er enfant</strong> : 15 204 CZK/an</li>
+                            <li><strong>2e enfant</strong> : 22 320 CZK/an</li>
+                            <li><strong>3e enfant et plus</strong> : 27 840 CZK/an chacun</li>
                             <li>Peut générer un <strong>bonus fiscal</strong> (remboursement) si l'avantage dépasse l'impôt du</li>
-                            <li>Bonus maximum : 60 300 CZK/an</li>
+                            <li>Bonus maximum : 60 300 CZK/an</li>
                         </ul>
                     </div>
 
@@ -679,7 +678,7 @@
                         <h4 class="font-semibold text-brand-800 mb-2">Forfait simplifie depuis 2021</h4>
                         <ul class="text-xs space-y-1 text-brand-700">
                             <li>Paiement mensuel unique incluant impôt + cotisations sociales + santé</li>
-                            <li><strong>2026</strong> : environ 9 984 CZK/mois (si revenus < 2M CZK/an)</li>
+                            <li><strong>2026</strong> : environ 9 984 CZK/mois (si revenus < 2M CZK/an)</li>
                             <li>Pas de déclaration fiscale annuelle obligatoire</li>
                             <li>Ideal pour les freelances et micro-entrepreneurs</li>
                             <li>Non cumulable avec d'autres revenus (salaire, location, etc.)</li>
@@ -687,8 +686,7 @@
                     </div>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Comparaison France vs Tchéquie</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Comparaison France vs Tchéquie"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Critère</th>
@@ -698,7 +696,7 @@
                             </thead>
                             <tbody>
                                 <tr><td class="border p-2">Système d'imposition</td><td class="border p-2">Progressif (0-45%)</td><td class="border p-2">Forfaitaire (15%/23%)</td></tr>
-                                <tr><td class="border p-2">Salaire 40 000 EUR brut</td><td class="border p-2">~29 000 EUR net</td><td class="border p-2">~30 600 EUR net</td></tr>
+                                <tr><td class="border p-2">Salaire 40 000 EUR brut</td><td class="border p-2">~29 000 EUR net</td><td class="border p-2">~30 600 EUR net</td></tr>
                                 <tr><td class="border p-2">Taux marginal maximum</td><td class="border p-2">45%</td><td class="border p-2">23%</td></tr>
                                 <tr><td class="border p-2">Cotisations sociales (employé)</td><td class="border p-2">~22%</td><td class="border p-2">11%</td></tr>
                                 <tr><td class="border p-2">Quotient familial</td><td class="border p-2">Oui (parts)</td><td class="border p-2">Crédits d'impôt fixes</td></tr>
@@ -711,7 +709,7 @@
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Déclaration fiscale (Danove priznani)</h3>
                     <ul class="list-disc pl-5 space-y-1 text-xs">
                         <li><strong>Date limite</strong> : 1er avril de l'année suivante (3 mois supplémentaires avec conseiller fiscal)</li>
-                        <li><strong>Obligatoire si</strong> : plusieurs employeurs, revenus > 6 000 CZK d'autres sources, activité independante</li>
+                        <li><strong>Obligatoire si</strong> : plusieurs employeurs, revenus > 6 000 CZK d'autres sources, activité independante</li>
                         <li><strong>Salariés</strong> : l'employeur effectue le "rocni zuctovani" (régularisation annuelle) si demande</li>
                         <li><strong>Déclaration electronique</strong> : via le portail des impôts (epodatelna.mfcr.cz)</li>
                         <li><strong>Délai de remboursement</strong> : 30 jours après dépôt (souvent plus rapide)</li>
@@ -731,14 +729,14 @@
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Réformes fiscales récentes en Tchéquie</h3>
                     <p>La Republique tcheque a engage un <strong>plan de consolidation budgetaire</strong> entre 2024 et 2025 qui a modifie en profondeur le paysage fiscal. Le taux d'imposition sur le revenu reste a <strong>15%</strong> pour la grande majorité des contribuables, mais le seuil de declenchement du <strong>taux majoré de 23%</strong> a été abaisse de 48 fois le salaire moyen a 36 fois, impactant davantage de hauts revenus. Les cotisations sociales employeur ont été augmentees de 0,6 point, et la <strong>TVA</strong> a été restructuree en deux taux (12% et 21%) au lieu de trois precedemment.</p>
-                    <p>Le régime <strong>pausalni dan (impôt forfaitaire)</strong> introduit en 2021 pour les indépendants a été ajuste. Le montant mensuel unique (impôt + social + santé) s'élève a <strong>9 984 CZK/mois</strong> en 2026 pour la première bande. Ce régime reste très attractif pour les freelances dont le chiffre d'affaires ne dépasse pas 2 millions CZK, car il elimine toute obligation de déclaration annuelle. La Tchéquie a également introduit un <strong>bonus fiscal enfants</strong> plus généreux, pouvant atteindre 27 840 CZK par an pour le troisième enfant et suivants, l'un des plus avantageux d'Europe centrale.</p>
+                    <p>Le régime <strong>pausalni dan (impôt forfaitaire)</strong> introduit en 2021 pour les indépendants a été ajuste. Le montant mensuel unique (impôt + social + santé) s'élève a <strong>9 984 CZK/mois</strong> en 2026 pour la première bande. Ce régime reste très attractif pour les freelances dont le chiffre d'affaires ne dépasse pas 2 millions CZK, car il elimine toute obligation de déclaration annuelle. La Tchéquie a également introduit un <strong>bonus fiscal enfants</strong> plus généreux, pouvant atteindre 27 840 CZK par an pour le troisième enfant et suivants, l'un des plus avantageux d'Europe centrale.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Convention fiscale France-Tchequie : modalites pratiques</h3>
                     <p>La convention de non-double imposition entre la France et la Republique tcheque, signee le <strong>28 avril 2003</strong> et entree en vigueur en 2005, remplace l'ancienne convention avec la Tchecoslovaquie. Les <strong>revenus du travail salarié</strong> sont imposables dans l'État ou l'activité est exercée. Les <strong>pensions de retraite</strong> privées sont imposables dans l'État de résidence du bénéficiaire. Les rémunérations publiques restent imposables dans l'État qui les verse.</p>
                     <p>Les <strong>dividendes</strong> sont soumis a une retenue à la source plafonnée a 10%, un taux avantageux par rapport a d'autres conventions. Les <strong>intérêts et redevances</strong> bénéficient d'une exonération de retenue à la source dans la plupart des cas. La France accorde un crédit d'impôt pour éliminer la double imposition. Les <strong>travailleurs détachés</strong> français en Tchéquie peuvent rester affilies à la sécurité sociale française pendant 24 mois (formulaire A1), ce qui évite les cotisations tcheques pendant cette période.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Conseils pour les expatriés français en Tchéquie</h3>
-                    <p>La Republique tcheque, et particulièrement <strong>Prague</strong>, est devenue un hub majeur pour les entreprises technologiques et les centres de services partages. Le <strong>cout de la vie</strong> a Prague est environ 35 a 45% inférieur a Paris, avec des loyers pour un deux-pieces en centre-ville autour de <strong>25 000-35 000 CZK</strong> (1 000-1 400 EUR) par mois. Les salaires dans l'IT oscillent entre 60 000 et 120 000 CZK brut par mois pour les developpeurs confirmes.</p>
+                    <p>La Republique tcheque, et particulièrement <strong>Prague</strong>, est devenue un hub majeur pour les entreprises technologiques et les centres de services partages. Le <strong>cout de la vie</strong> a Prague est environ 35 a 45% inférieur a Paris, avec des loyers pour un deux-pieces en centre-ville autour de <strong>25 000-35 000 CZK</strong> (1 000-1 400 EUR) par mois. Les salaires dans l'IT oscillent entre 60 000 et 120 000 CZK brut par mois pour les developpeurs confirmes.</p>
                     <p>Pour vous installer, obtenez un <strong>rodne cislo</strong> (numéro de naissance, équivalent du numéro de sécurité sociale) et inscrivez-vous auprès d'une caisse d'assurance santé (VZP, ZPMV ou autre). La <strong>carte européenne d'assurance maladie</strong> est acceptee pour les soins urgents, mais l'inscription a une caisse locale est obligatoire pour les résidents. L'administration fiscale tcheque (Financni urad) est accessible via le portail <strong>epodatelna.mfcr.cz</strong> pour les déclarations en ligne. Pensez au régime des <strong>frais forfaitaires (pausalni vydaje)</strong> si vous avez une activité independante : la déduction automatique de 40 a 80% du chiffre d'affaires (selon le type d'activité) est souvent plus avantageuse que les frais réels.</p>
                 </div>
             </div>
@@ -774,7 +772,7 @@
                         <h3 class="font-semibold text-slate-800">Quel est le taux d&#x27;imposition en Tchéquie ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Le système repose sur un taux unique de 15&nbsp;% appliqué au salaire brut, complété par un taux majoré de 23&nbsp;% sur la seule fraction dépassant trente-six fois le salaire moyen, soit 1&nbsp;762&nbsp;812 CZK par an en 2026. Il n'existe donc que deux taux, sans le jeu de tranches multiples du barème français.</p>
+                    <p class="text-slate-600 mt-3">Le système repose sur un taux unique de 15&nbsp;% appliqué au salaire brut, complété par un taux majoré de 23&nbsp;% sur la seule fraction dépassant trente-six fois le salaire moyen, soit 1&nbsp;762&nbsp;812 CZK par an en 2026. Il n'existe donc que deux taux, sans le jeu de tranches multiples du barème français.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -795,7 +793,7 @@
                         <h3 class="font-semibold text-slate-800">Comment fonctionnent les crédits d&#x27;impôt tchèques ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Les slevy na dani se retranchent de l'impôt calculé. Tout contribuable bénéficie du crédit de base de 30&nbsp;840&nbsp;CZK par an, soit 2&nbsp;570&nbsp;CZK par mois. S'y ajoutent, selon la situation, un crédit conjoint de 24&nbsp;840 CZK, réservé depuis 2024 aux foyers avec un enfant de moins de trois ans, et des crédits d'invalidité, le crédit étudiant ayant été supprimé.</p>
+                    <p class="text-slate-600 mt-3">Les slevy na dani se retranchent de l'impôt calculé. Tout contribuable bénéficie du crédit de base de 30&nbsp;840&nbsp;CZK par an, soit 2&nbsp;570&nbsp;CZK par mois. S'y ajoutent, selon la situation, un crédit conjoint de 24&nbsp;840 CZK, réservé depuis 2024 aux foyers avec un enfant de moins de trois ans, et des crédits d'invalidité, le crédit étudiant ayant été supprimé.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -889,6 +887,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Czech tax rates 2026
         const TAX_RATE_LOW = 0.15;
@@ -992,8 +991,9 @@
         }
 
         
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
 
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value);

@@ -339,11 +339,11 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 mb-6">
                 <h2 class="text-lg font-semibold text-slate-900 mb-4">Simulateur Danemark 2027, comparé à 2026</h2>
                 <div class="mb-6">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label for="income-monthly" class="block text-sm font-medium text-slate-700 mb-2">Brut mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="41 667"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="41 667"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">DKK</span>
                             </div>
@@ -351,7 +351,7 @@
                         <div>
                             <label for="income-annual" class="block text-sm font-medium text-slate-700 mb-2">Brut annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="500 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="500 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">DKK</span>
                             </div>
@@ -379,11 +379,11 @@
                         <p class="text-xs text-slate-600 mt-1">Par mois : <span id="deltam" class="font-medium">0</span></p>
                     </div>
                 </div>
-                <div class="overflow-x-auto"><table class="res-tbl w-full text-xs sm:text-sm">
+                <div class="overflow-x-auto" role="region" tabindex="0" data-depend aria-label="Simulateur Danemark 2027, comparé à 2026"><table class="res-tbl w-full text-xs sm:text-sm">
                     <thead><tr class="text-slate-600 text-xs"><th class="text-left font-medium"></th><th class="text-right font-medium">2026</th><th class="text-right font-medium">2027</th><th class="text-right font-medium">Gain</th></tr></thead>
                     <tbody>
                         <tr><td class="text-slate-600">Impôts État et commune</td><td class="text-right" id="tax26">0</td><td class="text-right" id="tax27">0</td><td class="text-right font-medium" id="taxd">0</td></tr>
-                        <tr><td class="text-slate-600">AM-bidrag 8 %</td><td class="text-right" id="soc26">0</td><td class="text-right" id="soc27">0</td><td class="text-right font-medium" id="socd">0</td></tr>
+                        <tr><td class="text-slate-600">AM-bidrag 8 %</td><td class="text-right" id="soc26">0</td><td class="text-right" id="soc27">0</td><td class="text-right font-medium" id="socd">0</td></tr>
                         <tr><td class="text-slate-600">Prélèvement total</td><td class="text-right" id="rate26">0</td><td class="text-right" id="rate27">0</td><td></td></tr>
                     </tbody>
                 </table></div>
@@ -394,7 +394,7 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Ce qui change entre 2026 et 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Personfradrag</td><td class="border p-2 text-right">54&nbsp;100&nbsp;DKK</td><td class="border p-2 text-right font-semibold">55&nbsp;700&nbsp;DKK</td></tr><tr><td class="border p-2">Seuil du mellemskat (7,5 %)</td><td class="border p-2 text-right">641&nbsp;200&nbsp;DKK</td><td class="border p-2 text-right font-semibold">659&nbsp;900&nbsp;DKK</td></tr><tr><td class="border p-2">Seuil du topskat (7,5 %)</td><td class="border p-2 text-right">777&nbsp;900&nbsp;DKK</td><td class="border p-2 text-right font-semibold">800&nbsp;500&nbsp;DKK</td></tr><tr><td class="border p-2">Seuil du toptopskat (5 %)</td><td class="border p-2 text-right">2&nbsp;592&nbsp;700&nbsp;DKK</td><td class="border p-2 text-right font-semibold">2&nbsp;668&nbsp;200&nbsp;DKK</td></tr><tr><td class="border p-2">Beskæftigelsesfradrag maximal (12,75 %)</td><td class="border p-2 text-right">63&nbsp;300&nbsp;DKK</td><td class="border p-2 text-right font-semibold">65&nbsp;200&nbsp;DKK</td></tr><tr><td class="border p-2">Jobfradrag maximal (4,5 %, non simulé)</td><td class="border p-2 text-right">3&nbsp;100&nbsp;DKK</td><td class="border p-2 text-right font-semibold">3&nbsp;200&nbsp;DKK</td></tr><tr><td class="border p-2">Bundskat / AM-bidrag</td><td class="border p-2 text-right">12,01&nbsp;% / 8&nbsp;%</td><td class="border p-2 text-right font-semibold">inchangés</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven" target="_blank" rel="noopener" class="text-brand-700 underline">Skatteministeriet, satser og beløbsgrænser — personskatteloven</a>, colonne 2027</li><li><a href="https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/ligningsloven" target="_blank" rel="noopener" class="text-brand-700 underline">Skatteministeriet, satser og beløbsgrænser — ligningsloven</a>, colonne 2027</li></ul>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Ce qui change entre 2026 et 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Personfradrag</td><td class="border p-2 text-right">54&nbsp;100&nbsp;DKK</td><td class="border p-2 text-right font-semibold">55&nbsp;700&nbsp;DKK</td></tr><tr><td class="border p-2">Seuil du mellemskat (7,5 %)</td><td class="border p-2 text-right">641&nbsp;200&nbsp;DKK</td><td class="border p-2 text-right font-semibold">659&nbsp;900&nbsp;DKK</td></tr><tr><td class="border p-2">Seuil du topskat (7,5 %)</td><td class="border p-2 text-right">777&nbsp;900&nbsp;DKK</td><td class="border p-2 text-right font-semibold">800&nbsp;500&nbsp;DKK</td></tr><tr><td class="border p-2">Seuil du toptopskat (5 %)</td><td class="border p-2 text-right">2&nbsp;592&nbsp;700&nbsp;DKK</td><td class="border p-2 text-right font-semibold">2&nbsp;668&nbsp;200&nbsp;DKK</td></tr><tr><td class="border p-2">Beskæftigelsesfradrag maximal (12,75 %)</td><td class="border p-2 text-right">63&nbsp;300&nbsp;DKK</td><td class="border p-2 text-right font-semibold">65&nbsp;200&nbsp;DKK</td></tr><tr><td class="border p-2">Jobfradrag maximal (4,5 %, non simulé)</td><td class="border p-2 text-right">3&nbsp;100&nbsp;DKK</td><td class="border p-2 text-right font-semibold">3&nbsp;200&nbsp;DKK</td></tr><tr><td class="border p-2">Bundskat / AM-bidrag</td><td class="border p-2 text-right">12,01&nbsp;% / 8&nbsp;%</td><td class="border p-2 text-right font-semibold">inchangés</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven" target="_blank" rel="noopener" class="text-brand-700 underline">Skatteministeriet, satser og beløbsgrænser — personskatteloven</a>, colonne 2027</li><li><a href="https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/ligningsloven" target="_blank" rel="noopener" class="text-brand-700 underline">Skatteministeriet, satser og beløbsgrænser — ligningsloven</a>, colonne 2027</li></ul>
                     <p>Les montants 2027 sont publiés par le ministère des Impôts sur le site de sa documentation chiffrée. Ils résultent de l'indexation automatique prévue par la loi, sans nouveau vote. Un gel des seuils a été évoqué dans le débat public, mais aucun projet de loi n'a été déposé : les montants ci-dessus sont ceux qui s'appliquent au 1er&nbsp;janvier 2027.</p>
                 </div>
             </section>
@@ -402,8 +402,8 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Trois salaires calculés aux montants 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <p>Salarié seul, commune au taux moyen de 25 %, sans impôt d'Église.</p>
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">400&nbsp;000 DKK</td><td class="border p-2 text-right">264 576 DKK</td><td class="border p-2 text-right">265 168 DKK</td><td class="border p-2 text-right font-semibold">+592 DKK</td></tr><tr><td class="border p-2">700&nbsp;000 DKK</td><td class="border p-2 text-right">441 293 DKK</td><td class="border p-2 text-right">442 570 DKK</td><td class="border p-2 text-right font-semibold">+1 277 DKK</td></tr><tr><td class="border p-2">1&nbsp;200&nbsp;000 DKK</td><td class="border p-2 text-right">672 090 DKK</td><td class="border p-2 text-right">676 254 DKK</td><td class="border p-2 text-right font-semibold">+4 164 DKK</td></tr></tbody></table></div>
+                    <p>Salarié seul, commune au taux moyen de 25 %, sans impôt d'Église.</p>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Trois salaires calculés aux montants 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">400&nbsp;000 DKK</td><td class="border p-2 text-right">264 576 DKK</td><td class="border p-2 text-right">265 168 DKK</td><td class="border p-2 text-right font-semibold">+592 DKK</td></tr><tr><td class="border p-2">700&nbsp;000 DKK</td><td class="border p-2 text-right">441 293 DKK</td><td class="border p-2 text-right">442 570 DKK</td><td class="border p-2 text-right font-semibold">+1 277 DKK</td></tr><tr><td class="border p-2">1&nbsp;200&nbsp;000 DKK</td><td class="border p-2 text-right">672 090 DKK</td><td class="border p-2 text-right">676 254 DKK</td><td class="border p-2 text-right font-semibold">+4 164 DKK</td></tr></tbody></table></div>
                     <p>À 400&nbsp;000&nbsp;DKK, le gain (592&nbsp;DKK) vient du personfradrag et du beskæftigelsesfradrag relevés. À 700&nbsp;000&nbsp;DKK, le salarié paie le mellemskat sur une part plus petite de son revenu : +1&nbsp;277&nbsp;DKK. À 1&nbsp;200&nbsp;000&nbsp;DKK, les seuils du mellemskat et du topskat montent de 18&nbsp;700 et 22&nbsp;600&nbsp;DKK, ce qui rapporte 4&nbsp;164&nbsp;DKK sur l'année.</p>
                 </div>
             </section>
@@ -422,21 +422,21 @@
                         <h3 class="font-semibold text-slate-800">Quel est le personfradrag en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">55 700 DKK pour un adulte, contre 54 100 DKK en 2026. Cette part du revenu après AM-bidrag n'est soumise ni au bundskat ni à l'impôt communal.</p>
+                    <p class="text-slate-600 mt-3">55 700 DKK pour un adulte, contre 54 100 DKK en 2026. Cette part du revenu après AM-bidrag n'est soumise ni au bundskat ni à l'impôt communal.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">À partir de quel revenu paie-t-on le mellemskat en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Au-delà de 659 900 DKK de revenu personnel après AM-bidrag, soit environ 717 300 DKK de salaire brut. Le topskat s'ajoute au-delà de 800 500 DKK et le toptopskat au-delà de 2 668 200 DKK.</p>
+                    <p class="text-slate-600 mt-3">Au-delà de 659 900 DKK de revenu personnel après AM-bidrag, soit environ 717 300 DKK de salaire brut. Le topskat s'ajoute au-delà de 800 500 DKK et le toptopskat au-delà de 2 668 200 DKK.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">Les taux d'impôt danois changent-ils en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non. Bundskat 12,01 %, mellemskat 7,5 %, topskat 7,5 %, toptopskat 5 % et AM-bidrag 8 % restent ceux de 2026. Seuls les montants et seuils sont indexés.</p>
+                    <p class="text-slate-600 mt-3">Non. Bundskat 12,01 %, mellemskat 7,5 %, topskat 7,5 %, toptopskat 5 % et AM-bidrag 8 % restent ceux de 2026. Seuls les montants et seuils sont indexés.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -450,7 +450,7 @@
                         <h3 class="font-semibold text-slate-800">Combien rapporte le beskæftigelsesfradrag en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">12,75 % du revenu du travail, plafonné à 65 200 DKK de déduction, atteint vers 511 400 DKK de salaire. La déduction réduit la base de l'impôt communal, ce qui vaut environ 16 300 DKK d'impôt au taux de 25 %.</p>
+                    <p class="text-slate-600 mt-3">12,75 % du revenu du travail, plafonné à 65 200 DKK de déduction, atteint vers 511 400 DKK de salaire. La déduction réduit la base de l'impôt communal, ce qui vaut environ 16 300 DKK d'impôt au taux de 25 %.</p>
                 </details>
                 </div>
             </section>
@@ -538,6 +538,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Danemark : paramètres 2026 (page /fr/danemark/simulateur-impot/) et 2027 (sources officielles citées dans la page)
         const CUR_PRE = "", CUR_SUF = " DKK", SLIDER_MAX = 2000000;
@@ -556,8 +557,9 @@
             return { tax: tax, social: am, net: g - am - tax };
         }
 
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
         function brk(x, lims, rates) {
             let t = 0, prev = 0;
             for (let i = 0; i < rates.length; i++) {

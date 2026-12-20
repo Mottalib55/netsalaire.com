@@ -339,11 +339,11 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 mb-6">
                 <h2 class="text-lg font-semibold text-slate-900 mb-4">Simulateur Tchéquie 2027, comparé à 2026</h2>
                 <div class="mb-6">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label for="income-monthly" class="block text-sm font-medium text-slate-700 mb-2">Brut mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="80 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="80 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">CZK</span>
                             </div>
@@ -351,7 +351,7 @@
                         <div>
                             <label for="income-annual" class="block text-sm font-medium text-slate-700 mb-2">Brut annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="960 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="960 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">CZK</span>
                             </div>
@@ -379,11 +379,11 @@
                         <p class="text-xs text-slate-600 mt-1">Par mois : <span id="deltam" class="font-medium">0</span></p>
                     </div>
                 </div>
-                <div class="overflow-x-auto"><table class="res-tbl w-full text-xs sm:text-sm">
+                <div class="overflow-x-auto" role="region" tabindex="0" data-depend aria-label="Simulateur Tchéquie 2027, comparé à 2026"><table class="res-tbl w-full text-xs sm:text-sm">
                     <thead><tr class="text-slate-600 text-xs"><th class="text-left font-medium"></th><th class="text-right font-medium">2026</th><th class="text-right font-medium">2027</th><th class="text-right font-medium">Gain</th></tr></thead>
                     <tbody>
                         <tr><td class="text-slate-600">Impôt (après sleva)</td><td class="text-right" id="tax26">0</td><td class="text-right" id="tax27">0</td><td class="text-right font-medium" id="taxd">0</td></tr>
-                        <tr><td class="text-slate-600">Sociale 7,1 % + santé 4,5 %</td><td class="text-right" id="soc26">0</td><td class="text-right" id="soc27">0</td><td class="text-right font-medium" id="socd">0</td></tr>
+                        <tr><td class="text-slate-600">Sociale 7,1 % + santé 4,5 %</td><td class="text-right" id="soc26">0</td><td class="text-right" id="soc27">0</td><td class="text-right font-medium" id="socd">0</td></tr>
                         <tr><td class="text-slate-600">Prélèvement total</td><td class="text-right" id="rate26">0</td><td class="text-right" id="rate27">0</td><td></td></tr>
                     </tbody>
                 </table></div>
@@ -394,7 +394,7 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Ce qui change entre 2026 et 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Salaire moyen de référence</td><td class="border p-2 text-right">48&nbsp;967&nbsp;CZK</td><td class="border p-2 text-right font-semibold">51&nbsp;663&nbsp;CZK</td></tr><tr><td class="border p-2">Seuil du taux de 23 % (36 ×)</td><td class="border p-2 text-right">1&nbsp;762&nbsp;812&nbsp;CZK</td><td class="border p-2 text-right font-semibold">1&nbsp;859&nbsp;868&nbsp;CZK</td></tr><tr><td class="border p-2">Plafond des cotisations sociales (48 ×)</td><td class="border p-2 text-right">2&nbsp;350&nbsp;416&nbsp;CZK</td><td class="border p-2 text-right font-semibold">2&nbsp;479&nbsp;824&nbsp;CZK</td></tr><tr><td class="border p-2">Taux d’impôt 15 % / 23 %</td><td class="border p-2 text-right">idem</td><td class="border p-2 text-right font-semibold">inchangés</td></tr><tr><td class="border p-2">Cotisation sociale salarié</td><td class="border p-2 text-right">7,1&nbsp;%</td><td class="border p-2 text-right font-semibold">7,1&nbsp;% (inchangée)</td></tr><tr><td class="border p-2">Assurance santé salarié</td><td class="border p-2 text-right">4,5&nbsp;%</td><td class="border p-2 text-right font-semibold">4,5&nbsp;% (inchangée)</td></tr><tr><td class="border p-2">Sleva na poplatníka</td><td class="border p-2 text-right">30&nbsp;840&nbsp;CZK</td><td class="border p-2 text-right font-semibold">30&nbsp;840&nbsp;CZK (inchangée)</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2027" target="_blank" rel="noopener" class="text-brand-700 underline">ČSSZ, principales données de la sécurité sociale pour 2027</a>, publié le 9&nbsp;décembre 2026</li><li><a href="https://www.cssz.gov.cz/maximalni-vymerovaci-zaklad" target="_blank" rel="noopener" class="text-brand-700 underline">ČSSZ, plafond annuel des cotisations (maximální vyměřovací základ)</a>, valeur 2026</li></ul>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Ce qui change entre 2026 et 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Salaire moyen de référence</td><td class="border p-2 text-right">48&nbsp;967&nbsp;CZK</td><td class="border p-2 text-right font-semibold">51&nbsp;663&nbsp;CZK</td></tr><tr><td class="border p-2">Seuil du taux de 23 % (36 ×)</td><td class="border p-2 text-right">1&nbsp;762&nbsp;812&nbsp;CZK</td><td class="border p-2 text-right font-semibold">1&nbsp;859&nbsp;868&nbsp;CZK</td></tr><tr><td class="border p-2">Plafond des cotisations sociales (48 ×)</td><td class="border p-2 text-right">2&nbsp;350&nbsp;416&nbsp;CZK</td><td class="border p-2 text-right font-semibold">2&nbsp;479&nbsp;824&nbsp;CZK</td></tr><tr><td class="border p-2">Taux d’impôt 15 % / 23 %</td><td class="border p-2 text-right">idem</td><td class="border p-2 text-right font-semibold">inchangés</td></tr><tr><td class="border p-2">Cotisation sociale salarié</td><td class="border p-2 text-right">7,1&nbsp;%</td><td class="border p-2 text-right font-semibold">7,1&nbsp;% (inchangée)</td></tr><tr><td class="border p-2">Assurance santé salarié</td><td class="border p-2 text-right">4,5&nbsp;%</td><td class="border p-2 text-right font-semibold">4,5&nbsp;% (inchangée)</td></tr><tr><td class="border p-2">Sleva na poplatníka</td><td class="border p-2 text-right">30&nbsp;840&nbsp;CZK</td><td class="border p-2 text-right font-semibold">30&nbsp;840&nbsp;CZK (inchangée)</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2027" target="_blank" rel="noopener" class="text-brand-700 underline">ČSSZ, principales données de la sécurité sociale pour 2027</a>, publié le 9&nbsp;décembre 2026</li><li><a href="https://www.cssz.gov.cz/maximalni-vymerovaci-zaklad" target="_blank" rel="noopener" class="text-brand-700 underline">ČSSZ, plafond annuel des cotisations (maximální vyměřovací základ)</a>, valeur 2026</li></ul>
                     <p>La ČSSZ annonce un salaire moyen 2027 de 51&nbsp;663&nbsp;CZK (48&nbsp;900 × 1,0565) et un plafond de 48 fois ce montant. La loi de l'impôt sur le revenu fixe le seuil du taux de 23&nbsp;% à 36 fois le même salaire moyen : le seuil 2027 se déduit donc directement du chiffre publié. Entre les deux nouveaux seuils, l'effet est double : le relèvement du seuil de 23&nbsp;% fait gagner jusqu'à 7&nbsp;765&nbsp;CZK, mais au-dessus de 2&nbsp;350&nbsp;416&nbsp;CZK le salarié cotise désormais sur 129&nbsp;408&nbsp;CZK de plus, soit 9&nbsp;188&nbsp;CZK de cotisation supplémentaire.</p>
                 </div>
             </section>
@@ -403,7 +403,7 @@
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Trois salaires calculés aux paramètres 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
                     <p>Salarié seul, sans enfant ni réduction étudiante, revenu de l'année entière.</p>
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">600&nbsp;000 CZK</td><td class="border p-2 text-right">471 240 CZK</td><td class="border p-2 text-right">471 240 CZK</td><td class="border p-2 text-right font-semibold">±0 CZK</td></tr><tr><td class="border p-2">1&nbsp;850&nbsp;000 CZK</td><td class="border p-2 text-right">1 381 765 CZK</td><td class="border p-2 text-right">1 388 740 CZK</td><td class="border p-2 text-right font-semibold">+6 975 CZK</td></tr><tr><td class="border p-2">3&nbsp;000&nbsp;000 CZK</td><td class="border p-2 text-right">2 179 985 CZK</td><td class="border p-2 text-right">2 178 562 CZK</td><td class="border p-2 text-right font-semibold">−1 423 CZK</td></tr></tbody></table></div>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Trois salaires calculés aux paramètres 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">600&nbsp;000 CZK</td><td class="border p-2 text-right">471 240 CZK</td><td class="border p-2 text-right">471 240 CZK</td><td class="border p-2 text-right font-semibold">±0 CZK</td></tr><tr><td class="border p-2">1&nbsp;850&nbsp;000 CZK</td><td class="border p-2 text-right">1 381 765 CZK</td><td class="border p-2 text-right">1 388 740 CZK</td><td class="border p-2 text-right font-semibold">+6 975 CZK</td></tr><tr><td class="border p-2">3&nbsp;000&nbsp;000 CZK</td><td class="border p-2 text-right">2 179 985 CZK</td><td class="border p-2 text-right">2 178 562 CZK</td><td class="border p-2 text-right font-semibold">−1 423 CZK</td></tr></tbody></table></div>
                     <p>À 600&nbsp;000&nbsp;CZK, proche du salaire moyen, rien ne change : impôt et cotisations sont identiques au centime. À 1&nbsp;850&nbsp;000&nbsp;CZK, le salarié dépassait le seuil de 23&nbsp;% en 2026 mais reste sous le nouveau seuil en 2027 : il gagne 6&nbsp;975&nbsp;CZK. À 3&nbsp;000&nbsp;000&nbsp;CZK, le plafond social relevé coûte plus que ce que rapporte le seuil d'impôt : le net baisse de 1&nbsp;423&nbsp;CZK sur l'année.</p>
                 </div>
             </section>
@@ -419,38 +419,38 @@
                 <div class="space-y-6">
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">À partir de quel revenu paie-t-on 23 % en 2027 ?</h3>
+                        <h3 class="font-semibold text-slate-800">À partir de quel revenu paie-t-on 23 % en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Au-delà de 1 859 868 CZK de revenu annuel, soit 154 989 CZK par mois. C'est 36 fois le salaire moyen de référence 2027 de 51 663 CZK.</p>
+                    <p class="text-slate-600 mt-3">Au-delà de 1 859 868 CZK de revenu annuel, soit 154 989 CZK par mois. C'est 36 fois le salaire moyen de référence 2027 de 51 663 CZK.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">Mon salaire net change-t-il en 2027 si je gagne le salaire moyen ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non. Avec un revenu sous 1 762 812 CZK par an, l'impôt et les cotisations 2027 sont calculés exactement comme en 2026 : mêmes taux et même crédit de base.</p>
+                    <p class="text-slate-600 mt-3">Non. Avec un revenu sous 1 762 812 CZK par an, l'impôt et les cotisations 2027 sont calculés exactement comme en 2026 : mêmes taux et même crédit de base.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">Pourquoi un très haut salaire perd-il un peu en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Parce que le plafond de la cotisation sociale de 7,1 % monte à 2 479 824 CZK. Au-dessus, le salarié cotise sur 129 408 CZK de plus, soit 9 188 CZK, alors que le gain d'impôt dû au nouveau seuil plafonne à environ 7 765 CZK.</p>
+                    <p class="text-slate-600 mt-3">Parce que le plafond de la cotisation sociale de 7,1 % monte à 2 479 824 CZK. Au-dessus, le salarié cotise sur 129 408 CZK de plus, soit 9 188 CZK, alors que le gain d'impôt dû au nouveau seuil plafonne à environ 7 765 CZK.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Le crédit de base de 30 840 CZK est-il revalorisé en 2027 ?</h3>
+                        <h3 class="font-semibold text-slate-800">Le crédit de base de 30 840 CZK est-il revalorisé en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non, la sleva na poplatníka reste à 30 840 CZK par an, soit 2 570 CZK par mois, comme en 2026.</p>
+                    <p class="text-slate-600 mt-3">Non, la sleva na poplatníka reste à 30 840 CZK par an, soit 2 570 CZK par mois, comme en 2026.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Quand le plafond social de 2 479 824 CZK s'applique-t-il ?</h3>
+                        <h3 class="font-semibold text-slate-800">Quand le plafond social de 2 479 824 CZK s'applique-t-il ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">À l'ensemble des salaires versés en 2027. Le plafond est annuel et vaut par salarié : au-delà, la cotisation sociale de 7,1 % n'est plus due, l'assurance santé de 4,5 % reste due sans plafond.</p>
+                    <p class="text-slate-600 mt-3">À l'ensemble des salaires versés en 2027. Le plafond est annuel et vaut par salarié : au-delà, la cotisation sociale de 7,1 % n'est plus due, l'assurance santé de 4,5 % reste due sans plafond.</p>
                 </details>
                 </div>
             </section>
@@ -538,6 +538,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Tchéquie : paramètres 2026 (page /fr/tchequie/simulateur-impot/) et 2027 (sources officielles citées dans la page)
         const CUR_PRE = "", CUR_SUF = " CZK", SLIDER_MAX = 5000000;
@@ -550,8 +551,9 @@
             return { tax: tax, social: soc, net: g - tax - soc };
         }
 
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
         function brk(x, lims, rates) {
             let t = 0, prev = 0;
             for (let i = 0; i < rates.length; i++) {

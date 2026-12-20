@@ -348,11 +348,11 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 mb-6">
                 <h2 class="text-lg font-semibold text-slate-900 mb-4">Simulateur États-Unis 2027, comparé à 2026</h2>
                 <div class="mb-6">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label for="income-monthly" class="block text-sm font-medium text-slate-700 mb-2">Brut mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="6 250"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="6 250"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">$</span>
                             </div>
@@ -360,7 +360,7 @@
                         <div>
                             <label for="income-annual" class="block text-sm font-medium text-slate-700 mb-2">Brut annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="75 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="75 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">$</span>
                             </div>
@@ -388,7 +388,7 @@
                         <p class="text-xs text-slate-600 mt-1">Par mois : <span id="deltam" class="font-medium">0</span></p>
                     </div>
                 </div>
-                <div class="overflow-x-auto"><table class="res-tbl w-full text-xs sm:text-sm">
+                <div class="overflow-x-auto" role="region" tabindex="0" data-depend aria-label="Simulateur États-Unis 2027, comparé à 2026"><table class="res-tbl w-full text-xs sm:text-sm">
                     <thead><tr class="text-slate-600 text-xs"><th class="text-left font-medium"></th><th class="text-right font-medium">2026</th><th class="text-right font-medium">2027</th><th class="text-right font-medium">Gain</th></tr></thead>
                     <tbody>
                         <tr><td class="text-slate-600">Impôt fédéral</td><td class="text-right" id="tax26">0</td><td class="text-right" id="tax27">0</td><td class="text-right font-medium" id="taxd">0</td></tr>
@@ -403,7 +403,7 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Ce qui change entre 2026 et 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Déduction standard (single)</td><td class="border p-2 text-right">16&nbsp;100&nbsp;$</td><td class="border p-2 text-right font-semibold">16&nbsp;600&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 10 %</td><td class="border p-2 text-right">12&nbsp;400&nbsp;$</td><td class="border p-2 text-right font-semibold">12&nbsp;800&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 12 %</td><td class="border p-2 text-right">50&nbsp;400&nbsp;$</td><td class="border p-2 text-right font-semibold">52&nbsp;025&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 22 %</td><td class="border p-2 text-right">105&nbsp;700&nbsp;$</td><td class="border p-2 text-right font-semibold">109&nbsp;125&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 24 %</td><td class="border p-2 text-right">201&nbsp;775&nbsp;$</td><td class="border p-2 text-right font-semibold">208&nbsp;325&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 32 %</td><td class="border p-2 text-right">256&nbsp;225&nbsp;$</td><td class="border p-2 text-right font-semibold">264&nbsp;550&nbsp;$</td></tr><tr><td class="border p-2">Début de la tranche à 37 %</td><td class="border p-2 text-right">640&nbsp;600&nbsp;$</td><td class="border p-2 text-right font-semibold">661&nbsp;375&nbsp;$</td></tr><tr><td class="border p-2">Plafond Social Security (6,2 %)</td><td class="border p-2 text-right">184&nbsp;500&nbsp;$</td><td class="border p-2 text-right font-semibold">192&nbsp;300&nbsp;$</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" target="_blank" rel="noopener" class="text-brand-700 underline">IRS, IR-2026-133 et Revenue Procedure 2026-35</a>, publié le 5&nbsp;novembre 2026</li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener" class="text-brand-700 underline">Social Security Administration, contribution and benefit base</a>, valeur 2027</li></ul>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Ce qui change entre 2026 et 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Déduction standard (single)</td><td class="border p-2 text-right">16&nbsp;100&nbsp;$</td><td class="border p-2 text-right font-semibold">16&nbsp;600&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 10 %</td><td class="border p-2 text-right">12&nbsp;400&nbsp;$</td><td class="border p-2 text-right font-semibold">12&nbsp;800&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 12 %</td><td class="border p-2 text-right">50&nbsp;400&nbsp;$</td><td class="border p-2 text-right font-semibold">52&nbsp;025&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 22 %</td><td class="border p-2 text-right">105&nbsp;700&nbsp;$</td><td class="border p-2 text-right font-semibold">109&nbsp;125&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 24 %</td><td class="border p-2 text-right">201&nbsp;775&nbsp;$</td><td class="border p-2 text-right font-semibold">208&nbsp;325&nbsp;$</td></tr><tr><td class="border p-2">Fin de la tranche à 32 %</td><td class="border p-2 text-right">256&nbsp;225&nbsp;$</td><td class="border p-2 text-right font-semibold">264&nbsp;550&nbsp;$</td></tr><tr><td class="border p-2">Début de la tranche à 37 %</td><td class="border p-2 text-right">640&nbsp;600&nbsp;$</td><td class="border p-2 text-right font-semibold">661&nbsp;375&nbsp;$</td></tr><tr><td class="border p-2">Plafond Social Security (6,2 %)</td><td class="border p-2 text-right">184&nbsp;500&nbsp;$</td><td class="border p-2 text-right font-semibold">192&nbsp;300&nbsp;$</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" target="_blank" rel="noopener" class="text-brand-700 underline">IRS, IR-2026-133 et Revenue Procedure 2026-35</a>, publié le 5&nbsp;novembre 2026</li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener" class="text-brand-700 underline">Social Security Administration, contribution and benefit base</a>, valeur 2027</li></ul>
                     <p>Pour un couple marié déclarant ensemble, la déduction standard 2027 est de 33&nbsp;200&nbsp;$. Les taux Medicare (1,45&nbsp;%, plus 0,9&nbsp;% au-delà de 200&nbsp;000&nbsp;$ pour une personne seule) ne sont pas indexés et restent identiques. Le plafond Social Security augmente de 7&nbsp;800&nbsp;$ : un salarié qui l'atteint paie 483,60&nbsp;$ de cotisation en plus, pour un maximum de 11&nbsp;922,60&nbsp;$ en 2027.</p>
                 </div>
             </section>
@@ -412,7 +412,7 @@
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Trois salaires calculés au barème 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
                     <p>Célibataire sans enfant, déduction standard, impôt fédéral et FICA seulement.</p>
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">50&nbsp;000 $</td><td class="border p-2 text-right">$42 355</td><td class="border p-2 text-right">$42 423</td><td class="border p-2 text-right font-semibold">+$68</td></tr><tr><td class="border p-2">120&nbsp;000 $</td><td class="border p-2 text-right">$93 250</td><td class="border p-2 text-right">$93 531</td><td class="border p-2 text-right font-semibold">+$281</td></tr><tr><td class="border p-2">250&nbsp;000 $</td><td class="border p-2 text-right">$183 182</td><td class="border p-2 text-right">$183 621</td><td class="border p-2 text-right font-semibold">+$439</td></tr></tbody></table></div>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Trois salaires calculés au barème 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">50&nbsp;000 $</td><td class="border p-2 text-right">$42 355</td><td class="border p-2 text-right">$42 423</td><td class="border p-2 text-right font-semibold">+$68</td></tr><tr><td class="border p-2">120&nbsp;000 $</td><td class="border p-2 text-right">$93 250</td><td class="border p-2 text-right">$93 531</td><td class="border p-2 text-right font-semibold">+$281</td></tr><tr><td class="border p-2">250&nbsp;000 $</td><td class="border p-2 text-right">$183 182</td><td class="border p-2 text-right">$183 621</td><td class="border p-2 text-right font-semibold">+$439</td></tr></tbody></table></div>
                     <p>À 50&nbsp;000&nbsp;$, la déduction standard plus élevée et la tranche à 10&nbsp;% élargie font économiser 68&nbsp;$. À 120&nbsp;000&nbsp;$, l'élargissement de la tranche à 22&nbsp;% rapporte 281&nbsp;$. Entre 190&nbsp;000 et 220&nbsp;000&nbsp;$ environ, la hausse du plafond Social Security dépasse la baisse d'impôt et le net recule (−125&nbsp;$ à 200&nbsp;000&nbsp;$). À 250&nbsp;000&nbsp;$, le gain fédéral reprend le dessus : +439&nbsp;$.</p>
                 </div>
             </section>
@@ -435,7 +435,7 @@
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">À partir de quel revenu paie-t-on 22 % en 2027 ?</h3>
+                        <h3 class="font-semibold text-slate-800">À partir de quel revenu paie-t-on 22 % en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
                     <p class="text-slate-600 mt-3">Pour une personne seule, au-delà de 52 025 $ de revenu imposable, c'est-à-dire après déduction standard : environ 68 625 $ de salaire brut.</p>
@@ -445,7 +445,7 @@
                         <h3 class="font-semibold text-slate-800">Le plafond de la Social Security augmente-t-il en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Oui, il passe de 184 500 $ à 192 300 $. La cotisation salariale de 6,2 % peut donc atteindre 11 922,60 $, soit 483,60 $ de plus qu'en 2026.</p>
+                    <p class="text-slate-600 mt-3">Oui, il passe de 184 500 $ à 192 300 $. La cotisation salariale de 6,2 % peut donc atteindre 11 922,60 $, soit 483,60 $ de plus qu'en 2026.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -459,7 +459,7 @@
                         <h3 class="font-semibold text-slate-800">Les taux fédéraux changent-ils en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non, les sept taux de 10, 12, 22, 24, 32, 35 et 37 % restent en place ; seules les limites des tranches sont relevées pour tenir compte de l'inflation.</p>
+                    <p class="text-slate-600 mt-3">Non, les sept taux de 10, 12, 22, 24, 32, 35 et 37 % restent en place ; seules les limites des tranches sont relevées pour tenir compte de l'inflation.</p>
                 </details>
                 </div>
             </section>
@@ -547,6 +547,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // États-Unis : paramètres 2026 (page /fr/usa/simulateur-impot/) et 2027 (sources officielles citées dans la page)
         const CUR_PRE = "$", CUR_SUF = "", SLIDER_MAX = 500000;
@@ -559,8 +560,9 @@
             return { tax: tax, social: soc, net: g - tax - soc };
         }
 
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
         function brk(x, lims, rates) {
             let t = 0, prev = 0;
             for (let i = 0; i < rates.length; i++) {

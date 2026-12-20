@@ -469,12 +469,12 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <!-- Income Inputs -->
                             <div class="mb-8">
-                        <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <!-- Monthly Input -->
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Revenu Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="3 750"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="3 750"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">€</span>
                             </div>
@@ -483,7 +483,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Revenu Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="45 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="45 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">€</span>
                             </div>
@@ -492,7 +492,7 @@
                         <input type="range" id="income-slider" min="0" max="225000" step="1000" value="45000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Revenu Annuel">
-                        <p class="text-xs text-slate-600 mt-2 text-right"><span id="conv-gross-eur">~0 EUR</span> | <span id="conv-gross-usd">~$0</span></p>
+                        <p class="text-xs text-slate-600 mt-2 text-right" data-depend><span id="conv-gross-eur">~0 EUR</span> | <span id="conv-gross-usd">~$0</span></p>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -535,9 +535,9 @@
                             </div>
 
                             <!-- Chart Card - Répartition -->
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Répartition de votre revenu</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <!-- Donut Chart CSS -->
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#047857 0% 75%, #1f6a80 75% 85%, #f59e0b 85% 100%);"></div>
@@ -574,7 +574,7 @@
                 </div>
 
                 <!-- Total Bar -->
-                <div class="bg-slate-50 rounded-xl p-4">
+                <div class="bg-slate-50 rounded-xl p-4" data-depend>
                         <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Charge Fiscale Totale</span>
                         <span class="text-lg font-bold text-slate-900" id="total-tax">€0</span>
@@ -712,7 +712,7 @@
                     <p>Le Luxembourg offre un régime fiscal attractif avec des taux modérés, de nombreuses déductions, et une fiscalité avantageuse pour les couples et familles. C'est aussi le 1er employeur de frontaliers en Europe (~200 000 frontaliers).</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Barèmes d'Imposition 2026</h3>
-                    <div class="overflow-x-auto"><table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Barèmes d'Imposition 2026"><table class="w-full text-xs border-collapse">
                         <thead>
                             <tr class="bg-slate-100">
                                 <th class="border border-slate-200 px-3 py-2 text-left">Revenu Imposable</th>
@@ -722,12 +722,12 @@
                         </thead>
                         <tbody>
                             <tr><td class="border border-slate-200 px-3 py-1.5">0 - 13 230 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">0%</td><td class="border border-slate-200 px-3 py-1.5 text-center">0 €</td></tr>
-                            <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">13 230 - 24 255 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">8 à 12% (paliers de 2 205 €)</td><td class="border border-slate-200 px-3 py-1.5 text-center">1 103 €</td></tr>
-                            <tr><td class="border border-slate-200 px-3 py-1.5">24 255 - 54 090 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">14 à 38% (paliers de 2 295 €)</td><td class="border border-slate-200 px-3 py-1.5 text-center">8 860 €</td></tr>
-                            <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">54 090 - 117 450 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">39%</td><td class="border border-slate-200 px-3 py-1.5 text-center">33 570 €</td></tr>
-                            <tr><td class="border border-slate-200 px-3 py-1.5">117 450 - 176 160 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">40%</td><td class="border border-slate-200 px-3 py-1.5 text-center">57 054 €</td></tr>
-                            <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">176 160 - 234 870 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">41%</td><td class="border border-slate-200 px-3 py-1.5 text-center">81 125 €</td></tr>
-                            <tr><td class="border border-slate-200 px-3 py-1.5">Au-dessus de 234 870 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-rose-700">42%</td><td class="border border-slate-200 px-3 py-1.5 text-center">-</td></tr>
+                            <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">13 230 - 24 255 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">8 à 12% (paliers de 2 205 €)</td><td class="border border-slate-200 px-3 py-1.5 text-center">1 103 €</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">24 255 - 54 090 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">14 à 38% (paliers de 2 295 €)</td><td class="border border-slate-200 px-3 py-1.5 text-center">8 860 €</td></tr>
+                            <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">54 090 - 117 450 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">39%</td><td class="border border-slate-200 px-3 py-1.5 text-center">33 570 €</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">117 450 - 176 160 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">40%</td><td class="border border-slate-200 px-3 py-1.5 text-center">57 054 €</td></tr>
+                            <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">176 160 - 234 870 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">41%</td><td class="border border-slate-200 px-3 py-1.5 text-center">81 125 €</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">Au-dessus de 234 870 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-rose-700">42%</td><td class="border border-slate-200 px-3 py-1.5 text-center">-</td></tr>
                         </tbody>
                     </table></div>
                     <p class="text-xs text-slate-600 mt-2">+ Contribution au fonds pour l'emploi : 7-9% de l'impôt</p>
@@ -772,7 +772,7 @@
                                 </ul>
                             </div>
                         </div>
-                        <p class="text-xs text-amber-700 mt-3">Plafond cotisations 2026 : 164 590 € / an (5 x SSM : 13 518,68 €/mois jusqu'en mai, 13 856,63 € depuis juin)</p>
+                        <p class="text-xs text-amber-700 mt-3">Plafond cotisations 2026 : 164 590 € / an (5 x SSM : 13 518,68 €/mois jusqu'en mai, 13 856,63 € depuis juin)</p>
                     </div>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Déductions et Abattements</h3>
@@ -815,7 +815,7 @@
                     </div>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Luxembourg vs France</h3>
-                    <div class="overflow-x-auto"><table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Luxembourg vs France"><table class="w-full text-xs border-collapse">
                         <thead>
                             <tr class="bg-slate-100">
                                 <th class="border border-slate-200 px-3 py-2 text-left">Critère</th>
@@ -826,9 +826,9 @@
                         <tbody>
                             <tr><td class="border border-slate-200 px-3 py-1.5">Taux marginal max</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium">42%</td><td class="border border-slate-200 px-3 py-1.5 text-center">45%</td></tr>
                             <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">Cotisations employé</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">~12,95%</td><td class="border border-slate-200 px-3 py-1.5 text-center text-rose-700">~22%</td></tr>
-                            <tr><td class="border border-slate-200 px-3 py-1.5">Salaire minimum</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">2 771 €/mois</td><td class="border border-slate-200 px-3 py-1.5 text-center">1 897 €/mois</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">Salaire minimum</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">2 771 €/mois</td><td class="border border-slate-200 px-3 py-1.5 text-center">1 897 €/mois</td></tr>
                             <tr class="bg-slate-50"><td class="border border-slate-200 px-3 py-1.5">Plus-values mobilieres</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">Exonérées >6 mois</td><td class="border border-slate-200 px-3 py-1.5 text-center text-rose-700">30% flat</td></tr>
-                            <tr><td class="border border-slate-200 px-3 py-1.5">Net sur 70 000 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">~48 953 €</td><td class="border border-slate-200 px-3 py-1.5 text-center">~47 000 €</td></tr>
+                            <tr><td class="border border-slate-200 px-3 py-1.5">Net sur 70 000 €</td><td class="border border-slate-200 px-3 py-1.5 text-center font-medium text-emerald-700">~48 953 €</td><td class="border border-slate-200 px-3 py-1.5 text-center">~47 000 €</td></tr>
                         </tbody>
                     </table></div>
 
@@ -872,7 +872,7 @@
                     <p>La <strong>convention fiscale franco-luxembourgeoise</strong> du 1er avril 1958, révisée en 2018, est l'une des plus utilisees d'Europe en raison des <strong>120 000 frontaliers français</strong> travaillant quotidiennement au Luxembourg. Le principe fondamental est que les <strong>salaires sont imposés au Luxembourg</strong>, lieu d'exercice de l'activité. La France exonéré ces revenus d'impôt français mais les prend en compte pour déterminer le <strong>taux effectif d'imposition</strong> (méthode de l'exemption avec progressivite) applicable aux autres revenus français. Les frontaliers bénéficient de la <strong>classe d'imposition 2</strong> s'ils sont maries et que plus de 90% des revenus du ménage proviennent du Luxembourg (assimilation a un résident). La <strong>déclaration fiscale luxembourgeoise</strong> (Modèle 100) doit être deposee avant le 31 mars auprès de l'Administration des Contributions Directes (ACD). Les frontaliers doivent également remplir leur <strong>déclaration française (formulaire 2047)</strong> pour déclarer leurs revenus luxembourgeois dans le cadre de la méthode d'exemption. Le seuil de télétravail de <strong>34 jours par an</strong> est un point critique : au-dela, les jours travailles en France sont imposables en France et non au Luxembourg, ce qui complique considérablement la situation fiscale des tele-travailleurs.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Conseils pratiques pour les expatriés et frontaliers français au Luxembourg</h3>
-                    <p>Le Luxembourg attire les Français par ses <strong>salaires nettement supérieurs</strong> a ceux pratiques en France : le salaire minimum social qualifie atteint environ 3 326 EUR brut par mois, et les salaires dans la finance, le droit et l'IT dépassent fréquemment 80 000 a 120 000 EUR annuels. Pour les résidents, l'inscription auprès de l'<strong>Administration des Contributions Directes</strong> est automatique lors de l'embauche, et une <strong>carte d'impôt</strong> (Steierkart) est attribuee avec la classe d'imposition correspondante. Les frontaliers doivent obtenir une <strong>fiche de retenue additionnelle</strong> pour bénéficier des déductions fiscales. Il est recommande d'utiliser les <strong>déductions pour épargne-previeillesse</strong> (article 111bis) à hauteur de 3 200 EUR par an et les <strong>dépenses speciales</strong> pour optimiser sa charge fiscale. Le choix entre résider au Luxembourg ou rester frontalier dépend de nombreux facteurs : le <strong>cout du logement</strong> au Luxembourg est parmi les plus élevés d'Europe (1 200 000 EUR en moyenne pour un appartement), mais les déductions d'intérêts hypothécaires sont genereuses. Les frontaliers bénéficient d'un cout de la vie plus bas en Lorraine ou en Wallonie, mais les temps de trajet (souvent 1h a 1h30) et les embouteillages restent un inconvenient majeur.</p>
+                    <p>Le Luxembourg attire les Français par ses <strong>salaires nettement supérieurs</strong> a ceux pratiques en France : le salaire minimum social qualifie atteint environ 3 326 EUR brut par mois, et les salaires dans la finance, le droit et l'IT dépassent fréquemment 80 000 a 120 000 EUR annuels. Pour les résidents, l'inscription auprès de l'<strong>Administration des Contributions Directes</strong> est automatique lors de l'embauche, et une <strong>carte d'impôt</strong> (Steierkart) est attribuee avec la classe d'imposition correspondante. Les frontaliers doivent obtenir une <strong>fiche de retenue additionnelle</strong> pour bénéficier des déductions fiscales. Il est recommande d'utiliser les <strong>déductions pour épargne-previeillesse</strong> (article 111bis) à hauteur de 3 200 EUR par an et les <strong>dépenses speciales</strong> pour optimiser sa charge fiscale. Le choix entre résider au Luxembourg ou rester frontalier dépend de nombreux facteurs : le <strong>cout du logement</strong> au Luxembourg est parmi les plus élevés d'Europe (1 200 000 EUR en moyenne pour un appartement), mais les déductions d'intérêts hypothécaires sont genereuses. Les frontaliers bénéficient d'un cout de la vie plus bas en Lorraine ou en Wallonie, mais les temps de trajet (souvent 1h a 1h30) et les embouteillages restent un inconvenient majeur.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Particularites du système fiscal luxembourgeois</h3>
                     <p>Le système fiscal luxembourgeois se distingue par plusieurs spécificités remarquables. Le <strong>barème d'imposition</strong> est indexe automatiquement sur l'inflation via un mécanisme appele <strong>tranche indiciaire</strong>, ce qui évite le phenomene de bracket creep (glissement vers des tranches supérieures du seul fait de l'inflation). La <strong>contribution au fonds pour l'emploi</strong> (7% ou 9% de l'impôt selon le montant) s'ajoute à l'impôt de base et finance les politiques de l'emploi. Les couples maries en classe 2 bénéficient du <strong>splitting integral</strong>, divisant par deux le revenu imposable du ménage, ce qui est particulièrement avantageux lorsqu'un des conjoints gagne nettement plus que l'autre. Le Luxembourg n'a <strong>pas de taxe d'habitation</strong> ni de taxe fonciere au sens français, bien qu'un impôt foncier communal (Grundsteuer) existe, son montant est negligeable.</p>
@@ -926,7 +926,7 @@
                         <h3 class="font-semibold text-slate-800">Combien un salarié cotise-t-il au Luxembourg ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La part salariale atteint environ 12,95 % du brut : 3,05 % d'assurance maladie, 8,5 % d'assurance pension depuis 2026 et 1,4&nbsp;% d'assurance dépendance. Les cotisations s'arrêtent à un plafond de 164 590 EUR par an en 2026, soit cinq fois le salaire social minimum (13 518,68 EUR par mois jusqu'en mai, 13 856,63 EUR depuis le 1er juin). C'est près de deux fois moins qu'en France, où la part salariale avoisine 22&nbsp;%.</p>
+                    <p class="text-slate-600 mt-3">La part salariale atteint environ 12,95 % du brut : 3,05 % d'assurance maladie, 8,5 % d'assurance pension depuis 2026 et 1,4&nbsp;% d'assurance dépendance. Les cotisations s'arrêtent à un plafond de 164 590 EUR par an en 2026, soit cinq fois le salaire social minimum (13 518,68 EUR par mois jusqu'en mai, 13 856,63 EUR depuis le 1er juin). C'est près de deux fois moins qu'en France, où la part salariale avoisine 22&nbsp;%.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -944,10 +944,10 @@
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Quel est le net d&#x27;un salaire de 70 000 EUR au Luxembourg ?</h3>
+                        <h3 class="font-semibold text-slate-800">Quel est le net d&#x27;un salaire de 70 000 EUR au Luxembourg ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Pour un célibataire en classe 1, l'impôt s'élève à environ 12 100 EUR après crédits d'impôt, soit un taux effectif proche de 17,3 %, et les cotisations sociales à près de 8 950 EUR. Il reste donc environ 48 953 EUR nets par an, soit 4 079 EUR par mois, pour un taux de prélèvement global d'environ 30,1 %.</p>
+                    <p class="text-slate-600 mt-3">Pour un célibataire en classe 1, l'impôt s'élève à environ 12 100 EUR après crédits d'impôt, soit un taux effectif proche de 17,3 %, et les cotisations sociales à près de 8 950 EUR. Il reste donc environ 48 953 EUR nets par an, soit 4 079 EUR par mois, pour un taux de prélèvement global d'environ 30,1 %.</p>
                 </details>
                 </div>
             </section>
@@ -1034,6 +1034,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Tarif de base (classe 1), annee d'imposition 2026
         const BRACKETS = [
@@ -1189,8 +1190,9 @@ function calculateBracketTax(income, brackets) {
 
         // Dual input synchronization
         
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
 
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value) || 0;

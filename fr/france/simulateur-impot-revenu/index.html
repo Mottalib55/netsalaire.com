@@ -291,6 +291,11 @@
             color: #475569;
             pointer-events: none;
         }
+        @media (max-width: 359px) {
+            .inc-row, .inc-head { grid-template-columns: 2.5rem 1fr 1fr; }
+            .inc-row .inc-v input { padding-left: 6px; padding-right: 22px; }
+            .inc-row .inc-v .inc-u { right: 7px; }
+        }
         .inc-row-net {
             background: rgba(99,102,241,0.06);
             border-radius: 14px;
@@ -726,22 +731,22 @@
                             <div class="inc-row">
                                 <span class="inc-lbl">Brut</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-brut-monthly" value="4 215" aria-label="Brut mensuel">
+                                    <input type="text" inputmode="decimal" id="income1-brut-monthly" value="4 215" aria-label="Brut mensuel">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-brut-annual" value="50 582" aria-label="Brut annuel">
+                                    <input type="text" inputmode="decimal" id="income1-brut-annual" value="50 582" aria-label="Brut annuel">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
                             <div class="inc-row inc-row-net">
                                 <span class="inc-lbl">Net</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-monthly" value="3 333" aria-label="Net mensuel">
+                                    <input type="text" inputmode="decimal" id="income1-monthly" value="3 333" aria-label="Net mensuel">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income1-input" value="40 000" aria-label="Net annuel">
+                                    <input type="text" inputmode="decimal" id="income1-input" value="40 000" aria-label="Net annuel">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
@@ -786,22 +791,22 @@
                             <div class="inc-row">
                                 <span class="inc-lbl">Brut</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-brut-monthly" value="0" aria-label="Brut mensuel (conjoint)">
+                                    <input type="text" inputmode="decimal" id="income2-brut-monthly" value="0" aria-label="Brut mensuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-brut-annual" value="0" aria-label="Brut annuel (conjoint)">
+                                    <input type="text" inputmode="decimal" id="income2-brut-annual" value="0" aria-label="Brut annuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
                             <div class="inc-row inc-row-net">
                                 <span class="inc-lbl">Net</span>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-monthly" value="0" aria-label="Net mensuel (conjoint)">
+                                    <input type="text" inputmode="decimal" id="income2-monthly" value="0" aria-label="Net mensuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                                 <div class="inc-v">
-                                    <input type="text" inputmode="numeric" id="income2-input" value="0" aria-label="Net annuel (conjoint)">
+                                    <input type="text" inputmode="decimal" id="income2-input" value="0" aria-label="Net annuel (conjoint)">
                                     <span class="inc-u">€</span>
                                 </div>
                             </div>
@@ -829,7 +834,7 @@
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-2" for="income-foncier">Revenus fonciers nets</label>
                                 <div class="relative">
-                                    <input type="number" id="income-foncier" value="0" min="0" class="block w-full rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm transition-all">
+                                    <input type="text" inputmode="decimal" id="income-foncier" value="0" min="0" class="block w-full rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
@@ -846,7 +851,7 @@
                             </div>
                             <div>
                                 <h2 class="text-lg font-semibold text-slate-900">Frais de garde (Crèche)</h2>
-                                <p class="text-xs text-slate-600">Crédit d'impôt de 50% (max 1 750 EUR/enfant)</p>
+                                <p class="text-xs text-slate-600">Crédit d'impôt de 50% (max 1 750 EUR/enfant)</p>
                             </div>
                         </div>
                         <span class="inline-flex items-center rounded-full bg-pink-100 px-2.5 py-1 text-xs font-medium text-pink-700">
@@ -893,35 +898,35 @@
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="creche-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-pink-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="creche-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-pink-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="creche-slider" min="0" max="20000" step="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Frais de garde annuels (total)">
                             <div class="flex justify-between mt-1">
-                                <span class="text-xs text-slate-600">0 EUR</span>
-                                <span class="text-xs text-slate-600">20 000 EUR</span>
+                                <span class="text-xs text-slate-600">0 EUR</span>
+                                <span class="text-xs text-slate-600">20 000 EUR</span>
                             </div>
                         </div>
 
                         <div class="text-xs text-slate-600 bg-slate-50 rounded-lg p-3">
-                            <p><strong>Info :</strong> Le crédit d'impôt est de 50% des frais engagés, plafonné à 3 500 EUR par enfant de moins de 6 ans (soit 1 750 EUR de crédit max par enfant).</p>
+                            <p><strong>Info :</strong> Le crédit d'impôt est de 50% des frais engagés, plafonné à 3 500 EUR par enfant de moins de 6 ans (soit 1 750 EUR de crédit max par enfant).</p>
                         </div>
 
                         <!-- Crèche Summary -->
                         <div class="rounded-xl bg-white border border-pink-200 p-4">
                             <div class="flex justify-between items-center">
                                 <span class="text-sm text-slate-600">Frais déclarés</span>
-                                <span class="text-sm font-bold text-slate-900" id="creche-total-display">0 EUR</span>
+                                <span class="text-sm font-bold text-slate-900" id="creche-total-display">0 EUR</span>
                             </div>
                             <div class="flex justify-between items-center mt-2">
                                 <span class="text-sm text-slate-600">Plafond applicable (<span id="creche-children-count">0</span> enfant(s))</span>
-                                <span class="text-sm font-medium text-slate-600" id="creche-plafond-display">0 EUR</span>
+                                <span class="text-sm font-medium text-slate-600" id="creche-plafond-display">0 EUR</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
                                 <span class="text-sm text-slate-600">Crédit d'impôt (50%)</span>
-                                <span class="text-sm font-bold text-pink-700" id="creche-credit-display">0 EUR</span>
+                                <span class="text-sm font-bold text-pink-700" id="creche-credit-display">0 EUR</span>
                             </div>
                         </div>
                     </div>
@@ -959,15 +964,15 @@
                             <div class="flex justify-between items-center mb-2">
                                 <label class="text-sm font-medium text-slate-700" for="per-amount">Montant versé sur le PER</label>
                                 <div class="relative">
-                                    <input type="number" id="per-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="per-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="per-slider" min="0" max="30000" step="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Montant versé sur le PER">
                             <div class="flex justify-between mt-1">
-                                <span class="text-xs text-slate-600">0 EUR</span>
-                                <span class="text-xs text-slate-600">30 000 EUR</span>
+                                <span class="text-xs text-slate-600">0 EUR</span>
+                                <span class="text-xs text-slate-600">30 000 EUR</span>
                             </div>
                         </div>
 
@@ -985,7 +990,7 @@
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="per-plafond" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="per-plafond" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
@@ -995,11 +1000,11 @@
                         <div class="rounded-xl bg-white border border-emerald-200 p-4">
                             <div class="flex justify-between items-center">
                                 <span class="text-sm text-slate-600">Déduction retenue</span>
-                                <span class="text-sm font-bold text-emerald-700" id="per-deduction-display">0 EUR</span>
+                                <span class="text-sm font-bold text-emerald-700" id="per-deduction-display">0 EUR</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
                                 <span class="text-sm text-slate-600">Revenu imposable après PER</span>
-                                <span class="text-sm font-bold text-slate-900" id="income-after-per-display">0 EUR</span>
+                                <span class="text-sm font-bold text-slate-900" id="income-after-per-display">0 EUR</span>
                             </div>
                         </div>
 
@@ -1072,7 +1077,7 @@
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="dons-66" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="dons-66" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
@@ -1090,24 +1095,24 @@
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="dons-75" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="dons-75" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="dons-75-slider" min="0" max="2000" step="50" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Dons aide aux personnes (75%)">
-                            <p class="text-xs text-slate-600 mt-1">75% jusqu'à 2 000 EUR, puis 66% au-delà</p>
+                            <p class="text-xs text-slate-600 mt-1">75% jusqu'à 2 000 EUR, puis 66% au-delà</p>
                         </div>
 
                         <!-- Dons Summary -->
                         <div class="rounded-xl bg-white border border-brand-200 p-4">
                             <div class="flex justify-between items-center">
                                 <span class="text-sm text-slate-600">Total des dons</span>
-                                <span class="text-sm font-bold text-slate-900" id="dons-total-display">0 EUR</span>
+                                <span class="text-sm font-bold text-slate-900" id="dons-total-display">0 EUR</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
                                 <span class="text-sm text-slate-600">Réduction d'impôt</span>
-                                <span class="text-sm font-bold text-brand-700" id="dons-reduction-display">0 EUR</span>
+                                <span class="text-sm font-bold text-brand-700" id="dons-reduction-display">0 EUR</span>
                             </div>
                         </div>
                     </div>
@@ -1137,7 +1142,7 @@
                             </div>
 
                             <div class="flex items-end gap-2 mb-1">
-                                <span class="text-5xl font-bold tracking-tight" id="result-tax">0 EUR</span>
+                                <span class="text-5xl font-bold tracking-tight" id="result-tax">0 EUR</span>
                             </div>
                             <p class="text-sm text-slate-300 mb-4">Impôt sur le revenu estimé</p>
                             <p id="result-zero" class="hidden text-sm font-semibold text-amber-400 mb-4" role="status">Non imposable avec ces revenus : après application du barème et de la décote, l'impôt calculé est nul.</p>
@@ -1159,13 +1164,13 @@
                         </div>
 
                         <!-- Savings Cards -->
-                        <div class="space-y-3">
+                        <div class="space-y-3" data-depend>
                             <!-- PER Savings -->
                             <div id="per-savings-card" class="hidden rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-700 text-white p-5 shadow-lg animate-in">
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="text-sm text-emerald-100 mb-1">Économie grâce au PER</p>
-                                        <p class="text-3xl font-bold" id="result-per-savings">0 EUR</p>
+                                        <p class="text-3xl font-bold" id="result-per-savings">0 EUR</p>
                                     </div>
                                     <div class="h-14 w-14 rounded-full bg-white/20 flex items-center justify-center">
                                         <i data-lucide="piggy-bank" class="h-7 w-7"></i>
@@ -1181,14 +1186,14 @@
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="text-sm text-brand-50 mb-1">Réduction grâce aux dons</p>
-                                        <p class="text-3xl font-bold" id="result-dons-savings">0 EUR</p>
+                                        <p class="text-3xl font-bold" id="result-dons-savings">0 EUR</p>
                                     </div>
                                     <div class="h-14 w-14 rounded-full bg-white/20 flex items-center justify-center">
                                         <i data-lucide="heart" class="h-7 w-7"></i>
                                     </div>
                                 </div>
                                 <p class="text-sm text-brand-50 mt-3">
-                                    Vos dons de <span id="dons-total-result">0 EUR</span> réduisent directement votre impôt.
+                                    Vos dons de <span id="dons-total-result">0 EUR</span> réduisent directement votre impôt.
                                 </p>
                             </div>
 
@@ -1197,7 +1202,7 @@
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="text-sm text-pink-100 mb-1">Crédit frais de garde</p>
-                                        <p class="text-3xl font-bold" id="result-creche-savings">0 EUR</p>
+                                        <p class="text-3xl font-bold" id="result-creche-savings">0 EUR</p>
                                     </div>
                                     <div class="h-14 w-14 rounded-full bg-white/20 flex items-center justify-center">
                                         <i data-lucide="baby" class="h-7 w-7"></i>
@@ -1210,7 +1215,7 @@
                         </div>
 
                         <!-- Net Result Card -->
-                        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-depend>
                             <h3 class="text-sm font-semibold text-slate-900 mb-4">Votre reste à vivre</h3>
 
                             <div class="flex items-center gap-6 mb-6">
@@ -1229,19 +1234,19 @@
                                             <span class="h-3 w-3 rounded-full bg-slate-200"></span>
                                             <span class="text-sm text-slate-600">Revenu net annuel</span>
                                         </div>
-                                        <span class="text-sm font-semibold text-slate-900" id="result-net-annual">0 EUR</span>
+                                        <span class="text-sm font-semibold text-slate-900" id="result-net-annual">0 EUR</span>
                                     </div>
                                     <div class="flex justify-between items-center">
                                         <div class="flex items-center gap-2">
                                             <span class="h-3 w-3 rounded-full bg-brand-500"></span>
                                             <span class="text-sm text-slate-600">Impôt</span>
                                         </div>
-                                        <span class="text-sm font-medium text-slate-600" id="result-tax-small">- 0 EUR</span>
+                                        <span class="text-sm font-medium text-slate-600" id="result-tax-small">- 0 EUR</span>
                                     </div>
                                     <div class="pt-2 border-t border-slate-100">
                                         <div class="flex justify-between items-baseline">
                                             <span class="text-sm font-medium text-slate-900">Mensuel net</span>
-                                            <span class="text-xl font-bold text-brand-700" id="result-monthly">0 EUR</span>
+                                            <span class="text-xl font-bold text-brand-700" id="result-monthly">0 EUR</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1259,27 +1264,27 @@
                                 <div class="mt-3 px-1 text-sm text-slate-600 space-y-2" id="calc-details">
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Revenu brut du foyer</span>
-                                        <span class="font-medium text-slate-900" id="detail-gross">0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-gross">0 EUR</span>
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Abattement 10%</span>
-                                        <span class="font-medium text-slate-900" id="detail-abattement">- 0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-abattement">- 0 EUR</span>
                                     </div>
                                     <div id="detail-per-row" class="hidden flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Déduction PER</span>
-                                        <span class="font-medium text-emerald-700" id="detail-per">- 0 EUR</span>
+                                        <span class="font-medium text-emerald-700" id="detail-per">- 0 EUR</span>
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Revenu imposable</span>
-                                        <span class="font-medium text-slate-900" id="detail-taxable">0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-taxable">0 EUR</span>
                                     </div>
                                     <div id="detail-dons-row" class="hidden flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Réduction dons</span>
-                                        <span class="font-medium text-brand-700" id="detail-dons">- 0 EUR</span>
+                                        <span class="font-medium text-brand-700" id="detail-dons">- 0 EUR</span>
                                     </div>
                                     <div id="detail-creche-row" class="hidden flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Crédit frais de garde</span>
-                                        <span class="font-medium text-pink-700" id="detail-creche">- 0 EUR</span>
+                                        <span class="font-medium text-pink-700" id="detail-creche">- 0 EUR</span>
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Nombre de parts</span>
@@ -1287,11 +1292,11 @@
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Quotient familial</span>
-                                        <span class="font-medium text-slate-900" id="detail-qf">0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-qf">0 EUR</span>
                                     </div>
                                     <div class="mt-3 p-3 bg-slate-50 rounded-lg overflow-x-auto">
                                         <p class="text-xs font-medium text-slate-700 mb-3">Tranches appliquées (par part) :</p>
-                                        <table class="w-full text-xs">
+                                        <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Tableau"><table class="w-full text-xs">
                                             <thead>
                                                 <tr class="text-left text-slate-600 border-b border-slate-200">
                                                     <th class="pb-2 font-medium">Tranche</th>
@@ -1301,14 +1306,14 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="detail-tranches" class="text-slate-600"></tbody>
-                                        </table>
+                                        </table></div>
                                     </div>
                                 </div>
                             </details>
                         </div>
 
                         <!-- Tips Card -->
-                        <div class="rounded-xl bg-gradient-to-br from-brand-50 to-white border border-brand-100 p-4">
+                        <div class="rounded-xl bg-gradient-to-br from-brand-50 to-white border border-brand-100 p-4" data-depend>
                             <div class="flex gap-3">
                                 <div class="text-brand-700 mt-0.5"><i data-lucide="lightbulb" class="h-5 w-5"></i></div>
                                 <div>
@@ -1347,11 +1352,11 @@
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Le barème progressif 2026</h3>
                         <p>L'impôt sur le revenu en France utilise un <strong>barème progressif par tranches</strong>. Cela signifie que seule la portion de revenu dépassant un seuil est imposée au taux supérieur :</p>
                         <ul class="list-disc pl-5 space-y-1 mt-2">
-                            <li><strong>0%</strong> : jusqu'à 11 600 EUR</li>
-                            <li><strong>11%</strong> : de 11 600 EUR à 29 579 EUR</li>
-                            <li><strong>30%</strong> : de 29 579 EUR à 84 577 EUR</li>
-                            <li><strong>41%</strong> : de 84 577 EUR à 181 917 EUR</li>
-                            <li><strong>45%</strong> : au-delà de 181 917 EUR</li>
+                            <li><strong>0%</strong> : jusqu'à 11 600 EUR</li>
+                            <li><strong>11%</strong> : de 11 600 EUR à 29 579 EUR</li>
+                            <li><strong>30%</strong> : de 29 579 EUR à 84 577 EUR</li>
+                            <li><strong>41%</strong> : de 84 577 EUR à 181 917 EUR</li>
+                            <li><strong>45%</strong> : au-delà de 181 917 EUR</li>
                         </ul>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Le quotient familial</h3>
@@ -1365,7 +1370,7 @@
                         </ul>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">L'abattement de 10%</h3>
-                        <p>Tous les salariés bénéficient automatiquement d'un <strong>abattement forfaitaire de 10%</strong> sur leur revenu imposable, représentant les frais professionnels. Il est plafonné à 14 555 EUR et ne peut être inférieur à 509 EUR. Cet abattement réduit directement la base imposable.</p>
+                        <p>Tous les salariés bénéficient automatiquement d'un <strong>abattement forfaitaire de 10%</strong> sur leur revenu imposable, représentant les frais professionnels. Il est plafonné à 14 555 EUR et ne peut être inférieur à 509 EUR. Cet abattement réduit directement la base imposable.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Optimisations légales courantes</h3>
                         <p>Plusieurs mécanismes permettent de réduire legalement son impôt :</p>
@@ -1391,15 +1396,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Revenu net imposable</span>
-                                <span class="font-medium">35 000 EUR</span>
+                                <span class="font-medium">35 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Abattement 10%</span>
-                                <span class="font-medium text-red-700">-3 500 EUR</span>
+                                <span class="font-medium text-red-700">-3 500 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Revenu imposable</span>
-                                <span class="font-medium">31 500 EUR</span>
+                                <span class="font-medium">31 500 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Parts fiscales</span>
@@ -1407,7 +1412,7 @@
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Impôt annuel</span>
-                                <span class="font-bold text-brand-700">2 553 EUR</span>
+                                <span class="font-bold text-brand-700">2 553 EUR</span>
                             </div>
                             <div class="flex justify-between text-xs text-slate-600">
                                 <span>Taux moyen</span>
@@ -1425,15 +1430,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Revenus du foyer</span>
-                                <span class="font-medium">70 000 EUR</span>
+                                <span class="font-medium">70 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Abattement 10%</span>
-                                <span class="font-medium text-red-700">-7 000 EUR</span>
+                                <span class="font-medium text-red-700">-7 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Revenu imposable</span>
-                                <span class="font-medium">63 000 EUR</span>
+                                <span class="font-medium">63 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Parts fiscales</span>
@@ -1441,7 +1446,7 @@
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Impôt annuel</span>
-                                <span class="font-bold text-brand-700">3 022 EUR</span>
+                                <span class="font-bold text-brand-700">3 022 EUR</span>
                             </div>
                             <div class="flex justify-between text-xs text-slate-600">
                                 <span>Taux moyen</span>
@@ -1459,15 +1464,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Revenu net imposable</span>
-                                <span class="font-medium">90 000 EUR</span>
+                                <span class="font-medium">90 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Versement PER</span>
-                                <span class="font-medium text-emerald-700">-10 000 EUR</span>
+                                <span class="font-medium text-emerald-700">-10 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Revenu imposable</span>
-                                <span class="font-medium">71 000 EUR</span>
+                                <span class="font-medium">71 000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Parts fiscales</span>
@@ -1475,11 +1480,11 @@
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Impôt annuel</span>
-                                <span class="font-bold text-brand-700">14 403 EUR</span>
+                                <span class="font-bold text-brand-700">14 403 EUR</span>
                             </div>
                             <div class="flex justify-between text-xs text-emerald-700">
                                 <span>Économie PER</span>
-                                <span>3 000 EUR</span>
+                                <span>3 000 EUR</span>
                             </div>
                         </div>
                         <p class="text-xs text-slate-600 mt-3">Cadre optimisant avec le PER (TMI 30%).</p>
@@ -1529,7 +1534,7 @@
                                 <span class="font-medium text-slate-800">À partir de quel revenu est-on imposable ?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-slate-600 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-slate-600">En 2026, grâce à la décote, un célibataire ne paie pas d'impôt tant que son revenu après abattement de 10% ne dépasse pas environ <strong>17 200 EUR</strong>, soit près de 19 100 EUR de salaire déclaré, alors que la première tranche débute à 11 600 EUR. Pour un couple, le seuil est d'environ 32 500 EUR après abattement.</p>
+                            <p class="mt-3 text-sm text-slate-600">En 2026, grâce à la décote, un célibataire ne paie pas d'impôt tant que son revenu après abattement de 10% ne dépasse pas environ <strong>17 200 EUR</strong>, soit près de 19 100 EUR de salaire déclaré, alors que la première tranche débute à 11 600 EUR. Pour un couple, le seuil est d'environ 32 500 EUR après abattement.</p>
                         </details>
 
                         <details class="group border-b border-slate-100 pb-4">
@@ -1537,7 +1542,7 @@
                                 <span class="font-medium text-slate-800">Les heures supplémentaires sont-elles imposables ?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-slate-600 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-slate-600">Les heures supplémentaires bénéficient d'une <strong>exonération d'impôt sur le revenu</strong> dans la limite de 7 500 EUR par an. Au-delà de ce plafond, elles sont imposables normalement. Cette exonération est automatique et apparaît sur votre déclaration préremplie. Elles restent en revanche soumises à la CSG et à la CRDS, et entrent dans le revenu fiscal de référence qui conditionne certaines aides.</p>
+                            <p class="mt-3 text-sm text-slate-600">Les heures supplémentaires bénéficient d'une <strong>exonération d'impôt sur le revenu</strong> dans la limite de 7 500 EUR par an. Au-delà de ce plafond, elles sont imposables normalement. Cette exonération est automatique et apparaît sur votre déclaration préremplie. Elles restent en revanche soumises à la CSG et à la CRDS, et entrent dans le revenu fiscal de référence qui conditionne certaines aides.</p>
                         </details>
 
                         <details class="group border-b border-slate-100 pb-4">
@@ -1545,7 +1550,7 @@
                                 <span class="font-medium text-slate-800">Comment déclarer des revenus fonciers ?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-slate-600 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-slate-600">Les revenus fonciers (loyers) s'ajoutent à vos autres revenus et sont imposés au barème progressif. Deux régimes existent : le <strong>micro-foncier</strong> (abattement de 30% si loyers inférieurs à 15 000 EUR/an) ou le <strong>réel</strong> (déduction des charges réelles). Le choix dépend de vos charges déductibles.</p>
+                            <p class="mt-3 text-sm text-slate-600">Les revenus fonciers (loyers) s'ajoutent à vos autres revenus et sont imposés au barème progressif. Deux régimes existent : le <strong>micro-foncier</strong> (abattement de 30% si loyers inférieurs à 15 000 EUR/an) ou le <strong>réel</strong> (déduction des charges réelles). Le choix dépend de vos charges déductibles.</p>
                         </details>
 
                         <details class="group pb-4">
@@ -1817,6 +1822,7 @@
     <!-- Calculator Script -->
     <script src="/assets/js/brut-net-fr.js"></script>
     <script src="/assets/js/mesure.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script>
     (function() {
         'use strict';
@@ -1874,7 +1880,7 @@
         }
 
         const formatNum = (val) => Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = (str) => parseInt(String(str).replace(/\s/g, '')) || 0;
+        const parseNum = (str) => NSSaisie.lire(str).valeur || 0; // assets/js/saisie.js
         const formatMoney = (val) => Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' EUR';
         const formatPercent = (val) => val.toFixed(1).replace('.', ',') + '%';
         const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
@@ -2302,6 +2308,9 @@
         }
         // Expose to global scope for onclick handlers
         function setupEventListeners() {
+            // Montants lus par assets/js/saisie.js : virgule, espaces, signe moins refusé ; revenu principal obligatoire, le reste facultatif.
+            NSSaisie.brancher([['income1-brut-monthly', 'income1-brut-annual', 'income1-monthly', 'income1-input']]);
+            NSSaisie.brancher([['income2-brut-monthly', 'income2-brut-annual', 'income2-monthly', 'income2-input'], ['income-foncier'], ['per-amount'], ['per-plafond'], ['dons-66'], ['dons-75'], ['creche-amount']], { facultatif: true });
             // Activer l'écriture des params URL dès la première interaction
             ['input', 'click'].forEach(evt => document.addEventListener(evt, () => { userHasInteracted = true; }, { once: true }));
 
@@ -2416,7 +2425,7 @@
             );
 
             const syncSlider = (input, slider, key, max = 200000) => {
-                input.addEventListener('input', (e) => { state[key] = parseInt(e.target.value) || 0; slider.value = Math.min(state[key], max); calculate(); });
+                input.addEventListener('input', (e) => { state[key] = (NSSaisie.lire(e.target.value).valeur || 0); slider.value = Math.min(state[key], max); calculate(); });
                 slider.addEventListener('input', (e) => { state[key] = parseInt(e.target.value); input.value = state[key]; calculate(); });
             };
             syncSlider($('#per-amount'), $('#per-slider'), 'perAmount', 30000);
@@ -2424,9 +2433,9 @@
             syncSlider($('#dons-75'), $('#dons-75-slider'), 'dons75', 2000);
 
             $('#has-two-incomes').addEventListener('change', (e) => { state.hasTwoIncomes = e.target.checked; updateVisibility(); calculate(); });
-            $('#income-foncier').addEventListener('input', (e) => { state.incomeFoncier = parseInt(e.target.value) || 0; calculate(); });
+            $('#income-foncier').addEventListener('input', (e) => { state.incomeFoncier = (NSSaisie.lire(e.target.value).valeur || 0); calculate(); });
             $('#has-per').addEventListener('change', (e) => { state.hasPer = e.target.checked; updateVisibility(); calculate(); });
-            $('#per-plafond').addEventListener('input', (e) => { state.perPlafond = parseInt(e.target.value) || 0; calculate(); });
+            $('#per-plafond').addEventListener('input', (e) => { state.perPlafond = (NSSaisie.lire(e.target.value).valeur || 0); calculate(); });
             $('#per-plafond-unknown').addEventListener('change', (e) => { state.perPlafondUnknown = e.target.checked; updateVisibility(); calculate(); });
             $('#has-dons').addEventListener('change', (e) => { state.hasDons = e.target.checked; updateVisibility(); calculate(); });
             // Crèche event listeners

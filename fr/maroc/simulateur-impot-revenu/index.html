@@ -522,7 +522,7 @@
                             <div class="space-y-2 group relative">
                                 <label for="monthly" class="text-xs font-medium text-zinc-600 uppercase tracking-wide">Salaire brut <strong class="text-zinc-700">mensuel</strong></label>
                                 <div class="relative">
-                                    <input type="text" inputmode="numeric" id="monthly" placeholder="0" class="w-full pl-4 pr-14 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-zinc-300">
+                                    <input type="text" inputmode="decimal" id="monthly" placeholder="0" class="w-full pl-4 pr-14 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-zinc-300">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-600 pointer-events-none">MAD</span>
                                 </div>
                             </div>
@@ -530,7 +530,7 @@
                             <div class="space-y-2 group relative">
                                 <label for="annual" class="text-xs font-medium text-zinc-600 uppercase tracking-wide">Salaire brut <strong class="text-zinc-700">annuel</strong></label>
                                 <div class="relative">
-                                    <input type="text" inputmode="numeric" id="annual" placeholder="0" class="w-full pl-4 pr-14 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-zinc-300">
+                                    <input type="text" inputmode="decimal" id="annual" placeholder="0" class="w-full pl-4 pr-14 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-zinc-300">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-600 pointer-events-none">MAD</span>
                                 </div>
                             </div>
@@ -539,12 +539,12 @@
                         <!-- Salary Slider -->
                         <div class="pt-2">
                             <input type="range" id="salary-slider" min="0" max="100000" step="500" value="0"
-                                   class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer" aria-label="Salaire brut mensuel, par pas de 500 MAD">
+                                   class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer" aria-label="Salaire brut mensuel, par pas de 500 MAD">
                             <div class="flex justify-between text-xs text-zinc-600 mt-1">
-                                <span>0 MAD</span>
-                                <span>100 000 MAD</span>
+                                <span>0 MAD</span>
+                                <span>100 000 MAD</span>
                             </div>
-                            <p class="text-xs text-zinc-600 mt-1">Le curseur règle le brut mensuel par pas de 500 MAD. Pour un montant exact, saisissez-le dans un champ : il est repris tel quel.</p>
+                            <p class="text-xs text-zinc-600 mt-1">Le curseur règle le brut mensuel par pas de 500 MAD. Pour un montant exact, saisissez-le dans un champ : il est repris tel quel.</p>
                         </div>
 
                         <!-- Famille Buttons -->
@@ -584,7 +584,7 @@
                 <div class="bg-emerald-50 border border-emerald-100 rounded-lg p-4 flex items-start gap-3">
                     <i data-lucide="info" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i>
                     <p class="text-xs text-emerald-900 leading-relaxed">
-                        Ce simulateur applique le barème IR progressif et déduit automatiquement 600 MAD/an pour l'époux(se) et 600 MAD/an par enfant (max 3 600 MAD).
+                        Ce simulateur applique le barème IR progressif et déduit automatiquement 600 MAD/an pour l'époux(se) et 600 MAD/an par enfant (max 3 600 MAD).
                     </p>
                 </div>
             </section>
@@ -612,12 +612,12 @@
                         <div class="flex items-center justify-between py-4 border-t border-zinc-800">
                             <div>
                                 <p class="text-xs text-zinc-300 mb-1">Net Annuel</p>
-                                <p id="res-annual" class="text-lg font-semibold text-zinc-200">0 MAD</p>
+                                <p id="res-annual" class="text-lg font-semibold text-zinc-200">0 MAD</p>
                             </div>
                             <div class="text-right">
                                 <p class="text-xs text-zinc-300 mb-1">Taux Effectif</p>
                                 <p id="res-rate" class="text-lg font-semibold text-emerald-400">0%</p>
-                                <p id="res-rate-amount" class="text-xs text-zinc-300 mt-1">0 MAD prélevés</p>
+                                <p id="res-rate-amount" class="text-xs text-zinc-300 mt-1">0 MAD prélevés</p>
                             </div>
                         </div>
                         <p class="text-xs text-zinc-300">Montants arrondis au dirham. Le net mensuel est le net annuel divisé par 12 : douze mensualités affichées peuvent s'écarter du net annuel de quelques dirhams.</p>
@@ -625,7 +625,7 @@
                 </div>
 
                 <!-- Donut & Breakdown Mini -->
-                <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6">
+                <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6" data-depend>
                     <div class="flex flex-col sm:flex-row items-center gap-6">
                         <!-- Donut Chart -->
                         <div class="relative w-32 h-32 shrink-0">
@@ -651,7 +651,7 @@
                                 </div>
                                 <div class="text-right">
                                     <div id="legend-net" class="font-bold text-zinc-900 text-sm">0%</div>
-                                    <div id="legend-net-amount" class="text-xs text-zinc-600 font-medium mt-0.5">0 MAD</div>
+                                    <div id="legend-net-amount" class="text-xs text-zinc-600 font-medium mt-0.5">0 MAD</div>
                                 </div>
                             </div>
 
@@ -663,21 +663,21 @@
                                 </div>
                                 <div class="text-right">
                                     <div id="legend-tax" class="font-bold text-zinc-900 text-sm">0%</div>
-                                    <div id="legend-tax-amount" class="text-xs text-zinc-600 font-medium mt-0.5">0 MAD</div>
+                                    <div id="legend-tax-amount" class="text-xs text-zinc-600 font-medium mt-0.5">0 MAD</div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="mt-5 pt-4 border-t border-zinc-100 flex justify-between items-center">
                          <span class="text-xs font-medium text-zinc-600 uppercase tracking-wide">Total Déduit</span>
-                         <span id="res-deductions" class="text-sm font-semibold text-zinc-900">0 MAD</span>
+                         <span id="res-deductions" class="text-sm font-semibold text-zinc-900">0 MAD</span>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- ACCORDION: SEE MORE -->
-        <div class="mt-8 pt-6">
+        <div class="mt-8 pt-6" data-depend>
             <button id="toggle-details" type="button" aria-expanded="false" aria-controls="details-panel" data-mesure="detail_open" class="w-full flex items-center justify-center gap-2 py-4 px-6 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-700 rounded-xl shadow-lg hover:shadow-xl transition-all group">
                 <i data-lucide="calculator" class="w-4 h-4"></i>
                 <span>Voir le détail du calcul</span>
@@ -693,29 +693,29 @@
                         <div class="space-y-3">
                             <div class="flex justify-between text-sm">
                                 <span class="text-zinc-600">Salaire Brut</span>
-                                <span id="detail-gross" class="font-medium text-zinc-900">0 MAD</span>
+                                <span id="detail-gross" class="font-medium text-zinc-900">0 MAD</span>
                             </div>
                             <div class="flex justify-between text-sm">
                                 <span class="text-zinc-600 flex items-center gap-1">Cotisations Sociales <span class="text-[10px] bg-zinc-100 px-1 rounded text-zinc-600">CNSS + AMO</span></span>
-                                <span id="detail-social" class="font-medium text-red-700">- 0 MAD</span>
+                                <span id="detail-social" class="font-medium text-red-700">- 0 MAD</span>
                             </div>
                             <div class="h-px bg-zinc-100"></div>
                             <div class="flex justify-between text-sm">
                                 <span class="text-zinc-600">Net Imposable</span>
-                                <span id="detail-taxable" class="font-medium text-zinc-900">0 MAD</span>
+                                <span id="detail-taxable" class="font-medium text-zinc-900">0 MAD</span>
                             </div>
                             <div class="flex justify-between text-sm">
                                 <span class="text-zinc-600">IR Brut (avant réduc.)</span>
-                                <span id="detail-ir-gross" class="font-medium text-zinc-900">0 MAD</span>
+                                <span id="detail-ir-gross" class="font-medium text-zinc-900">0 MAD</span>
                             </div>
                              <div class="flex justify-between text-sm">
                                 <span class="text-zinc-600">Réduction Charges Famille</span>
-                                <span id="detail-family" class="font-medium text-green-700">- 0 MAD</span>
+                                <span id="detail-family" class="font-medium text-green-700">- 0 MAD</span>
                             </div>
                              <div class="h-px bg-zinc-100"></div>
                             <div class="flex justify-between text-sm font-semibold">
                                 <span class="text-zinc-900">Impôt sur le Revenu (IR) Final</span>
-                                <span id="detail-ir-net" class="text-red-700">- 0 MAD</span>
+                                <span id="detail-ir-net" class="text-red-700">- 0 MAD</span>
                             </div>
                         </div>
                     </div>
@@ -725,8 +725,7 @@
                         <div class="bg-zinc-50 px-6 py-3 border-b border-zinc-200">
                              <h3 class="text-sm font-semibold text-zinc-900">Calcul par tranches (Progressif)</h3>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm text-left">
+                        <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Calcul par tranches (Progressif)"><table class="w-full text-sm text-left">
                                 <thead class="text-xs text-zinc-600 uppercase bg-white border-b border-zinc-100">
                                     <tr>
                                         <th class="px-6 py-3 font-medium">Tranche</th>
@@ -763,12 +762,12 @@
                         <h3 class="text-base font-semibold text-zinc-800 mt-6">Le barème progressif IR 2026</h3>
                         <p>L'impôt sur le revenu au Maroc est calculé selon un <strong>barème progressif à 6 tranches</strong>. Seule la portion de revenu dépassant chaque seuil est imposée au taux correspondant :</p>
                         <ul class="list-disc pl-5 space-y-1 mt-2">
-                            <li><strong>0%</strong> : jusqu'à 40 000 MAD/an (exonéré)</li>
-                            <li><strong>10%</strong> : de 40 001 à 60 000 MAD</li>
-                            <li><strong>20%</strong> : de 60 001 à 80 000 MAD</li>
-                            <li><strong>30%</strong> : de 80 001 à 100 000 MAD</li>
-                            <li><strong>34%</strong> : de 100 001 à 180 000 MAD</li>
-                            <li><strong>37%</strong> : au-delà de 180 000 MAD</li>
+                            <li><strong>0%</strong> : jusqu'à 40 000 MAD/an (exonéré)</li>
+                            <li><strong>10%</strong> : de 40 001 à 60 000 MAD</li>
+                            <li><strong>20%</strong> : de 60 001 à 80 000 MAD</li>
+                            <li><strong>30%</strong> : de 80 001 à 100 000 MAD</li>
+                            <li><strong>34%</strong> : de 100 001 à 180 000 MAD</li>
+                            <li><strong>37%</strong> : au-delà de 180 000 MAD</li>
                         </ul>
 
                         <h3 class="text-base font-semibold text-zinc-800 mt-6">Les cotisations sociales (CNSS + AMO)</h3>
@@ -783,10 +782,10 @@
                         <h3 class="text-base font-semibold text-zinc-800 mt-6">Les déductions pour charges de famille</h3>
                         <p>L'IR bénéficie de réductions pour les personnes à charge :</p>
                         <ul class="list-disc pl-5 space-y-1 mt-2">
-                            <li><strong>Conjoint</strong> : 600 MAD/an</li>
-                            <li><strong>Enfants à charge</strong> : 600 MAD/an par enfant (max 3 600 MAD)</li>
+                            <li><strong>Conjoint</strong> : 600 MAD/an</li>
+                            <li><strong>Enfants à charge</strong> : 600 MAD/an par enfant (max 3 600 MAD)</li>
                         </ul>
-                        <p class="mt-2">La déduction totale pour charges de famille est plafonnée à <strong>3 600 MAD/an</strong>. Les enfants à charge doivent avoir 27 ans au plus ou être en situation de handicap.</p>
+                        <p class="mt-2">La déduction totale pour charges de famille est plafonnée à <strong>3 600 MAD/an</strong>. Les enfants à charge doivent avoir 27 ans au plus ou être en situation de handicap.</p>
 
                         <h3 class="text-base font-semibold text-zinc-800 mt-6">Le prélèvement à la source</h3>
                         <p>L'IR est prélevé directement par l'employeur sur le salaire mensuel. C'est un système de <strong>retenue à la source</strong> : vous recevez votre salaire net après déduction des cotisations sociales et de l'impôt. Aucune démarche n'est nécessaire pour les salariés dont l'unique revenu est le salaire.</p>
@@ -807,23 +806,23 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">Brut mensuel</span>
-                                <span class="font-medium">7 000 MAD</span>
+                                <span class="font-medium">7 000 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">CNSS + AMO</span>
-                                <span class="font-medium text-red-700">-427 MAD</span>
+                                <span class="font-medium text-red-700">-427 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">Net imposable annuel</span>
-                                <span class="font-medium">57 876 MAD</span>
+                                <span class="font-medium">57 876 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">IR annuel</span>
-                                <span class="font-medium text-red-700">-1 788 MAD</span>
+                                <span class="font-medium text-red-700">-1 788 MAD</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Net mensuel</span>
-                                <span class="font-bold text-emerald-700">6 424 MAD</span>
+                                <span class="font-bold text-emerald-700">6 424 MAD</span>
                             </div>
                             <div class="flex justify-between text-xs text-zinc-600">
                                 <span>Taux effectif</span>
@@ -841,23 +840,23 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">Brut mensuel</span>
-                                <span class="font-medium">15 000 MAD</span>
+                                <span class="font-medium">15 000 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">CNSS + AMO</span>
-                                <span class="font-medium text-red-700">-608 MAD</span>
+                                <span class="font-medium text-red-700">-608 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">Net imposable annuel</span>
-                                <span class="font-medium">137 706 MAD</span>
+                                <span class="font-medium">137 706 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">IR (après réduc. 600)</span>
-                                <span class="font-medium text-red-700">-24 220 MAD</span>
+                                <span class="font-medium text-red-700">-24 220 MAD</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Net mensuel</span>
-                                <span class="font-bold text-emerald-700">12 374 MAD</span>
+                                <span class="font-bold text-emerald-700">12 374 MAD</span>
                             </div>
                             <div class="flex justify-between text-xs text-zinc-600">
                                 <span>Taux effectif</span>
@@ -875,23 +874,23 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">Brut mensuel</span>
-                                <span class="font-medium">35 000 MAD</span>
+                                <span class="font-medium">35 000 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">CNSS + AMO</span>
-                                <span class="font-medium text-red-700">-1 060 MAD</span>
+                                <span class="font-medium text-red-700">-1 060 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">Net imposable annuel</span>
-                                <span class="font-medium">372 282 MAD</span>
+                                <span class="font-medium">372 282 MAD</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-zinc-600">IR (réduc. 2 400)</span>
-                                <span class="font-medium text-red-700">-107 944 MAD</span>
+                                <span class="font-medium text-red-700">-107 944 MAD</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Net mensuel</span>
-                                <span class="font-bold text-emerald-700">24 945 MAD</span>
+                                <span class="font-bold text-emerald-700">24 945 MAD</span>
                             </div>
                             <div class="flex justify-between text-xs text-zinc-600">
                                 <span>Taux effectif</span>
@@ -913,7 +912,7 @@
                                 <span class="font-medium text-zinc-800">À partir de quel salaire est-on imposable au Maroc ?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-zinc-600 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-zinc-600">Au Maroc, un salarié est exonéré d'IR si son <strong>revenu net imposable annuel est inférieur à 40 000 MAD</strong>. Cela correspond à un salaire brut mensuel d'environ 5 700 MAD. En dessous de ce seuil, vous ne payez pas d'impôt sur le revenu, uniquement les cotisations sociales.</p>
+                            <p class="mt-3 text-sm text-zinc-600">Au Maroc, un salarié est exonéré d'IR si son <strong>revenu net imposable annuel est inférieur à 40 000 MAD</strong>. Cela correspond à un salaire brut mensuel d'environ 5 700 MAD. En dessous de ce seuil, vous ne payez pas d'impôt sur le revenu, uniquement les cotisations sociales.</p>
                         </details>
 
                         <details class="group border-b border-zinc-100 pb-4">
@@ -921,7 +920,7 @@
                                 <span class="font-medium text-zinc-800">Comment sont calculées les cotisations CNSS ?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-zinc-600 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-zinc-600">La CNSS prélève environ <strong>4,48% du salaire brut</strong> pour la part salariale. Ce taux finance la retraite de base et les allocations familiales. Le salaire de référence est plafonné à 6 000 MAD pour certaines cotisations. L'employeur paie une part supplémentaire d'environ 8,98%.</p>
+                            <p class="mt-3 text-sm text-zinc-600">La CNSS prélève environ <strong>4,48% du salaire brut</strong> pour la part salariale. Ce taux finance la retraite de base et les allocations familiales. Le salaire de référence est plafonné à 6 000 MAD pour certaines cotisations. L'employeur paie une part supplémentaire d'environ 8,98%.</p>
                         </details>
 
                         <details class="group border-b border-zinc-100 pb-4">
@@ -937,7 +936,7 @@
                                 <span class="font-medium text-zinc-800">Comment bénéficier des réductions pour charges de famille ?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-zinc-600 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-zinc-600">Les réductions sont appliquées automatiquement par l'employeur si vous avez fourni les justificatifs. Pour le conjoint (<strong>600 MAD/an</strong>), fournissez l'acte de mariage. Pour les enfants (<strong>600 MAD/an chacun</strong>), fournissez les actes de naissance. Le total est plafonné à 3 600 MAD/an (soit 6 enfants maximum ou conjoint + 5 enfants).</p>
+                            <p class="mt-3 text-sm text-zinc-600">Les réductions sont appliquées automatiquement par l'employeur si vous avez fourni les justificatifs. Pour le conjoint (<strong>600 MAD/an</strong>), fournissez l'acte de mariage. Pour les enfants (<strong>600 MAD/an chacun</strong>), fournissez les actes de naissance. Le total est plafonné à 3 600 MAD/an (soit 6 enfants maximum ou conjoint + 5 enfants).</p>
                         </details>
 
                         <details class="group border-b border-zinc-100 pb-4">
@@ -978,7 +977,7 @@
             <!-- Pourquoi ce simulateur -->
             <div class="mt-6">
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4">
-                        <p class="text-sm text-amber-900"><strong>Pourquoi utiliser ce simulateur marocain ?</strong> Le Maroc applique un barème progressif de l'IR à <strong>6 tranches</strong> allant de 0% à 37%, avec une déduction pour frais professionnels de 35% jusqu'à 78 000 MAD de brut annuel et de 25% au-delà, plafonnée à 35 000 MAD. Notre simulateur intègre les cotisations <strong>CNSS</strong> (4,48%) et <strong>AMO</strong> (2,26%) ainsi que les déductions pour charges de famille (600 MAD par personne à charge, max 6). Indispensable pour les Marocains résidents et les expatriés français au Maroc.</p>
+                        <p class="text-sm text-amber-900"><strong>Pourquoi utiliser ce simulateur marocain ?</strong> Le Maroc applique un barème progressif de l'IR à <strong>6 tranches</strong> allant de 0% à 37%, avec une déduction pour frais professionnels de 35% jusqu'à 78 000 MAD de brut annuel et de 25% au-delà, plafonnée à 35 000 MAD. Notre simulateur intègre les cotisations <strong>CNSS</strong> (4,48%) et <strong>AMO</strong> (2,26%) ainsi que les déductions pour charges de famille (600 MAD par personne à charge, max 6). Indispensable pour les Marocains résidents et les expatriés français au Maroc.</p>
                     </div>
             </div>
 
@@ -1031,30 +1030,30 @@
                     <div class="bg-white rounded-lg p-4 border border-slate-200">
                         <h4 class="font-medium text-slate-900 mb-2">1. Revenu Net Imposable</h4>
                         <div class="space-y-1 text-slate-600">
-                            <p>Salaire brut annuel: 120 000 MAD</p>
-                            <p>Frais professionnels (25%): -30 000 MAD</p>
-                            <p>Cotisations CNSS et AMO: -5 938 MAD</p>
-                            <p class="font-medium text-slate-900 pt-1 border-t">RNI: ~84 062 MAD</p>
+                            <p>Salaire brut annuel: 120 000 MAD</p>
+                            <p>Frais professionnels (25%): -30 000 MAD</p>
+                            <p>Cotisations CNSS et AMO: -5 938 MAD</p>
+                            <p class="font-medium text-slate-900 pt-1 border-t">RNI: ~84 062 MAD</p>
                         </div>
                     </div>
 
                     <div class="bg-white rounded-lg p-4 border border-slate-200">
                         <h4 class="font-medium text-slate-900 mb-2">2. Calcul IR par Tranches</h4>
                         <div class="space-y-1 text-slate-600">
-                            <p>0 - 40 000 MAD: 0%</p>
-                            <p>40 000 - 60 000 MAD: 10% = 2 000 MAD</p>
-                            <p>60 000 - 80 000 MAD: 20% = 4 000 MAD</p>
-                            <p>80 000 - 84 062 MAD: 30% = 1 219 MAD</p>
-                            <p class="font-medium text-slate-900 pt-1 border-t">IR Brut: ~7 219 MAD</p>
+                            <p>0 - 40 000 MAD: 0%</p>
+                            <p>40 000 - 60 000 MAD: 10% = 2 000 MAD</p>
+                            <p>60 000 - 80 000 MAD: 20% = 4 000 MAD</p>
+                            <p>80 000 - 84 062 MAD: 30% = 1 219 MAD</p>
+                            <p class="font-medium text-slate-900 pt-1 border-t">IR Brut: ~7 219 MAD</p>
                         </div>
                     </div>
 
                     <div class="bg-emerald-50 rounded-lg p-4 border border-emerald-200">
                         <div class="flex justify-between items-center">
                             <span class="font-medium text-emerald-800">IR Net Annuel</span>
-                            <span class="text-xl font-bold text-emerald-700">~7 219 MAD</span>
+                            <span class="text-xl font-bold text-emerald-700">~7 219 MAD</span>
                         </div>
-                        <p class="text-xs text-emerald-700 mt-1">Soit ~602 MAD/mois | Taux effectif: ~6,0%</p>
+                        <p class="text-xs text-emerald-700 mt-1">Soit ~602 MAD/mois | Taux effectif: ~6,0%</p>
                     </div>
                 </div>
             </div>
@@ -1071,7 +1070,7 @@
                     <div>
                         <h3 class="text-sm font-medium text-slate-700 mb-2">Tranches IR</h3>
                         <ul class="space-y-1 text-sm text-slate-600">
-                            <li>0 - 40 000 MAD: <span class="font-medium">0%</span></li>
+                            <li>0 - 40 000 MAD: <span class="font-medium">0%</span></li>
                             <li>40 001 - 60 000: <span class="font-medium">10%</span></li>
                             <li>60 001 - 80 000: <span class="font-medium">20%</span></li>
                             <li>80 001 - 100 000: <span class="font-medium">30%</span></li>
@@ -1083,8 +1082,8 @@
                         <h3 class="text-sm font-medium text-slate-700 mb-2">Déductions</h3>
                         <ul class="space-y-1 text-sm text-slate-600">
                             <li>Frais professionnels: <span class="font-medium">35% ou 25%</span></li>
-                            <li>Plafond: <span class="font-medium">35 000 MAD</span></li>
-                            <li>Charges famille: <span class="font-medium">600 MAD/pers</span></li>
+                            <li>Plafond: <span class="font-medium">35 000 MAD</span></li>
+                            <li>Charges famille: <span class="font-medium">600 MAD/pers</span></li>
                             <li>Maximum 6 personnes</li>
                         </ul>
                     </div>
@@ -1243,6 +1242,7 @@
     </footer>
 
     <script src="/assets/js/mesure.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Init Icons
         lucide.createIcons();
@@ -1460,32 +1460,23 @@
         // --- Event Listeners ---
 
         // Inputs with formatting
+        // Montants lus par assets/js/saisie.js : virgule et centimes gardés, signe moins refusé ; vide ou invalide =
+        // calcul arrêté, l'autre champ vidé, résultat et détail masqués. La chaîne tapée n'est pas réécrite.
+        NSSaisie.brancher([['monthly', 'annual']]);
         elMonthly.addEventListener('input', (e) => {
-            // Remove non-numeric characters except spaces
-            let rawValue = e.target.value.replace(/[^\d]/g, '');
-            const val = parseFloat(rawValue) || 0;
-
-            // Update display with spaces
-            e.target.value = val > 0 ? formatWithSpaces(val) : '';
-
+            const val = NSSaisie.lire(e.target.value).valeur || 0;
             state.monthlyGross = val;
             state.annualGross = val * 12;
-            elAnnual.value = state.annualGross > 0 ? formatWithSpaces(state.annualGross) : '';
+            elAnnual.value = NSSaisie.ecrire(state.annualGross);
             elSlider.value = Math.round(val);
             calculate();
         });
 
         elAnnual.addEventListener('input', (e) => {
-            // Remove non-numeric characters except spaces
-            let rawValue = e.target.value.replace(/[^\d]/g, '');
-            const val = parseFloat(rawValue) || 0;
-
-            // Update display with spaces
-            e.target.value = val > 0 ? formatWithSpaces(val) : '';
-
+            const val = NSSaisie.lire(e.target.value).valeur || 0;
             state.annualGross = val;
             state.monthlyGross = val / 12;
-            elMonthly.value = state.monthlyGross > 0 ? formatWithSpaces(Math.round(state.monthlyGross)) : '';
+            elMonthly.value = NSSaisie.ecrire(Math.round(state.monthlyGross));
             elSlider.value = Math.round(state.monthlyGross);
             calculate();
         });

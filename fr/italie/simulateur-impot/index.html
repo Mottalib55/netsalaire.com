@@ -465,11 +465,11 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Revenu Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="5 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="5 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -477,7 +477,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Revenu Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="60 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="60 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -486,7 +486,7 @@
                     <input type="range" id="income-slider" min="0" max="300000" step="1000" value="60000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Revenu Annuel">
-                    <p class="text-xs text-slate-600 mt-2 text-right"><span id="conv-gross-usd">~$0</span></p>
+                    <p class="text-xs text-slate-600 mt-2 text-right" data-depend><span id="conv-gross-usd">~$0</span></p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -497,7 +497,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Impôt sur le Revenu</span>
                         </div>
-                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-brand-700" id="income-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">Taux effectif: <span id="tax-rate">0%</span></p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 p-5">
@@ -507,7 +507,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Cotisations Sociales</span>
                         </div>
-                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">~9,5% (INPS)</p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-emerald-50 to-white rounded-xl border border-emerald-200 p-5">
@@ -517,14 +517,14 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Revenu Net Annuel</span>
                         </div>
-                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
-                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
+                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
+                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Répartition de votre revenu</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#047857 0% 60%, #1f6a80 60% 80%, #f59e0b 80% 100%);"></div>
                             <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
@@ -558,10 +558,10 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                <div class="bg-slate-50 rounded-xl p-4 mt-4" data-depend>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Charge Fiscale Totale</span>
-                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
+                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
                     </div>
                     <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
                         <div class="h-full bg-gradient-to-r from-brand-500 to-amber-500 rounded-full transition-all duration-300" id="tax-bar" style="width: 0%"></div>
@@ -576,8 +576,8 @@
                     Barèmes IRPEF Italie 2026
                 </h2>
                 <div class="space-y-2 text-sm">
-                    <div class="flex justify-between"><span class="text-slate-600">0 - 28 000 EUR</span><span class="font-medium text-emerald-700">23%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">28 001 - 50 000 EUR</span><span class="font-medium">33%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">0 - 28 000 EUR</span><span class="font-medium text-emerald-700">23%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">28 001 - 50 000 EUR</span><span class="font-medium">33%</span></div>
                     <div class="flex justify-between"><span class="text-slate-600">50 001+ EUR</span><span class="font-medium text-red-700">43%</span></div>
                 </div>
             </div>
@@ -593,9 +593,9 @@
                     <p>L'IRPEF est un impôt progressif calcule sur les revenus annuels. Depuis la réforme fiscale de 2024, l'Italie a simplifie son barème en passant de 4 a <strong>3 tranches d'imposition</strong> :</p>
                     <div class="bg-slate-50 rounded-lg p-4 my-3">
                         <ul class="space-y-1 text-xs">
-                            <li>0 - 28 000 EUR : <strong>23%</strong></li>
-                            <li>28 001 - 50 000 EUR : <strong>33%</strong></li>
-                            <li>Au-dela de 50 000 EUR : <strong>43%</strong></li>
+                            <li>0 - 28 000 EUR : <strong>23%</strong></li>
+                            <li>28 001 - 50 000 EUR : <strong>33%</strong></li>
+                            <li>Au-dela de 50 000 EUR : <strong>43%</strong></li>
                         </ul>
                     </div>
                     <p>Ces taux s'appliquent de manière marginale : seule la portion du revenu dans chaque tranche est imposée au taux correspondant.</p>
@@ -617,8 +617,7 @@
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Cotisations INPS : la sécurité sociale italienne</h3>
                     <p>L'<strong>INPS</strong> (Istituto Nazionale della Previdenza Sociale) gere le système de sécurité sociale italien. Les cotisations sont reparties entre employeur et salarié :</p>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Cotisations INPS : la sécurité sociale italienne"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Cotisation</th>
@@ -643,20 +642,20 @@
                     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-blue-800 mb-2">Detrazioni per lavoro dipendente (Salariés)</h4>
                         <ul class="text-xs space-y-1 text-blue-700">
-                            <li>Revenus jusqu'a 15 000 EUR : <strong>1 955 EUR</strong> de déduction</li>
-                            <li>Revenus de 15 001 a 28 000 EUR : <strong>1 910 EUR</strong> + supplément dégressif</li>
-                            <li>Revenus de 28 001 a 50 000 EUR : <strong>1 910 EUR</strong> x coefficient dégressif</li>
-                            <li>Au-dela de 50 000 EUR : réduction progressive jusqu'a 0</li>
-                            <li>Jusqu'a 20 000 EUR de revenu : somme non imposable (cuneo fiscale) de 7,1 % du revenu jusqu'a 8 500 EUR, 5,3 % jusqu'a 15 000 EUR et 4,8 % jusqu'a 20 000 EUR</li>
+                            <li>Revenus jusqu'a 15 000 EUR : <strong>1 955 EUR</strong> de déduction</li>
+                            <li>Revenus de 15 001 a 28 000 EUR : <strong>1 910 EUR</strong> + supplément dégressif</li>
+                            <li>Revenus de 28 001 a 50 000 EUR : <strong>1 910 EUR</strong> x coefficient dégressif</li>
+                            <li>Au-dela de 50 000 EUR : réduction progressive jusqu'a 0</li>
+                            <li>Jusqu'a 20 000 EUR de revenu : somme non imposable (cuneo fiscale) de 7,1 % du revenu jusqu'a 8 500 EUR, 5,3 % jusqu'a 15 000 EUR et 4,8 % jusqu'a 20 000 EUR</li>
                         </ul>
                     </div>
 
                     <div class="bg-brand-50 border border-brand-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-brand-800 mb-2">Detrazioni per carichi di famiglia (Charges familiales)</h4>
                         <ul class="text-xs space-y-1 text-brand-700">
-                            <li><strong>Conjoint a charge</strong> : jusqu'a 800 EUR/an (si revenu conjoint < 2 840.51 EUR)</li>
+                            <li><strong>Conjoint a charge</strong> : jusqu'a 800 EUR/an (si revenu conjoint < 2 840.51 EUR)</li>
                             <li><strong>Enfants a charge</strong> : remplaces par l'Assegno Unico depuis 2022</li>
-                            <li><strong>Autres personnes a charge</strong> : 750 EUR/an max</li>
+                            <li><strong>Autres personnes a charge</strong> : 750 EUR/an max</li>
                         </ul>
                     </div>
 
@@ -664,15 +663,15 @@
                     <div class="grid md:grid-cols-2 gap-3 my-3">
                         <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
                             <h4 class="font-semibold text-emerald-800 text-xs mb-1">Spese mediche</h4>
-                            <p class="text-xs text-emerald-700">Déduction de 19% des frais médicaux au-dela de 129 EUR</p>
+                            <p class="text-xs text-emerald-700">Déduction de 19% des frais médicaux au-dela de 129 EUR</p>
                         </div>
                         <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
                             <h4 class="font-semibold text-emerald-800 text-xs mb-1">Interessi mutuo</h4>
-                            <p class="text-xs text-emerald-700">19% des intérêts hypothécaires (max 4 000 EUR/an)</p>
+                            <p class="text-xs text-emerald-700">19% des intérêts hypothécaires (max 4 000 EUR/an)</p>
                         </div>
                         <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
                             <h4 class="font-semibold text-emerald-800 text-xs mb-1">Bonus ristrutturazione</h4>
-                            <p class="text-xs text-emerald-700">50% des travaux sur la résidence principale, 36% sur les autres logements (max 96 000 EUR)</p>
+                            <p class="text-xs text-emerald-700">50% des travaux sur la résidence principale, 36% sur les autres logements (max 96 000 EUR)</p>
                         </div>
                         <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
                             <h4 class="font-semibold text-emerald-800 text-xs mb-1">Ecobonus</h4>
@@ -693,15 +692,15 @@
                     <div class="grid md:grid-cols-3 gap-2 my-3">
                         <div class="bg-green-50 rounded-lg p-3 text-center">
                             <p class="font-bold text-green-700">Salariés</p>
-                            <p class="text-xs text-green-700">Jusqu'a 8 500 EUR exonérés</p>
+                            <p class="text-xs text-green-700">Jusqu'a 8 500 EUR exonérés</p>
                         </div>
                         <div class="bg-green-50 rounded-lg p-3 text-center">
                             <p class="font-bold text-green-700">Retraites</p>
-                            <p class="text-xs text-green-700">Jusqu'a 8 500 EUR exonérés</p>
+                            <p class="text-xs text-green-700">Jusqu'a 8 500 EUR exonérés</p>
                         </div>
                         <div class="bg-green-50 rounded-lg p-3 text-center">
                             <p class="font-bold text-green-700">Indépendants</p>
-                            <p class="text-xs text-green-700">Jusqu'a 5 500 EUR exonérés</p>
+                            <p class="text-xs text-green-700">Jusqu'a 5 500 EUR exonérés</p>
                         </div>
                     </div>
 
@@ -712,14 +711,13 @@
                     <p>Les travailleurs indépendants peuvent opter pour le <strong>Régime Forfettario</strong> très avantageux :</p>
                     <ul class="list-disc pl-5 space-y-1 text-xs">
                         <li>Taux unique de <strong>15%</strong> (5% les 5 premières années pour les nouvelles activités)</li>
-                        <li>Plafond de chiffre d'affaires : <strong>85 000 EUR/an</strong></li>
+                        <li>Plafond de chiffre d'affaires : <strong>85 000 EUR/an</strong></li>
                         <li>Pas de TVA, comptabilite simplifiée</li>
                         <li>Cotisations INPS réduites possibles</li>
                     </ul>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Comparaison France vs Italie</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Comparaison France vs Italie"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Critère</th>
@@ -728,7 +726,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="border p-2">Salaire 60 000 EUR brut</td><td class="border p-2 text-center">~42 000 EUR net</td><td class="border p-2 text-center">~37 400 EUR net</td></tr>
+                                <tr><td class="border p-2">Salaire 60 000 EUR brut</td><td class="border p-2 text-center">~42 000 EUR net</td><td class="border p-2 text-center">~37 400 EUR net</td></tr>
                                 <tr><td class="border p-2">Taux marginal maximum</td><td class="border p-2 text-center">45%</td><td class="border p-2 text-center">43%</td></tr>
                                 <tr><td class="border p-2">Nombre de tranches</td><td class="border p-2 text-center">5</td><td class="border p-2 text-center">3</td></tr>
                                 <tr><td class="border p-2">Cotisations employé</td><td class="border p-2 text-center">~22%</td><td class="border p-2 text-center">~9,5%</td></tr>
@@ -757,7 +755,7 @@
                         </ul>
                     </div>
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Réformes fiscales récentes en Italie</h3>
-                    <p>L'Italie a entrepris une <strong>réforme fiscale majeure</strong> à partir de 2024, pilotee par le gouvernement Meloni. Le passage de 4 a <strong>3 tranches d'imposition IRPEF</strong> constitue le changement le plus visible, avec la fusion des deux premières tranches (26% et 23%) en un taux unique de 23% jusqu'a 28 000 EUR. Cette simplification bénéficié principalement aux <strong>revenus moyens</strong>, avec une économie pouvant atteindre 260 EUR par an. Le régime forfaitaire pour les indépendants (régime forfettario) a été maintenu avec un seuil de chiffre d'affaires de <strong>85 000 EUR</strong> et un taux de substitution de 15% (5% pour les 5 premières années d'activité). Le <strong>régime des impatriés</strong> a en revanche été considérablement réduit depuis 2024 : l'exonération de 70% des revenus a été ramenee a 50%, plafonnée a 600 000 EUR, et les conditions d'éligibilité ont été durcies (résidence à l'étranger pendant au moins 3 ans, engagement a rester au moins 4 ans en Italie). Le <strong>Superbonus 110%</strong> pour les travaux de rénovation énergétique a été progressivement réduit a 70% en 2024 puis 65% en 2025, avec des conditions d'acces plus strictes. Enfin, l'Italie a renforce le <strong>concordato preventivo biennale</strong>, un accord fiscal de 2 ans propose aux indépendants et PME pour sécuriser leurs obligations fiscales.</p>
+                    <p>L'Italie a entrepris une <strong>réforme fiscale majeure</strong> à partir de 2024, pilotee par le gouvernement Meloni. Le passage de 4 a <strong>3 tranches d'imposition IRPEF</strong> constitue le changement le plus visible, avec la fusion des deux premières tranches (26% et 23%) en un taux unique de 23% jusqu'a 28 000 EUR. Cette simplification bénéficié principalement aux <strong>revenus moyens</strong>, avec une économie pouvant atteindre 260 EUR par an. Le régime forfaitaire pour les indépendants (régime forfettario) a été maintenu avec un seuil de chiffre d'affaires de <strong>85 000 EUR</strong> et un taux de substitution de 15% (5% pour les 5 premières années d'activité). Le <strong>régime des impatriés</strong> a en revanche été considérablement réduit depuis 2024 : l'exonération de 70% des revenus a été ramenee a 50%, plafonnée a 600 000 EUR, et les conditions d'éligibilité ont été durcies (résidence à l'étranger pendant au moins 3 ans, engagement a rester au moins 4 ans en Italie). Le <strong>Superbonus 110%</strong> pour les travaux de rénovation énergétique a été progressivement réduit a 70% en 2024 puis 65% en 2025, avec des conditions d'acces plus strictes. Enfin, l'Italie a renforce le <strong>concordato preventivo biennale</strong>, un accord fiscal de 2 ans propose aux indépendants et PME pour sécuriser leurs obligations fiscales.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Convention fiscale France-Italie et conseils aux expatriés</h3>
                     <p>La <strong>convention fiscale franco-italienne</strong> du 5 octobre 1989 constitue le cadre juridique de la répartition des droits d'imposition entre les deux pays. Les <strong>salaires</strong> sont imposés dans le pays ou l'activité est exercée, et les <strong>pensions privées</strong> dans l'État de résidence. La France applique la méthode du <strong>crédit d'impôt</strong> pour éviter la double imposition. Pour les expatriés français en Italie, l'inscription auprès de l'<strong>Agenzia delle Entrate</strong> est indispensable pour obtenir un <strong>codice fiscale</strong> (équivalent du numéro fiscal). La <strong>déclaration des revenus</strong> (Modello 730 pour les salariés, Modello Redditi PF pour les autres) doit être deposee entre avril et septembre selon le type. L'Italie utilise un système de <strong>retenue à la source</strong> (ritenuta d'acconto) similaire au prélèvement à la source français. Les expatriés français peuvent bénéficier du <strong>régime des impatriés</strong> (50% d'exonération), a condition de ne pas avoir été résident fiscal italien au cours des 3 années precedant le transfert. Le <strong>cout de la vie</strong> varie considérablement selon les villes : Milan et Rome sont comparables a Paris, tandis que le sud de l'Italie reste nettement plus abordable. Les expatriés doivent également déclarer leurs <strong>comptes bancaires étrangers</strong> dans le cadre du Quadro RW de la déclaration de revenus, sous peine de sanctions lourdes.</p>
@@ -803,7 +801,7 @@
                         <h3 class="font-semibold text-slate-800">Combien de tranches compte l&#x27;IRPEF depuis la réforme ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La réforme de 2024, complétée par la loi de finances 2026, a ramené le barème de quatre à trois tranches : 23 % jusqu'à 28 000 EUR, 33 % de 28 001 à 50 000 EUR (35 % jusqu'en 2025) et 43 % au-delà. Les taux sont marginaux, c'est-à-dire que seule la fraction du revenu comprise dans une tranche subit le taux de cette tranche.</p>
+                    <p class="text-slate-600 mt-3">La réforme de 2024, complétée par la loi de finances 2026, a ramené le barème de quatre à trois tranches : 23 % jusqu'à 28 000 EUR, 33 % de 28 001 à 50 000 EUR (35 % jusqu'en 2025) et 43 % au-delà. Les taux sont marginaux, c'est-à-dire que seule la fraction du revenu comprise dans une tranche subit le taux de cette tranche.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -918,6 +916,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Italian IRPEF tax brackets 2026
         const BRACKETS = [
@@ -1056,8 +1055,9 @@
         }
 
         
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
 
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value);

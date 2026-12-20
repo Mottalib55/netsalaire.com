@@ -81,27 +81,44 @@
         }
     }
 
+    // Accessibilité (avis du 2026-12-20) : nom du bouton, état ouvert/fermé annoncé, Échap ferme et rend le focus.
+    var libelles = { fr: ['Ouvrir le menu', 'Fermer le menu'], en: ['Open menu', 'Close menu'], es: ['Abrir el menú', 'Cerrar el menú'] };
+    var lib = libelles[(document.documentElement.lang || 'fr').slice(0, 2)] || libelles.fr;
+    function etatBouton() {
+        if (!mobileMenuBtn) return;
+        mobileMenuBtn.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', lib[menuOpen ? 1 : 0]);
+    }
+
     function openMenu() {
         menuOpen = true;
         mobileMenu.classList.add('open');
         document.documentElement.classList.add('menu-open');
         document.addEventListener('touchmove', preventBgScroll, { passive: false });
+        etatBouton();
     }
 
-    function closeMenu() {
+    function closeMenu(rendreFocus) {
         menuOpen = false;
         mobileMenu.classList.remove('open');
         document.documentElement.classList.remove('menu-open');
         document.removeEventListener('touchmove', preventBgScroll);
+        etatBouton();
+        if (rendreFocus && mobileMenuBtn) mobileMenuBtn.focus();
     }
 
     if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.setAttribute('aria-controls', 'mobile-menu');
+        etatBouton();
         mobileMenuBtn.addEventListener('click', function() {
             if (menuOpen) {
                 closeMenu();
             } else {
                 openMenu();
             }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (menuOpen && e.key === 'Escape') closeMenu(true);
         });
     }
 })();

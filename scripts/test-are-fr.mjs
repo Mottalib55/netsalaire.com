@@ -191,6 +191,14 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   verifier(A.differes(50, 0, 111.8 * 150, false).specifique === 150 && A.differes(50, 0, 111.8 * 149.99, false).specifique === 149, 'bornes du différé spécifique');
   verifier(A.differes(50, 1500, 16770, false).total === 30 + 150 + 7, 'cumul des trois délais : 187 jours');
   verifier(j([2026, 12, 20], 24) === '13/1', 'date : passage d\'année');
+  // Avis du 2026-12-20 : dates civiles, délai d'attente seul (7 jours), compté comme les exemples Unédic (fin + total).
+  // Le testeur attend fin + 8 (1er jour après les 7 jours) ; les deux fiches Unédic datent l'indemnisation à fin + total
+  // (1er décembre + 24 jours = 25 décembre) : on garde la règle de la source, voir le rapport « À décider ».
+  const t7 = A.differes(50, 0, 0, false).total;
+  verifier(j([2026, 2, 28], t7) === '7/3', 'fin le 28/02/2026 + 7 jours = 7 mars');
+  verifier(j([2026, 1, 31], t7) === '7/2', 'fin le 31/01 + 7 jours = 7 février');
+  verifier(j([2026, 12, 31], t7) === '7/1', 'fin le 31/12/2026 + 7 jours = 7 janvier 2027');
+  verifier(j([2028, 2, 28], t7) === '6/3' && j([2028, 2, 29], t7) === '7/3', 'année bissextile 2028 : 28/02 → 6 mars, 29/02 → 7 mars');
   const page = readFileSync(join(racine, 'fr/france/simulateur-chomage-are/index.html'), 'utf8');
   verifier(page.includes('111,8') && page.includes('id="debut-date"') && !page.includes('Ne sont pas calculés : le délai d\'attente'), 'page ARE : bloc « Quand commence le versement ? » absent ou ancien avertissement resté');
 }

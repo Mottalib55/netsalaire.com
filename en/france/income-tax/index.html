@@ -671,21 +671,21 @@
                             <div>
                                 <label class="block text-xs text-slate-500 mb-1" for="income1-monthly">Monthly</label>
                                 <div class="relative">
-                                    <input type="number" id="income1-monthly" aria-describedby="income1-help" value="3333" min="0" max="100000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="income1-monthly" aria-describedby="income1-help" value="3333" min="0" max="100000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-xs text-slate-500 mb-1" for="income1-input">Annual</label>
                                 <div class="relative">
-                                    <input type="number" id="income1-input" aria-describedby="income1-help" value="40000" min="0" max="500000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="income1-input" aria-describedby="income1-help" value="40000" min="0" max="500000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
                                 </div>
                             </div>
                         </div>
                         <input type="range" id="income1-slider" min="0" max="200000" step="500" value="40000"
                                class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                               style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual net taxable income, in 500 EUR steps">
+                               style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual net taxable income, in 500 EUR steps">
                         <div class="flex justify-between text-xs text-slate-400 mt-1">
                             <span>0€</span>
                             <span>200k€</span>
@@ -714,21 +714,21 @@
                             <div>
                                 <label class="block text-xs text-slate-500 mb-1" for="income2-monthly">Monthly</label>
                                 <div class="relative">
-                                    <input type="number" id="income2-monthly" value="0" min="0" max="100000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="income2-monthly" value="0" min="0" max="100000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-xs text-slate-500 mb-1" for="income2-input">Annual</label>
                                 <div class="relative">
-                                    <input type="number" id="income2-input" value="0" min="0" max="500000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="income2-input" value="0" min="0" max="500000" class="block w-full text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">€</span>
                                 </div>
                             </div>
                         </div>
                         <input type="range" id="income2-slider" min="0" max="200000" step="500" value="0"
                                class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
-                               style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual net taxable income (spouse), in 500 EUR steps">
+                               style="-webkit-appearance: none; padding: 8px 0;" aria-label="Annual net taxable income (spouse), in 500 EUR steps">
                         <div class="flex justify-between text-xs text-slate-400 mt-1">
                             <span>0€</span>
                             <span>200k€</span>
@@ -748,7 +748,7 @@
                             <div>
                                 <label class="block text-xs font-medium text-slate-500 mb-2" for="income-foncier">Net property income</label>
                                 <div class="relative">
-                                    <input type="number" id="income-foncier" value="0" min="0" class="block w-full rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm transition-all">
+                                    <input type="text" inputmode="decimal" id="income-foncier" value="0" min="0" class="block w-full rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-sm transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
                                 </div>
                             </div>
@@ -788,15 +788,15 @@
                             <div class="flex justify-between items-center mb-2">
                                 <label class="text-sm font-medium text-slate-700" for="per-amount">Amount contributed to PER</label>
                                 <div class="relative">
-                                    <input type="number" id="per-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="per-amount" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="per-slider" min="0" max="30000" step="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Amount contributed to PER">
                             <div class="flex justify-between mt-1">
-                                <span class="text-xs text-slate-400">0 EUR</span>
-                                <span class="text-xs text-slate-400">30 000 EUR</span>
+                                <span class="text-xs text-slate-400">0 EUR</span>
+                                <span class="text-xs text-slate-400">30 000 EUR</span>
                             </div>
                         </div>
 
@@ -814,7 +814,7 @@
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="per-plafond" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="per-plafond" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-emerald-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
                                 </div>
                             </div>
@@ -824,11 +824,11 @@
                         <div class="rounded-xl bg-white border border-emerald-200 p-4">
                             <div class="flex justify-between items-center">
                                 <span class="text-sm text-slate-600">Deduction applied</span>
-                                <span class="text-sm font-bold text-emerald-600" id="per-deduction-display">0 EUR</span>
+                                <span class="text-sm font-bold text-emerald-600" id="per-deduction-display">0 EUR</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
                                 <span class="text-sm text-slate-600">Taxable income after PER</span>
-                                <span class="text-sm font-bold text-slate-900" id="income-after-per-display">0 EUR</span>
+                                <span class="text-sm font-bold text-slate-900" id="income-after-per-display">0 EUR</span>
                             </div>
                         </div>
 
@@ -879,7 +879,7 @@
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="dons-66" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-violet-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="dons-66" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-violet-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
                                 </div>
                             </div>
@@ -892,29 +892,29 @@
                             <div class="flex justify-between items-center mb-2">
                                 <div class="flex items-center gap-2">
                                     <label class="text-sm font-medium text-slate-700" for="dons-75">Aid organizations (75%)</label>
-                                    <span class="tooltip cursor-help" data-tip="Food banks, homeless shelters... (capped at 2000 EUR)">
+                                    <span class="tooltip cursor-help" data-tip="Food banks, homeless shelters... (capped at 2000 EUR)">
                                         <i data-lucide="help-circle" class="h-4 w-4 text-slate-400"></i>
                                     </span>
                                 </div>
                                 <div class="relative">
-                                    <input type="number" id="dons-75" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-violet-500 text-sm font-semibold transition-all">
+                                    <input type="text" inputmode="decimal" id="dons-75" value="0" min="0" class="block w-36 text-right rounded-lg border-0 py-2 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-violet-500 text-sm font-semibold transition-all">
                                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">EUR</span>
                                 </div>
                             </div>
                             <input type="range" id="dons-75-slider" min="0" max="2000" step="50" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Aid organizations (75%)">
-                            <p class="text-xs text-slate-400 mt-1">75% up to 2000 EUR, then 66% beyond</p>
+                            <p class="text-xs text-slate-400 mt-1">75% up to 2000 EUR, then 66% beyond</p>
                         </div>
 
                         <!-- Donations Summary -->
                         <div class="rounded-xl bg-white border border-violet-200 p-4">
                             <div class="flex justify-between items-center">
                                 <span class="text-sm text-slate-600">Total donations</span>
-                                <span class="text-sm font-bold text-slate-900" id="dons-total-display">0 EUR</span>
+                                <span class="text-sm font-bold text-slate-900" id="dons-total-display">0 EUR</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 pt-2 border-t border-slate-100">
                                 <span class="text-sm text-slate-600">Tax credit</span>
-                                <span class="text-sm font-bold text-violet-600" id="dons-reduction-display">0 EUR</span>
+                                <span class="text-sm font-bold text-violet-600" id="dons-reduction-display">0 EUR</span>
                             </div>
                         </div>
                     </div>
@@ -945,7 +945,7 @@
                             </div>
 
                             <div class="flex items-end gap-2 mb-1">
-                                <span class="text-5xl font-bold tracking-tight" id="result-tax">0 EUR</span>
+                                <span class="text-5xl font-bold tracking-tight" id="result-tax">0 EUR</span>
                             </div>
                             <p class="text-sm text-slate-400 mb-4">Estimated income tax</p>
 
@@ -966,13 +966,13 @@
                         </div>
 
                         <!-- Savings Cards -->
-                        <div class="space-y-3">
+                        <div class="space-y-3" data-depend>
                             <!-- PER Savings -->
                             <div id="per-savings-card" class="hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white p-5 shadow-lg animate-in">
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="text-sm text-emerald-100 mb-1">Savings from PER</p>
-                                        <p class="text-3xl font-bold" id="result-per-savings">0 EUR</p>
+                                        <p class="text-3xl font-bold" id="result-per-savings">0 EUR</p>
                                     </div>
                                     <div class="h-14 w-14 rounded-full bg-white/20 flex items-center justify-center">
                                         <i data-lucide="piggy-bank" class="h-7 w-7"></i>
@@ -988,20 +988,20 @@
                                 <div class="flex items-center justify-between">
                                     <div>
                                         <p class="text-sm text-violet-100 mb-1">Credit from donations</p>
-                                        <p class="text-3xl font-bold" id="result-dons-savings">0 EUR</p>
+                                        <p class="text-3xl font-bold" id="result-dons-savings">0 EUR</p>
                                     </div>
                                     <div class="h-14 w-14 rounded-full bg-white/20 flex items-center justify-center">
                                         <i data-lucide="heart" class="h-7 w-7"></i>
                                     </div>
                                 </div>
                                 <p class="text-sm text-violet-100 mt-3">
-                                    Your donations of <span id="dons-total-result">0 EUR</span> directly reduce your tax.
+                                    Your donations of <span id="dons-total-result">0 EUR</span> directly reduce your tax.
                                 </p>
                             </div>
                         </div>
 
                         <!-- Net Result Card -->
-                        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-depend>
                             <h3 class="text-sm font-semibold text-slate-900 mb-4">Your take-home income</h3>
 
                             <div class="flex items-center gap-6 mb-6">
@@ -1020,19 +1020,19 @@
                                             <span class="h-3 w-3 rounded-full bg-slate-200"></span>
                                             <span class="text-sm text-slate-600">Annual net income</span>
                                         </div>
-                                        <span class="text-sm font-semibold text-slate-900" id="result-net-annual">0 EUR</span>
+                                        <span class="text-sm font-semibold text-slate-900" id="result-net-annual">0 EUR</span>
                                     </div>
                                     <div class="flex justify-between items-center">
                                         <div class="flex items-center gap-2">
                                             <span class="h-3 w-3 rounded-full bg-brand-500"></span>
                                             <span class="text-sm text-slate-600">Tax</span>
                                         </div>
-                                        <span class="text-sm font-medium text-slate-500" id="result-tax-small">- 0 EUR</span>
+                                        <span class="text-sm font-medium text-slate-500" id="result-tax-small">- 0 EUR</span>
                                     </div>
                                     <div class="pt-2 border-t border-slate-100">
                                         <div class="flex justify-between items-baseline">
                                             <span class="text-sm font-medium text-slate-900">Monthly net</span>
-                                            <span class="text-xl font-bold text-brand-700" id="result-monthly">0 EUR</span>
+                                            <span class="text-xl font-bold text-brand-700" id="result-monthly">0 EUR</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1050,23 +1050,23 @@
                                 <div class="mt-3 px-1 text-sm text-slate-600 space-y-2" id="calc-details">
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Household gross income</span>
-                                        <span class="font-medium text-slate-900" id="detail-gross">0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-gross">0 EUR</span>
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>10% allowance</span>
-                                        <span class="font-medium text-slate-900" id="detail-abattement">- 0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-abattement">- 0 EUR</span>
                                     </div>
                                     <div id="detail-per-row" class="hidden flex justify-between py-1.5 border-b border-slate-100">
                                         <span>PER deduction</span>
-                                        <span class="font-medium text-emerald-600" id="detail-per">- 0 EUR</span>
+                                        <span class="font-medium text-emerald-600" id="detail-per">- 0 EUR</span>
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Taxable income</span>
-                                        <span class="font-medium text-slate-900" id="detail-taxable">0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-taxable">0 EUR</span>
                                     </div>
                                     <div id="detail-dons-row" class="hidden flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Donation credit</span>
-                                        <span class="font-medium text-violet-600" id="detail-dons">- 0 EUR</span>
+                                        <span class="font-medium text-violet-600" id="detail-dons">- 0 EUR</span>
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Number of shares</span>
@@ -1074,11 +1074,11 @@
                                     </div>
                                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                                         <span>Family quotient</span>
-                                        <span class="font-medium text-slate-900" id="detail-qf">0 EUR</span>
+                                        <span class="font-medium text-slate-900" id="detail-qf">0 EUR</span>
                                     </div>
                                     <div class="mt-3 p-3 bg-slate-50 rounded-lg overflow-x-auto">
                                         <p class="text-xs font-medium text-slate-700 mb-3">Tax brackets applied (per share):</p>
-                                        <table class="w-full text-xs">
+                                        <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Table"><table class="w-full text-xs">
                                             <thead>
                                                 <tr class="text-left text-slate-500 border-b border-slate-200">
                                                     <th class="pb-2 font-medium">Bracket</th>
@@ -1088,14 +1088,14 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="detail-tranches" class="text-slate-600"></tbody>
-                                        </table>
+                                        </table></div>
                                     </div>
                                 </div>
                             </details>
                         </div>
 
                         <!-- Tips Card -->
-                        <div class="rounded-xl bg-gradient-to-br from-brand-50 to-white border border-brand-100 p-4">
+                        <div class="rounded-xl bg-gradient-to-br from-brand-50 to-white border border-brand-100 p-4" data-depend>
                             <div class="flex gap-3">
                                 <div class="text-brand-700 mt-0.5"><i data-lucide="lightbulb" class="h-5 w-5"></i></div>
                                 <div>
@@ -1130,11 +1130,11 @@
                         <h3 class="text-base font-semibold text-slate-800 mt-6">2026 progressive tax brackets</h3>
                         <p>French income tax uses <strong>progressive tax brackets</strong>. This means only the portion of income exceeding a threshold is taxed at the higher rate:</p>
                         <ul class="list-disc pl-5 space-y-1 mt-2">
-                            <li><strong>0%</strong>: up to 11,600 EUR</li>
-                            <li><strong>11%</strong>: from 11,600 EUR to 29,579 EUR</li>
-                            <li><strong>30%</strong>: from 29,579 EUR to 84,577 EUR</li>
-                            <li><strong>41%</strong>: from 84,577 EUR to 181,917 EUR</li>
-                            <li><strong>45%</strong>: above 181,917 EUR</li>
+                            <li><strong>0%</strong>: up to 11,600 EUR</li>
+                            <li><strong>11%</strong>: from 11,600 EUR to 29,579 EUR</li>
+                            <li><strong>30%</strong>: from 29,579 EUR to 84,577 EUR</li>
+                            <li><strong>41%</strong>: from 84,577 EUR to 181,917 EUR</li>
+                            <li><strong>45%</strong>: above 181,917 EUR</li>
                         </ul>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">The family quotient</h3>
@@ -1148,7 +1148,7 @@
                         </ul>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">The 10% allowance</h3>
-                        <p>All employees automatically receive a <strong>flat 10% allowance</strong> on their taxable income, representing professional expenses. It is capped at 14,555 EUR and cannot be less than 509 EUR. This allowance directly reduces the tax base.</p>
+                        <p>All employees automatically receive a <strong>flat 10% allowance</strong> on their taxable income, representing professional expenses. It is capped at 14,555 EUR and cannot be less than 509 EUR. This allowance directly reduces the tax base.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Common legal optimizations</h3>
                         <p>Several mechanisms allow you to legally reduce your taxes:</p>
@@ -1174,15 +1174,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Net taxable income</span>
-                                <span class="font-medium">35,000 EUR</span>
+                                <span class="font-medium">35,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">10% allowance</span>
-                                <span class="font-medium text-red-600">-3,500 EUR</span>
+                                <span class="font-medium text-red-600">-3,500 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Taxable income</span>
-                                <span class="font-medium">31,500 EUR</span>
+                                <span class="font-medium">31,500 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Tax shares</span>
@@ -1190,7 +1190,7 @@
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Annual tax</span>
-                                <span class="font-bold text-brand-700">2,553 EUR</span>
+                                <span class="font-bold text-brand-700">2,553 EUR</span>
                             </div>
                             <div class="flex justify-between text-xs text-slate-400">
                                 <span>Average rate</span>
@@ -1208,15 +1208,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Household income</span>
-                                <span class="font-medium">70,000 EUR</span>
+                                <span class="font-medium">70,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">10% allowance</span>
-                                <span class="font-medium text-red-600">-7,000 EUR</span>
+                                <span class="font-medium text-red-600">-7,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Taxable income</span>
-                                <span class="font-medium">63,000 EUR</span>
+                                <span class="font-medium">63,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Tax shares</span>
@@ -1224,7 +1224,7 @@
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Annual tax</span>
-                                <span class="font-bold text-brand-700">3,022 EUR</span>
+                                <span class="font-bold text-brand-700">3,022 EUR</span>
                             </div>
                             <div class="flex justify-between text-xs text-slate-400">
                                 <span>Average rate</span>
@@ -1242,15 +1242,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Net taxable income</span>
-                                <span class="font-medium">90,000 EUR</span>
+                                <span class="font-medium">90,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">PER contribution</span>
-                                <span class="font-medium text-emerald-600">-10,000 EUR</span>
+                                <span class="font-medium text-emerald-600">-10,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Taxable income</span>
-                                <span class="font-medium">71,000 EUR</span>
+                                <span class="font-medium">71,000 EUR</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Tax shares</span>
@@ -1258,11 +1258,11 @@
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Annual tax</span>
-                                <span class="font-bold text-brand-700">14,403 EUR</span>
+                                <span class="font-bold text-brand-700">14,403 EUR</span>
                             </div>
                             <div class="flex justify-between text-xs text-emerald-600">
                                 <span>PER savings</span>
-                                <span>3,000 EUR</span>
+                                <span>3,000 EUR</span>
                             </div>
                         </div>
                         <p class="text-xs text-slate-500 mt-3">Executive optimizing with PER (30% marginal rate).</p>
@@ -1312,7 +1312,7 @@
                                 <span class="font-medium text-slate-800">At what income level do you start paying taxes?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-slate-600">In 2026, a single person pays no tax as long as income after the 10% allowance stays below about <strong>17,200 EUR</strong> (close to 19,100 EUR of declared salary), thanks to the decote, even though the first bracket starts at 11,600 EUR. For a couple, the threshold is about 32,500 EUR after allowance.</p>
+                            <p class="mt-3 text-sm text-slate-600">In 2026, a single person pays no tax as long as income after the 10% allowance stays below about <strong>17,200 EUR</strong> (close to 19,100 EUR of declared salary), thanks to the decote, even though the first bracket starts at 11,600 EUR. For a couple, the threshold is about 32,500 EUR after allowance.</p>
                         </details>
 
                         <details class="group border-b border-slate-100 pb-4">
@@ -1320,7 +1320,7 @@
                                 <span class="font-medium text-slate-800">Are overtime hours taxable?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-slate-600">Overtime hours benefit from an <strong>income tax exemption</strong> up to 7,500 EUR per year. Beyond this ceiling, they are taxed normally. This exemption is automatic and appears on your pre-filled return.</p>
+                            <p class="mt-3 text-sm text-slate-600">Overtime hours benefit from an <strong>income tax exemption</strong> up to 7,500 EUR per year. Beyond this ceiling, they are taxed normally. This exemption is automatic and appears on your pre-filled return.</p>
                         </details>
 
                         <details class="group border-b border-slate-100 pb-4">
@@ -1328,7 +1328,7 @@
                                 <span class="font-medium text-slate-800">How do I declare property income?</span>
                                 <i data-lucide="chevron-down" class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform"></i>
                             </summary>
-                            <p class="mt-3 text-sm text-slate-600">Property income (rent) is added to your other income and taxed at progressive rates. Two schemes exist: <strong>micro-foncier</strong> (30% allowance if rent under 15,000 EUR/year) or <strong>actual expenses</strong> (deduction of real charges). The choice depends on your deductible expenses.</p>
+                            <p class="mt-3 text-sm text-slate-600">Property income (rent) is added to your other income and taxed at progressive rates. Two schemes exist: <strong>micro-foncier</strong> (30% allowance if rent under 15,000 EUR/year) or <strong>actual expenses</strong> (deduction of real charges). The choice depends on your deductible expenses.</p>
                         </details>
 
                         <details class="group pb-4">
@@ -1613,6 +1613,7 @@
     </footer>
 
     <!-- Calculator Script -->
+    <script src="/assets/js/saisie.js"></script>
     <script>
     (function() {
         'use strict';
@@ -1959,6 +1960,9 @@
         let userHasInteracted = window.location.search.length > 1;
 
         function setupEventListeners() {
+            // Montants lus par assets/js/saisie.js : virgule, espaces, signe moins refusé ; revenu principal obligatoire, le reste facultatif.
+            NSSaisie.brancher([['income1-monthly', 'income1-input']]);
+            NSSaisie.brancher([['income2-monthly', 'income2-input'], ['income-foncier'], ['per-amount'], ['per-plafond'], ['dons-66'], ['dons-75']], { facultatif: true });
             // Enable URL params writing on first user interaction
             ['input', 'click'].forEach(evt => document.addEventListener(evt, () => { userHasInteracted = true; }, { once: true }));
 
@@ -1974,14 +1978,14 @@
             // Sync monthly/annual/slider for income inputs
             const syncIncomeInputs = (monthlyEl, annualEl, slider, key, max = 200000) => {
                 monthlyEl.addEventListener('input', (e) => {
-                    const monthly = parseInt(e.target.value) || 0;
+                    const monthly = (NSSaisie.lire(e.target.value).valeur || 0);
                     state[key] = monthly * 12;
                     annualEl.value = state[key];
                     slider.value = Math.min(state[key], max);
                     calculate();
                 });
                 annualEl.addEventListener('input', (e) => {
-                    state[key] = parseInt(e.target.value) || 0;
+                    state[key] = (NSSaisie.lire(e.target.value).valeur || 0);
                     monthlyEl.value = Math.round(state[key] / 12);
                     slider.value = Math.min(state[key], max);
                     calculate();
@@ -1997,7 +2001,7 @@
             syncIncomeInputs($('#income2-monthly'), $('#income2-input'), $('#income2-slider'), 'income2');
 
             const syncSlider = (input, slider, key, max = 200000) => {
-                input.addEventListener('input', (e) => { state[key] = parseInt(e.target.value) || 0; slider.value = Math.min(state[key], max); calculate(); });
+                input.addEventListener('input', (e) => { state[key] = (NSSaisie.lire(e.target.value).valeur || 0); slider.value = Math.min(state[key], max); calculate(); });
                 slider.addEventListener('input', (e) => { state[key] = parseInt(e.target.value); input.value = state[key]; calculate(); });
             };
             syncSlider($('#per-amount'), $('#per-slider'), 'perAmount', 30000);
@@ -2005,9 +2009,9 @@
             syncSlider($('#dons-75'), $('#dons-75-slider'), 'dons75', 2000);
 
             $('#has-two-incomes').addEventListener('change', (e) => { state.hasTwoIncomes = e.target.checked; updateVisibility(); calculate(); });
-            $('#income-foncier').addEventListener('input', (e) => { state.incomeFoncier = parseInt(e.target.value) || 0; calculate(); });
+            $('#income-foncier').addEventListener('input', (e) => { state.incomeFoncier = (NSSaisie.lire(e.target.value).valeur || 0); calculate(); });
             $('#has-per').addEventListener('change', (e) => { state.hasPer = e.target.checked; updateVisibility(); calculate(); });
-            $('#per-plafond').addEventListener('input', (e) => { state.perPlafond = parseInt(e.target.value) || 0; calculate(); });
+            $('#per-plafond').addEventListener('input', (e) => { state.perPlafond = (NSSaisie.lire(e.target.value).valeur || 0); calculate(); });
             $('#per-plafond-unknown').addEventListener('change', (e) => { state.perPlafondUnknown = e.target.checked; updateVisibility(); calculate(); });
             $('#has-dons').addEventListener('change', (e) => { state.hasDons = e.target.checked; updateVisibility(); calculate(); });
             $('#btn-reset').addEventListener('click', () => { window.location.href = window.location.pathname; });

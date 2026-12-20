@@ -22,7 +22,11 @@
 
     function apresPause(nom, params) {
         clearTimeout(minuterie);
-        if (agi) minuterie = setTimeout(function () { envoyer(nom, params); }, 1500);
+        if (agi) minuterie = setTimeout(function () {
+            // Saisie vide ou invalide au moment de l'envoi : pas de réussite (assets/js/saisie.js)
+            if (nom !== 'calc_error' && document.querySelector('main .ns-perime, main [aria-invalid="true"]')) return;
+            envoyer(nom, params);
+        }, 1500);
     }
 
     // Sortie vers un site officiel : seul le nom du site est transmis.
@@ -53,7 +57,7 @@
         document.addEventListener('DOMContentLoaded', function () {
             var res = document.querySelector('main [data-resultat]');
             if (res) new MutationObserver(function () {
-                if (/[1-9]/.test(res.textContent)) apresPause('calculation');
+                if (/[1-9]/.test(res.textContent)) apresPause('calculation'); else clearTimeout(minuterie);
             }).observe(res, { childList: true, characterData: true, subtree: true });
         });
     }

@@ -465,11 +465,11 @@
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Revenu Mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="3 000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="3 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -477,7 +477,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Revenu Annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="36 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="36 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -486,7 +486,7 @@
                     <input type="range" id="income-slider" min="0" max="200000" step="1000" value="36000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Revenu Annuel">
-                    <p class="text-xs text-slate-600 mt-2 text-right"><span id="conv-gross-usd">~$0</span></p>
+                    <p class="text-xs text-slate-600 mt-2 text-right" data-depend><span id="conv-gross-usd">~$0</span></p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -497,7 +497,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Impôt sur le Revenu</span>
                         </div>
-                        <p class="text-2xl font-bold text-blue-700" id="income-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-blue-700" id="income-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">Taux effectif: <span id="tax-rate">0%</span></p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 p-5">
@@ -507,7 +507,7 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Cotisations EFKA</span>
                         </div>
-                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
+                        <p class="text-2xl font-bold text-amber-700" id="social-tax">0 EUR</p>
                         <p class="text-xs text-slate-600 mt-1">13,37% (employé)</p>
                     </div>
                     <div class="result-card bg-gradient-to-br from-emerald-50 to-white rounded-xl border border-emerald-200 p-5">
@@ -517,14 +517,14 @@
                             </div>
                             <span class="text-sm font-medium text-slate-700">Revenu Net Annuel</span>
                         </div>
-                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
-                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
+                        <p class="text-2xl font-bold text-emerald-700" id="net-income">0 EUR</p>
+                        <p class="text-xs text-slate-600 mt-1">Mensuel: <span id="net-monthly" class="font-medium">0 EUR</span></p>
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Répartition de votre revenu</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#047857 0% 60%, #185563 60% 80%, #f59e0b 80% 100%);"></div>
                             <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
@@ -558,10 +558,10 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                <div class="bg-slate-50 rounded-xl p-4 mt-4" data-depend>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Charge Fiscale Totale</span>
-                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
+                        <span class="text-lg font-bold text-slate-900" id="total-tax">0 EUR</span>
                     </div>
                     <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
                         <div class="h-full bg-gradient-to-r from-blue-500 to-amber-500 rounded-full transition-all duration-300" id="tax-bar" style="width: 0%"></div>
@@ -576,11 +576,11 @@
                     Barèmes Grèce 2026
                 </h2>
                 <div class="space-y-2 text-sm">
-                    <div class="flex justify-between"><span class="text-slate-600">0 - 10 000 EUR</span><span class="font-medium text-blue-700">9%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">10 000 - 20 000 EUR</span><span class="font-medium">20%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">20 000 - 30 000 EUR</span><span class="font-medium">26%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">30 000 - 40 000 EUR</span><span class="font-medium">34%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-600">40 000 - 60 000 EUR</span><span class="font-medium">39%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">0 - 10 000 EUR</span><span class="font-medium text-blue-700">9%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">10 000 - 20 000 EUR</span><span class="font-medium">20%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">20 000 - 30 000 EUR</span><span class="font-medium">26%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">30 000 - 40 000 EUR</span><span class="font-medium">34%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">40 000 - 60 000 EUR</span><span class="font-medium">39%</span></div>
                     <div class="flex justify-between"><span class="text-slate-600">60 000+ EUR</span><span class="font-medium text-red-700">44%</span></div>
                 </div>
             </div>
@@ -597,12 +597,12 @@
                     <p>L'impôt grec utilise un système de <strong>tranches progressives</strong> simple et transparent :</p>
                     <div class="bg-slate-50 rounded-lg p-4 my-3">
                         <ul class="space-y-1 text-xs">
-                            <li>0 EUR - 10 000 EUR : <strong>9%</strong></li>
-                            <li>10 000 EUR - 20 000 EUR : <strong>20%</strong></li>
-                            <li>20 000 EUR - 30 000 EUR : <strong>26%</strong></li>
-                            <li>30 000 EUR - 40 000 EUR : <strong>34%</strong></li>
-                            <li>40 000 EUR - 60 000 EUR : <strong>39%</strong></li>
-                            <li>Au-dela de 60 000 EUR : <strong>44%</strong></li>
+                            <li>0 EUR - 10 000 EUR : <strong>9%</strong></li>
+                            <li>10 000 EUR - 20 000 EUR : <strong>20%</strong></li>
+                            <li>20 000 EUR - 30 000 EUR : <strong>26%</strong></li>
+                            <li>30 000 EUR - 40 000 EUR : <strong>34%</strong></li>
+                            <li>40 000 EUR - 60 000 EUR : <strong>39%</strong></li>
+                            <li>Au-dela de 60 000 EUR : <strong>44%</strong></li>
                             <li>Taux réduits pour les contribuables avec enfants a charge et pour les moins de 30 ans (le simulateur retient un salarié de 30 ans ou plus sans enfant)</li>
                         </ul>
                     </div>
@@ -622,8 +622,7 @@
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Cotisations sociales EFKA (13,37% employé)</h3>
                     <p>Le système social grec est gere par l'<strong>EFKA</strong> (Organisme unifié de sécurité sociale). Les cotisations sont partagées entre employeur et employé.</p>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Cotisations sociales EFKA (13,37% employé)"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Cotisation</th>
@@ -648,19 +647,19 @@
                     <div class="bg-green-50 border border-green-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-green-800 mb-2">Réduction d'impôt pour salariés</h4>
                         <ul class="text-xs space-y-1 text-green-700">
-                            <li><strong>Crédit d'impôt</strong> : jusqu'a 777 EUR pour les revenus jusqu'a 12 000 EUR</li>
-                            <li>Réduction de 20 EUR par tranche de 1 000 EUR au-dela de 12 000 EUR</li>
+                            <li><strong>Crédit d'impôt</strong> : jusqu'a 777 EUR pour les revenus jusqu'a 12 000 EUR</li>
+                            <li>Réduction de 20 EUR par tranche de 1 000 EUR au-dela de 12 000 EUR</li>
                             <li><strong>Enfants a charge</strong> : majoration du crédit d'impôt</li>
-                            <li>1 enfant : 900 EUR / 2 enfants : 1 120 EUR / 3 enfants : 1 340 EUR / 4 enfants : 1 580 EUR</li>
+                            <li>1 enfant : 900 EUR / 2 enfants : 1 120 EUR / 3 enfants : 1 340 EUR / 4 enfants : 1 580 EUR</li>
                         </ul>
                     </div>
 
                     <div class="bg-brand-50 border border-brand-200 rounded-lg p-4 my-3">
                         <h4 class="font-semibold text-brand-800 mb-2">Déductions professionnelles</h4>
                         <ul class="text-xs space-y-1 text-brand-700">
-                            <li><strong>Dépenses electroniques obligatoires</strong> : 30% du revenu (max 20 000 EUR) doivent être payees par carte</li>
+                            <li><strong>Dépenses electroniques obligatoires</strong> : 30% du revenu (max 20 000 EUR) doivent être payees par carte</li>
                             <li>Pénalité de 22% sur le montant manquant si condition non remplie</li>
-                            <li><strong>Frais médicaux</strong> : déductibles jusqu'a 3 000 EUR</li>
+                            <li><strong>Frais médicaux</strong> : déductibles jusqu'a 3 000 EUR</li>
                             <li><strong>Dons</strong> : déductibles jusqu'a 5% du revenu imposable</li>
                             <li><strong>Intérêts d'emprunt immobilier</strong> : partiellement déductibles pour résidence principale</li>
                         </ul>
@@ -690,8 +689,7 @@
                     </div>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Comparaison France vs Grèce</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Comparaison France vs Grèce"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Critère</th>
@@ -700,7 +698,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="border p-2">Salaire 40 000 EUR brut</td><td class="border p-2">~30 000 EUR net</td><td class="border p-2">~27 900 EUR net</td></tr>
+                                <tr><td class="border p-2">Salaire 40 000 EUR brut</td><td class="border p-2">~30 000 EUR net</td><td class="border p-2">~27 900 EUR net</td></tr>
                                 <tr><td class="border p-2">Taux marginal maximum</td><td class="border p-2">45%</td><td class="border p-2">44%</td></tr>
                                 <tr><td class="border p-2">Cotisations sociales (employé)</td><td class="border p-2">~22%</td><td class="border p-2">13,37%</td></tr>
                                 <tr><td class="border p-2">Quotient familial</td><td class="border p-2">Oui (parts)</td><td class="border p-2">Non (crédits d'impôt)</td></tr>
@@ -724,10 +722,10 @@
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Vivre et travailler en Grèce</h3>
                     <div class="bg-slate-50 rounded-lg p-4 my-3">
                         <ul class="text-xs space-y-2">
-                            <li><strong>Salaire moyen</strong> : environ 1 200-1 500 EUR net/mois</li>
-                            <li><strong>Salaire minimum 2026</strong> : 830 EUR brut/mois (14 mois = 11 620 EUR/an)</li>
-                            <li><strong>Cout de la vie a Athenes</strong> : 1 200-1 800 EUR/mois pour un célibataire</li>
-                            <li><strong>Loyer moyen Athenes</strong> : 500-800 EUR/mois pour un appartement T2</li>
+                            <li><strong>Salaire moyen</strong> : environ 1 200-1 500 EUR net/mois</li>
+                            <li><strong>Salaire minimum 2026</strong> : 830 EUR brut/mois (14 mois = 11 620 EUR/an)</li>
+                            <li><strong>Cout de la vie a Athenes</strong> : 1 200-1 800 EUR/mois pour un célibataire</li>
+                            <li><strong>Loyer moyen Athenes</strong> : 500-800 EUR/mois pour un appartement T2</li>
                             <li><strong>Avantages</strong> : climat mediterraneen, cout de la vie modere, régimes fiscaux attractifs pour expatriés</li>
                         </ul>
                     </div>
@@ -778,14 +776,14 @@
                         <h3 class="font-semibold text-slate-800">Quelles sont les tranches d&#x27;imposition grecques ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Depuis le 1er janvier 2026, le barème compte six tranches progressives : 9 % jusqu'à 10 000 EUR, 20 % jusqu'à 20 000 EUR, 26 % jusqu'à 30 000 EUR, 34 % jusqu'à 40 000 EUR, 39 % jusqu'à 60 000 EUR et 44 % au-delà, avec des taux réduits pour les parents et les moins de 30 ans. Est imposable en Grèce sur ses revenus mondiaux toute personne y résidant plus de 183 jours par an.</p>
+                    <p class="text-slate-600 mt-3">Depuis le 1er janvier 2026, le barème compte six tranches progressives : 9 % jusqu'à 10 000 EUR, 20 % jusqu'à 20 000 EUR, 26 % jusqu'à 30 000 EUR, 34 % jusqu'à 40 000 EUR, 39 % jusqu'à 60 000 EUR et 44 % au-delà, avec des taux réduits pour les parents et les moins de 30 ans. Est imposable en Grèce sur ses revenus mondiaux toute personne y résidant plus de 183 jours par an.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">Combien un salarié cotise-t-il à l&#x27;EFKA ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La part salariale atteint 13,37 % du brut, répartie entre retraite principale (6,67 %), retraite complémentaire (3 %), assurance maladie EOPYY (2,05 %) et chômage et autres branches (1,65 %). L'employeur verse 21,79 % supplémentaires, ce qui porte le coût social total à environ 35 % du salaire brut. Les cotisations s'arrêtent au plafond de 7 761,94 EUR de salaire mensuel en 2026.</p>
+                    <p class="text-slate-600 mt-3">La part salariale atteint 13,37 % du brut, répartie entre retraite principale (6,67 %), retraite complémentaire (3 %), assurance maladie EOPYY (2,05 %) et chômage et autres branches (1,65 %). L'employeur verse 21,79 % supplémentaires, ce qui porte le coût social total à environ 35 % du salaire brut. Les cotisations s'arrêtent au plafond de 7 761,94 EUR de salaire mensuel en 2026.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -893,6 +891,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Greek tax brackets 2026
         const BRACKETS = [
@@ -998,8 +997,9 @@
         }
 
         
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
 
         document.getElementById('income-monthly').addEventListener('input', function() {
             const monthly = parseNum(this.value) || 0;

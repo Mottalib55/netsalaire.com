@@ -471,21 +471,21 @@
                                 <div class="w-3 h-3 rounded-full bg-emerald-700"></div>
                                 <span class="font-semibold text-slate-800">Salaire Brut</span>
                             </div>
-                            <div class="grid grid-cols-3 gap-3">
-                                <div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <div class="col-span-2 sm:col-span-1">
                                     <label class="salary-label" for="brut-annuel">Annuel (Dh)</label>
-                                    <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="180 000" value="180 000">
-                                    <div class="text-xs text-slate-600 text-right mt-1" id="brut-annuel-eur">≈ 16 667 €</div>
+                                    <input type="text" inputmode="decimal" id="brut-annuel" class="input-salary" value="180 000">
+                                    <div class="text-xs text-slate-600 text-right mt-1" id="brut-annuel-eur" data-depend>≈ 16 667 €</div>
                                 </div>
                                 <div>
                                     <label class="salary-label" for="brut-mensuel">Mensuel (Dh)</label>
-                                    <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="15 000" value="15 000">
-                                    <div class="text-xs text-slate-600 text-right mt-1" id="brut-mensuel-eur">≈ 1 389 €</div>
+                                    <input type="text" inputmode="decimal" id="brut-mensuel" class="input-salary" value="15 000">
+                                    <div class="text-xs text-slate-600 text-right mt-1" id="brut-mensuel-eur" data-depend>≈ 1 389 €</div>
                                 </div>
                                 <div>
                                     <label class="salary-label" for="brut-horaire">Horaire (Dh)</label>
-                                    <input type="text" inputmode="numeric" id="brut-horaire" class="input-salary" placeholder="86,54" value="86,54">
-                                    <div class="text-xs text-slate-600 text-right mt-1" id="brut-horaire-eur">≈ 8,01 €</div>
+                                    <input type="text" inputmode="decimal" id="brut-horaire" class="input-salary" value="86,54">
+                                    <div class="text-xs text-slate-600 text-right mt-1" id="brut-horaire-eur" data-depend>≈ 8,01 €</div>
                                 </div>
                             </div>
                             <!-- Slider -->
@@ -507,21 +507,21 @@
                                 <span class="font-semibold text-slate-800">Salaire Net</span>
                                 <span class="text-xs text-slate-600">(après IR)</span>
                             </div>
-                            <div class="grid grid-cols-3 gap-3">
-                                <div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <div class="col-span-2 sm:col-span-1">
                                     <label class="salary-label" for="net-annuel">Annuel (Dh)</label>
-                                    <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="145 000">
-                                    <div class="text-xs text-slate-600 text-right mt-1" id="net-annuel-eur">≈ 13 426 €</div>
+                                    <input type="text" inputmode="decimal" id="net-annuel" class="input-salary input-salary-net">
+                                    <div class="text-xs text-slate-600 text-right mt-1" id="net-annuel-eur" data-depend>≈ 13 426 €</div>
                                 </div>
                                 <div>
                                     <label class="salary-label" for="net-mensuel">Mensuel (Dh)</label>
-                                    <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="12 083">
-                                    <div class="text-xs text-slate-600 text-right mt-1" id="net-mensuel-eur">≈ 1 119 €</div>
+                                    <input type="text" inputmode="decimal" id="net-mensuel" class="input-salary input-salary-net">
+                                    <div class="text-xs text-slate-600 text-right mt-1" id="net-mensuel-eur" data-depend>≈ 1 119 €</div>
                                 </div>
                                 <div>
                                     <label class="salary-label" for="net-horaire">Horaire (Dh)</label>
-                                    <input type="text" inputmode="numeric" id="net-horaire" class="input-salary input-salary-net" placeholder="69,71">
-                                    <div class="text-xs text-slate-600 text-right mt-1" id="net-horaire-eur">≈ 6,45 €</div>
+                                    <input type="text" inputmode="decimal" id="net-horaire" class="input-salary input-salary-net">
+                                    <div class="text-xs text-slate-600 text-right mt-1" id="net-horaire-eur" data-depend>≈ 6,45 €</div>
                                 </div>
                             </div>
                         </div>
@@ -530,9 +530,9 @@
                         <div class="bg-slate-50 rounded-xl p-4 mt-2">
                             <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
                                 <!-- Situation familiale -->
-                                <div class="flex-1">
+                                <div class="flex-1 ns-statut-zone">
                                     <label class="block text-xs font-medium text-slate-600 mb-2">Situation familiale</label>
-                                    <div class="flex bg-white rounded-lg p-1 border border-slate-200">
+                                    <div class="ns-statut flex bg-white rounded-lg p-1 border border-slate-200">
                                         <button type="button" id="btn-celibataire" onclick="setSituation('celibataire')" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-emerald-700 text-white shadow-sm">
                                             <iconify-icon icon="lucide:user" width="16"></iconify-icon>
                                             <span>Célibataire</span>
@@ -567,7 +567,7 @@
                     </div>
 
                     <!-- Right Column: Chart -->
-                    <div class="lg:col-span-2 flex items-start justify-center">
+                    <div class="lg:col-span-2 flex items-start justify-center" data-depend>
                         <div class="chart-container">
                             <canvas id="chart" width="280" height="280"></canvas>
                             <div class="text-center mt-4">
@@ -598,10 +598,10 @@
 
             <section id="en-bref" class="bg-brand-50 border border-brand-100 rounded-xl p-6 mt-8">
                 <h2 class="text-lg font-bold text-slate-900 mb-3">L&#x27;essentiel sur le salaire net marocain en 2026</h2>
-                <p class="text-slate-700 leading-relaxed">Un salarié marocain du secteur privé conserve entre 75 et 85&nbsp;% de son salaire brut, selon son niveau de rémunération. Les cotisations pèsent peu&nbsp;: 4,48&nbsp;% de CNSS sur une assiette plafonnée à 6&nbsp;000&nbsp;MAD par mois et 2,26&nbsp;% d'AMO sans plafond. L'essentiel de l'écart vient de l'impôt sur le revenu, dont le taux marginal atteint 37&nbsp;% au-delà de 180&nbsp;000&nbsp;MAD par an. Au SMIG, soit 3&nbsp;422,72 MAD bruts par mois en 2026, aucun impôt n'est dû et le net avoisine 3&nbsp;192 MAD. À 15&nbsp;000 MAD bruts, il reste environ 12&nbsp;324 MAD. À 40&nbsp;000 MAD, le net tombe à près de 27&nbsp;824 MAD, soit 70&nbsp;% du brut&nbsp;: passé les plafonds, la charge devient presque exclusivement fiscale.</p>
+                <p class="text-slate-700 leading-relaxed">Un salarié marocain du secteur privé conserve entre 75 et 85&nbsp;% de son salaire brut, selon son niveau de rémunération. Les cotisations pèsent peu&nbsp;: 4,48&nbsp;% de CNSS sur une assiette plafonnée à 6&nbsp;000&nbsp;MAD par mois et 2,26&nbsp;% d'AMO sans plafond. L'essentiel de l'écart vient de l'impôt sur le revenu, dont le taux marginal atteint 37&nbsp;% au-delà de 180&nbsp;000&nbsp;MAD par an. Au SMIG, soit 3&nbsp;422,72 MAD bruts par mois en 2026, aucun impôt n'est dû et le net avoisine 3&nbsp;192 MAD. À 15&nbsp;000 MAD bruts, il reste environ 12&nbsp;324 MAD. À 40&nbsp;000 MAD, le net tombe à près de 27&nbsp;824 MAD, soit 70&nbsp;% du brut&nbsp;: passé les plafonds, la charge devient presque exclusivement fiscale.</p>
             </section>
             <!-- Détails Breakdown -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8" data-depend>
                 <h2 class="font-semibold text-slate-800 mb-4">Détail des cotisations et impôts <span class="text-sm font-normal text-slate-600">(mensuel)</span></h2>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
@@ -663,11 +663,11 @@
                     <div class="prose prose-slate max-w-none text-sm text-slate-600">
                         <p>Le salaire net au Maroc est calculé en déduisant les cotisations sociales et l'impôt sur le revenu :</p>
                         <ul class="mt-4 space-y-2">
-                            <li><strong>CNSS</strong> : 4,48% du brut, plafonné à 6 000 MAD/mois</li>
+                            <li><strong>CNSS</strong> : 4,48% du brut, plafonné à 6 000 MAD/mois</li>
                             <li><strong>AMO</strong> : 2,26% du brut, sans plafond</li>
-                            <li><strong>Frais professionnels</strong> : déduction de 35% jusqu'à 78 000 MAD de brut annuel, 25% au-delà (max 35 000 MAD/an)</li>
+                            <li><strong>Frais professionnels</strong> : déduction de 35% jusqu'à 78 000 MAD de brut annuel, 25% au-delà (max 35 000 MAD/an)</li>
                             <li><strong>IR</strong> : barème progressif de 0% à 37%</li>
-                            <li><strong>Abattement familial</strong> : 600 MAD/an par personne à charge (max 3 600 MAD)</li>
+                            <li><strong>Abattement familial</strong> : 600 MAD/an par personne à charge (max 3 600 MAD)</li>
                         </ul>
                         <p class="mt-4">Le taux de prélèvement global varie selon le salaire : plus le salaire est élevé, plus le taux marginal d'IR augmente.</p>
                     </div>
@@ -682,10 +682,10 @@
                         <p>Au Maroc, le passage du <strong>salaire brut au salaire net</strong> implique plusieurs prélèvements obligatoires. En 2026, un salarié du secteur privé voit environ <strong>15 à 25%</strong> de son salaire brut prélevé selon son niveau de revenus.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Les cotisations sociales au Maroc</h3>
-                        <p>La <strong>CNSS</strong> (Caisse Nationale de Sécurité Sociale) prélève 4,48% du salaire brut, mais ce taux s'applique uniquement jusqu'à un plafond de 6 000 MAD par mois. L'<strong>AMO</strong> (Assurance Maladie Obligatoire) représente 2,26% sans plafond.</p>
+                        <p>La <strong>CNSS</strong> (Caisse Nationale de Sécurité Sociale) prélève 4,48% du salaire brut, mais ce taux s'applique uniquement jusqu'à un plafond de 6 000 MAD par mois. L'<strong>AMO</strong> (Assurance Maladie Obligatoire) représente 2,26% sans plafond.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">L'impôt sur le revenu (IR)</h3>
-                        <p>L'IR au Maroc utilise un <strong>barème progressif</strong> allant de 0% à 37%. Les revenus inférieurs à 40 000 MAD/an sont exonérés. L'abattement familial permet de réduire l'impôt de 600 MAD par personne à charge.</p>
+                        <p>L'IR au Maroc utilise un <strong>barème progressif</strong> allant de 0% à 37%. Les revenus inférieurs à 40 000 MAD/an sont exonérés. L'abattement familial permet de réduire l'impôt de 600 MAD par personne à charge.</p>
                     </div>
                 </div>
             </section>
@@ -772,7 +772,7 @@
             <section class="mb-8">
                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Barème IR Maroc 2026</h2>
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="overflow-x-auto"><table class="w-full text-sm">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Barème IR Maroc 2026"><table class="w-full text-sm">
                         <thead class="bg-slate-50">
                             <tr>
                                 <th class="px-4 py-3 text-left font-semibold text-slate-700">Tranche de revenu annuel</th>
@@ -782,34 +782,34 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             <tr>
-                                <td class="px-4 py-3">0 - 40 000 MAD</td>
+                                <td class="px-4 py-3">0 - 40 000 MAD</td>
                                 <td class="px-4 py-3 text-center font-medium text-emerald-700">0%</td>
-                                <td class="px-4 py-3 text-right">0 MAD</td>
+                                <td class="px-4 py-3 text-right">0 MAD</td>
                             </tr>
                             <tr>
-                                <td class="px-4 py-3">40 001 - 60 000 MAD</td>
+                                <td class="px-4 py-3">40 001 - 60 000 MAD</td>
                                 <td class="px-4 py-3 text-center font-medium">10%</td>
-                                <td class="px-4 py-3 text-right">4 000 MAD</td>
+                                <td class="px-4 py-3 text-right">4 000 MAD</td>
                             </tr>
                             <tr>
-                                <td class="px-4 py-3">60 001 - 80 000 MAD</td>
+                                <td class="px-4 py-3">60 001 - 80 000 MAD</td>
                                 <td class="px-4 py-3 text-center font-medium">20%</td>
-                                <td class="px-4 py-3 text-right">10 000 MAD</td>
+                                <td class="px-4 py-3 text-right">10 000 MAD</td>
                             </tr>
                             <tr>
-                                <td class="px-4 py-3">80 001 - 100 000 MAD</td>
+                                <td class="px-4 py-3">80 001 - 100 000 MAD</td>
                                 <td class="px-4 py-3 text-center font-medium">30%</td>
-                                <td class="px-4 py-3 text-right">18 000 MAD</td>
+                                <td class="px-4 py-3 text-right">18 000 MAD</td>
                             </tr>
                             <tr>
-                                <td class="px-4 py-3">100 001 - 180 000 MAD</td>
+                                <td class="px-4 py-3">100 001 - 180 000 MAD</td>
                                 <td class="px-4 py-3 text-center font-medium">34%</td>
-                                <td class="px-4 py-3 text-right">22 000 MAD</td>
+                                <td class="px-4 py-3 text-right">22 000 MAD</td>
                             </tr>
                             <tr>
-                                <td class="px-4 py-3">Plus de 180 000 MAD</td>
+                                <td class="px-4 py-3">Plus de 180 000 MAD</td>
                                 <td class="px-4 py-3 text-center font-medium text-red-700">37%</td>
-                                <td class="px-4 py-3 text-right">27 400 MAD</td>
+                                <td class="px-4 py-3 text-right">27 400 MAD</td>
                             </tr>
                         </tbody>
                     </table></div>
@@ -844,9 +844,9 @@
                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Comprendre les cotisations CNSS en détail</h2>
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
                     <div class="prose prose-slate max-w-none text-sm text-slate-600 space-y-4">
-                        <p>La <strong>CNSS (Caisse Nationale de Sécurité Sociale)</strong> est l'organisme marocain chargé de gérer le régime de sécurité sociale des salariés du secteur privé. Les cotisations CNSS se décomposent en trois branches. Du côté du salarié, le taux global est de <strong>4,48%</strong> du salaire brut, plafonné à 6 000 MAD par mois. Du côté de l'employeur, les charges sont plus élevées : 8,98% pour les prestations sociales (plafonnées), 1,05% pour l'AMO patronale et 6,40% pour les allocations familiales (sans plafond). Au total, l'employeur supporte environ 16,43% de charges sociales.</p>
+                        <p>La <strong>CNSS (Caisse Nationale de Sécurité Sociale)</strong> est l'organisme marocain chargé de gérer le régime de sécurité sociale des salariés du secteur privé. Les cotisations CNSS se décomposent en trois branches. Du côté du salarié, le taux global est de <strong>4,48%</strong> du salaire brut, plafonné à 6 000 MAD par mois. Du côté de l'employeur, les charges sont plus élevées : 8,98% pour les prestations sociales (plafonnées), 1,05% pour l'AMO patronale et 6,40% pour les allocations familiales (sans plafond). Au total, l'employeur supporte environ 16,43% de charges sociales.</p>
 
-                        <p>Le <strong>plafond de 6 000 MAD</strong> signifie que si votre salaire brut dépasse ce montant, vos cotisations CNSS salariales restent figées à 268,80 MAD par mois (6 000 x 4,48%). Ce plafonnement a un double effet : il limite vos cotisations, mais il limite aussi vos droits futurs à la retraite CNSS, celle-ci étant calculée sur la base du salaire moyen plafonné des 8 dernières années. Pour les salariés dont la rémunération dépasse significativement le plafond, il est recommandé de souscrire une retraite complémentaire via un contrat d'assurance ou un organisme de prévoyance.</p>
+                        <p>Le <strong>plafond de 6 000 MAD</strong> signifie que si votre salaire brut dépasse ce montant, vos cotisations CNSS salariales restent figées à 268,80 MAD par mois (6 000 x 4,48%). Ce plafonnement a un double effet : il limite vos cotisations, mais il limite aussi vos droits futurs à la retraite CNSS, celle-ci étant calculée sur la base du salaire moyen plafonné des 8 dernières années. Pour les salariés dont la rémunération dépasse significativement le plafond, il est recommandé de souscrire une retraite complémentaire via un contrat d'assurance ou un organisme de prévoyance.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">L'AMO : couverture maladie obligatoire</h3>
                         <p>L'<strong>AMO (Assurance Maladie Obligatoire)</strong>, gérée par la CNSS pour le secteur privé, est prélevée au taux de <strong>2,26%</strong> sans plafond. Elle couvre les frais médicaux, les hospitalisations, les médicaments et les soins dentaires, avec un taux de remboursement variable selon la nature des soins (généralement entre 70% et 90% du tarif national de référence). Les affections de longue durée (ALD) bénéficient d'une prise en charge à 100%. Depuis la généralisation de la couverture médicale, l'AMO s'est étendue progressivement aux non-salariés et aux travailleurs indépendants.</p>
@@ -861,7 +861,7 @@
                     <div class="prose prose-slate max-w-none text-sm text-slate-600 space-y-4">
                         <p>L'impôt sur le revenu (IR) marocain fonctionne selon un barème progressif à six tranches. Cela signifie que chaque tranche de revenu est imposée à un taux différent : seule la portion de revenu dépassant le seuil d'une tranche est soumise au taux correspondant. Le calcul se fait sur le <strong>revenu net imposable annuel</strong>, c'est-à-dire après déduction des cotisations sociales et de l'abattement pour frais professionnels de 35% ou 25%.</p>
 
-                        <p>En pratique, un salarié gagnant 10 000 MAD brut par mois aura un revenu net imposable mensuel d'environ 7 005 MAD (après CNSS, AMO et frais professionnels de 25%). Sur une base annuelle de 84 062 MAD, l'IR brut s'élève à environ 7 219 MAD, soit un taux effectif d'environ 6% du brut. Après déduction de l'abattement familial, l'IR net est encore réduit. Ce taux effectif est bien inférieur au taux marginal de 30% qui s'applique à cette tranche, grâce au mécanisme de progressivité.</p>
+                        <p>En pratique, un salarié gagnant 10 000 MAD brut par mois aura un revenu net imposable mensuel d'environ 7 005 MAD (après CNSS, AMO et frais professionnels de 25%). Sur une base annuelle de 84 062 MAD, l'IR brut s'élève à environ 7 219 MAD, soit un taux effectif d'environ 6% du brut. Après déduction de l'abattement familial, l'IR net est encore réduit. Ce taux effectif est bien inférieur au taux marginal de 30% qui s'applique à cette tranche, grâce au mécanisme de progressivité.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Comment les primes et indemnités sont imposées</h3>
                         <p>Les <strong>primes</strong> (prime d'ancienneté, prime de rendement, 13e mois, gratifications) sont soumises à l'ensemble des prélèvements : CNSS, AMO et IR. Elles s'ajoutent au salaire de base pour former le brut imposable. La prime d'ancienneté, bien qu'obligatoire selon le Code du travail, n'est pas exonérée. En revanche, certaines <strong>indemnités</strong> bénéficient d'un traitement fiscal particulier. L'indemnité de déplacement est exonérée si elle correspond à des frais réellement engagés et justifiés. L'indemnité de représentation est également exonérée sous conditions. Les indemnités de licenciement et de départ volontaire sont exonérées d'IR dans la limite de certains plafonds définis par la loi.</p>
@@ -874,11 +874,11 @@
                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Salaires moyens par secteur au Maroc</h2>
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
                     <div class="prose prose-slate max-w-none text-sm text-slate-600 space-y-4">
-                        <p>Les niveaux de rémunération au Maroc varient considérablement selon le secteur d'activité, le niveau d'expérience et la région. Le <strong>SMIG mensuel</strong> s'établit à 3 422,72 MAD pour 191 heures (17,92 MAD de l'heure depuis janvier 2026) dans le secteur non agricole. Dans le <strong>secteur offshore et BPO</strong> (centres d'appels, externalisation), les salaires d'entrée se situent entre 4 000 et 6 000 MAD brut, avec des perspectives d'évolution vers 8 000 à 12 000 MAD pour les superviseurs et responsables d'équipe.</p>
+                        <p>Les niveaux de rémunération au Maroc varient considérablement selon le secteur d'activité, le niveau d'expérience et la région. Le <strong>SMIG mensuel</strong> s'établit à 3 422,72 MAD pour 191 heures (17,92 MAD de l'heure depuis janvier 2026) dans le secteur non agricole. Dans le <strong>secteur offshore et BPO</strong> (centres d'appels, externalisation), les salaires d'entrée se situent entre 4 000 et 6 000 MAD brut, avec des perspectives d'évolution vers 8 000 à 12 000 MAD pour les superviseurs et responsables d'équipe.</p>
 
-                        <p>Le <strong>secteur bancaire et assurantiel</strong> offre des rémunérations plus attractives : un chargé de clientèle débute autour de 7 000 à 10 000 MAD, tandis qu'un directeur d'agence peut atteindre 20 000 à 35 000 MAD. Les <strong>technologies de l'information</strong> connaissent une forte croissance salariale : un développeur junior démarre à 8 000-12 000 MAD, un ingénieur confirmé gagne entre 15 000 et 25 000 MAD, et les profils spécialisés (data science, cybersécurité, cloud) peuvent négocier au-delà de 30 000 MAD.</p>
+                        <p>Le <strong>secteur bancaire et assurantiel</strong> offre des rémunérations plus attractives : un chargé de clientèle débute autour de 7 000 à 10 000 MAD, tandis qu'un directeur d'agence peut atteindre 20 000 à 35 000 MAD. Les <strong>technologies de l'information</strong> connaissent une forte croissance salariale : un développeur junior démarre à 8 000-12 000 MAD, un ingénieur confirmé gagne entre 15 000 et 25 000 MAD, et les profils spécialisés (data science, cybersécurité, cloud) peuvent négocier au-delà de 30 000 MAD.</p>
 
-                        <p>L'<strong>industrie automobile</strong>, devenue premier secteur exportateur du Maroc, propose des salaires de techniciens entre 5 000 et 12 000 MAD et des salaires d'ingénieurs entre 12 000 et 25 000 MAD. Le <strong>secteur pharmaceutique</strong> et l'<strong>agroalimentaire</strong> offrent des niveaux similaires pour les cadres. Enfin, dans les <strong>multinationales</strong> implantées à Casablanca ou Tanger, les packages incluent souvent une mutuelle complémentaire, des primes sur objectifs et des avantages en nature qui peuvent représenter 15 à 30% du salaire brut de base.</p>
+                        <p>L'<strong>industrie automobile</strong>, devenue premier secteur exportateur du Maroc, propose des salaires de techniciens entre 5 000 et 12 000 MAD et des salaires d'ingénieurs entre 12 000 et 25 000 MAD. Le <strong>secteur pharmaceutique</strong> et l'<strong>agroalimentaire</strong> offrent des niveaux similaires pour les cadres. Enfin, dans les <strong>multinationales</strong> implantées à Casablanca ou Tanger, les packages incluent souvent une mutuelle complémentaire, des primes sur objectifs et des avantages en nature qui peuvent représenter 15 à 30% du salaire brut de base.</p>
 
                         <h3 class="text-base font-semibold text-slate-800 mt-6">Conseils pour la négociation salariale au Maroc</h3>
                         <p>Lors d'une négociation salariale au Maroc, il est essentiel de raisonner en <strong>salaire net</strong> plutôt qu'en brut, car c'est le montant que vous percevrez réellement. Renseignez-vous sur les grilles salariales de votre secteur via les enquêtes de rémunération (Rekrute, Diorh, ReKrute Salary Survey). N'oubliez pas de négocier le <strong>package global</strong> : mutuelle, prime de transport, prime de 13e mois, tickets restaurant et possibilité de télétravail ont une valeur économique réelle. La prime d'ancienneté étant automatique, elle ne constitue pas un levier de négociation. Enfin, dans un marché de l'emploi où les profils qualifiés sont recherchés, les marges de négociation sont réelles : les entreprises marocaines anticipent une marge de 10 à 20% entre leur première offre et le salaire final agréé.</p>
@@ -930,7 +930,7 @@
                         <h3 class="font-semibold text-slate-800">Un salarié au SMIG paie-t-il de l&#x27;impôt ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non. Avec un brut mensuel de 3&nbsp;422,72 MAD, les cotisations retirent près de 231 MAD et le revenu net imposable reste bien en dessous du seuil de 40&nbsp;000&nbsp;MAD par an en deçà duquel l'IR est nul. Le net avoisine donc 3&nbsp;192 MAD, la totalité de l'écart provenant des seules cotisations sociales.</p>
+                    <p class="text-slate-600 mt-3">Non. Avec un brut mensuel de 3&nbsp;422,72 MAD, les cotisations retirent près de 231 MAD et le revenu net imposable reste bien en dessous du seuil de 40&nbsp;000&nbsp;MAD par an en deçà duquel l'IR est nul. Le net avoisine donc 3&nbsp;192 MAD, la totalité de l'écart provenant des seules cotisations sociales.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -948,10 +948,10 @@
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Que compare-t-on avec un cadre supérieur à 40 000 MAD par mois ?</h3>
+                        <h3 class="font-semibold text-slate-800">Que compare-t-on avec un cadre supérieur à 40 000 MAD par mois ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">À ce niveau, les cotisations ne retirent plus qu'environ 1&nbsp;173&nbsp;MAD, la CNSS étant plafonnée depuis longtemps, tandis que l'IR prélève près de 11&nbsp;004 MAD. Le net s'établit autour de 27&nbsp;824 MAD, soit environ 70&nbsp;% du brut : la charge est devenue presque exclusivement fiscale.</p>
+                    <p class="text-slate-600 mt-3">À ce niveau, les cotisations ne retirent plus qu'environ 1&nbsp;173&nbsp;MAD, la CNSS étant plafonnée depuis longtemps, tandis que l'IR prélève près de 11&nbsp;004 MAD. Le net s'établit autour de 27&nbsp;824 MAD, soit environ 70&nbsp;% du brut : la charge est devenue presque exclusivement fiscale.</p>
                 </details>
                 </div>
             </section>
@@ -1041,6 +1041,7 @@
     </footer>
 
     <script src="/assets/js/mesure.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // === CONFIGURATION ===
         const CNSS_RATE = 0.0448;
@@ -1105,7 +1106,9 @@
         // === UTILITIES ===
         const formatNumber = (num) => Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
         const formatDecimal = (num) => num.toFixed(2).replace('.', ',');
-        const parseNumber = (str) => parseFloat(str.replace(/\s/g, '').replace(',', '.')) || 0;
+        const parseNumber = (str) => NSSaisie.lire(str).valeur || 0; // assets/js/saisie.js
+        // Vide, négatif ou illisible : arrêté avant le calcul, les autres montants vidés, le graphique masqué.
+        NSSaisie.brancher([['brut-annuel', 'brut-mensuel', 'brut-horaire', 'net-annuel', 'net-mensuel', 'net-horaire']]);
 
         // === STATE ===
         let isUpdating = false;
@@ -1531,12 +1534,11 @@
         // Situation et enfants gérés par setSituation() et changeEnfants()
 
         function formatInputNumber(val) {
-            const clean = val.replace(/\s/g, '').replace(/[^\d]/g, '');
-            return clean ? clean.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+            return val; // la chaîne tapée est gardée telle quelle ; mise en forme à la sortie du champ
         }
 
         function formatInputDecimal(val) {
-            return val.replace(/[^\d,\.]/g, '').replace('.', ',');
+            return val; // la chaîne tapée est gardée telle quelle ; mise en forme à la sortie du champ
         }
 
         // === INIT ===

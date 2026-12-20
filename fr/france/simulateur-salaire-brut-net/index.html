@@ -485,11 +485,11 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="salary-label" for="brut-annuel">Annuel (€)</label>
-                                    <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="36 000" value="36 000">
+                                    <input type="text" inputmode="decimal" id="brut-annuel" class="input-salary" value="36 000">
                                 </div>
                                 <div>
                                     <label class="salary-label" for="brut-mensuel">Mensuel (€)</label>
-                                    <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="3 000" value="3 000">
+                                    <input type="text" inputmode="decimal" id="brut-mensuel" class="input-salary" value="3 000">
                                 </div>
                             </div>
                             <!-- Slider -->
@@ -515,18 +515,18 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="salary-label" for="net-annuel">Annuel (€)</label>
-                                    <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="28 498">
+                                    <input type="text" inputmode="decimal" id="net-annuel" class="input-salary input-salary-net">
                                 </div>
                                 <div>
                                     <label class="salary-label" for="net-mensuel">Mensuel (€)</label>
-                                    <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="2 375">
+                                    <input type="text" inputmode="decimal" id="net-mensuel" class="input-salary input-salary-net">
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right: Pie Chart (1 col) -->
-                    <div class="flex flex-col items-center">
+                    <div class="flex flex-col items-center" data-depend>
                         <div class="relative">
                             <canvas id="pie-chart" width="180" height="180"></canvas>
                             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -562,9 +562,9 @@
                             <!-- Première ligne : Statut + Heures -->
                             <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-4">
                                 <!-- Statut professionnel -->
-                                <div class="flex-1">
+                                <div class="flex-1 ns-statut-zone">
                                     <label class="block text-xs font-medium text-slate-600 mb-2">Statut professionnel</label>
-                                    <div class="flex bg-white rounded-lg p-1 border border-slate-200">
+                                    <div class="ns-statut flex bg-white rounded-lg p-1 border border-slate-200">
                                         <button type="button" id="btn-smic" onclick="setSMIC()" class="flex-1 flex items-center justify-center gap-1 px-2 py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50">
                                             <iconify-icon icon="lucide:badge-euro" width="16"></iconify-icon>
                                             <span>SMIC</span>
@@ -659,7 +659,7 @@
                 <p class="text-slate-700 leading-relaxed">En France, le salaire net s'obtient en retirant du brut les cotisations sociales salariales&nbsp;: retraite de base, retraite complémentaire Agirc-Arrco, CSG et CRDS. Elles représentent environ 21&nbsp;% du brut, pour un non-cadre comme pour un cadre&nbsp;: seule la cotisation APEC de 0,024&nbsp;%, réservée aux cadres, les distingue, et la tranche 2 de la retraite complémentaire s'applique à tous au-delà du plafond de la Sécurité sociale. Le net ainsi calculé est le net avant impôt&nbsp;: le prélèvement à la source vient s'y ajouter, selon un taux propre à votre foyer. Concrètement, 3&nbsp;500&nbsp;EUR bruts mensuels laissent environ 2&nbsp;770&nbsp;EUR nets à un cadre, et le SMIC, fixé à 1&nbsp;897,35&nbsp;EUR bruts pour 35 heures depuis le 1er décembre 2026, correspond à près de 1&nbsp;502&nbsp;EUR nets. Le taux exact dépend de la convention collective, de la mutuelle d'entreprise et du plafond de la Sécurité sociale.</p>
             </section>
             <!-- Détails Breakdown -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8" data-depend>
                 <h2 class="font-semibold text-slate-800 mb-4">Détail des cotisations <span class="text-sm font-normal text-slate-600">(mensuel)</span></h2>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
@@ -726,7 +726,7 @@
 
                         <p><strong>Les cotisations de retraite</strong> comprennent la retraite de base (6,90&nbsp;% jusqu'au plafond de la Sécurité sociale et 0,40&nbsp;% sur la totalité) et la retraite complémentaire Agirc-Arrco (3,15&nbsp;% plus 0,86&nbsp;% de CEG jusqu'au plafond). Ces taux sont les mêmes pour un <strong>salaire net non-cadre</strong> et un <strong>salaire net cadre</strong>&nbsp;: sous le plafond, elles représentent environ 11,3&nbsp;% du brut.</p>
 
-                        <p><strong>L'assurance chômage</strong> n'est plus prélevée sur le salaire depuis octobre 2018 : seul l'employeur cotise, au taux de 4,00 % en 2026.</p>
+                        <p><strong>L'assurance chômage</strong> n'est plus prélevée sur le salaire depuis octobre 2018 : seul l'employeur cotise, au taux de 4,00 % en 2026.</p>
 
                         <p><strong>L'assurance maladie</strong> n'est pas prélevée sur le salaire (hors Alsace-Moselle)&nbsp;: elle est financée par l'employeur et par la CSG.</p>
 
@@ -752,8 +752,7 @@
             <section class="mb-8">
                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Tableau des taux de cotisations salariales 2026</h2>
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Tableau des taux de cotisations salariales 2026"><table class="w-full text-sm">
                             <thead class="bg-slate-50 border-b border-slate-200">
                                 <tr>
                                     <th class="text-left px-4 py-3 font-semibold text-slate-700">Type de cotisation</th>
@@ -881,19 +880,19 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Brut mensuel</span>
-                                <span class="font-medium">1 897 €</span>
+                                <span class="font-medium">1 897 €</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-600">Cotisations (~21%)</span>
-                                <span class="font-medium text-red-700">-395 €</span>
+                                <span class="font-medium text-red-700">-395 €</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Net avant impôt</span>
-                                <span class="font-bold text-emerald-700">1 502 €</span>
+                                <span class="font-bold text-emerald-700">1 502 €</span>
                             </div>
                             <div class="flex justify-between text-slate-600 text-xs">
                                 <span>Après PAS (0%)</span>
-                                <span>≈ 1 502 €</span>
+                                <span>≈ 1 502 €</span>
                             </div>
                         </div>
                     </div>
@@ -999,7 +998,7 @@
                             <iconify-icon icon="lucide:chevron-down" width="18" class="text-slate-600 group-open:rotate-180 transition-transform"></iconify-icon>
                         </summary>
                         <div class="px-4 pb-4 text-sm text-slate-600">
-                            Le SMIC net mensuel en 2026 est d'environ <strong>1 502 €</strong> pour 35 heures hebdomadaires depuis le 1er décembre 2026. Cela correspond à un SMIC brut de <strong>1 897,35 €</strong> mensuel, soit <strong>12,51 €</strong> brut de l'heure (12,31 € et 1 867,02 € du 1er juin au 30 novembre 2026, 12,02 € et 1 823,03 € de janvier à mai). Le SMIC est revalorisé chaque 1er janvier, et en cours d'année lorsque l'inflation dépasse 2 %.
+                            Le SMIC net mensuel en 2026 est d'environ <strong>1 502 €</strong> pour 35 heures hebdomadaires depuis le 1er décembre 2026. Cela correspond à un SMIC brut de <strong>1 897,35 €</strong> mensuel, soit <strong>12,51 €</strong> brut de l'heure (12,31 € et 1 867,02 € du 1er juin au 30 novembre 2026, 12,02 € et 1 823,03 € de janvier à mai). Le SMIC est revalorisé chaque 1er janvier, et en cours d'année lorsque l'inflation dépasse 2 %.
                         </div>
                     </details>
                 </div>
@@ -1139,6 +1138,7 @@
     </footer>
 
     <script src="/assets/js/brut-net-fr.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script src="/assets/js/mesure.js"></script>
     <script>
         // === CONFIGURATION ===
@@ -1228,7 +1228,9 @@
         // === UTILITIES ===
         const formatNumber = (num) => Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
         const formatDecimal = (num) => num.toFixed(2).replace('.', ',');
-        const parseNumber = (str) => parseFloat(str.replace(/\s/g, '').replace(',', '.')) || 0;
+        const parseNumber = (str) => { const v = NSSaisie.lire(str).valeur; return v === null ? NaN : v; }; // assets/js/saisie.js
+        // Saisie vide ou invalide : arrêtée avant le calcul, les autres montants sont vidés (assets/js/saisie.js).
+        NSSaisie.brancher([['brut-annuel', 'brut-mensuel', 'brut-horaire', 'net-annuel', 'net-mensuel', 'net-horaire']]);
 
         // === CALCULATIONS ===
 
@@ -1289,12 +1291,13 @@
             const enCours = document.activeElement;
             const poser = (el, v) => { if (el && el !== enCours) el.value = v; };
 
-            poser(brutAnnuel, formatNumber(brutAn));
-            poser(brutMensuel, formatNumber(brutMois));
+            // Centimes gardés dans les champs (2 500,50 × 13 = 32 506,50) ; les montants du détail restent arrondis.
+            poser(brutAnnuel, NSSaisie.ecrire(brutAn));
+            poser(brutMensuel, NSSaisie.ecrire(brutMois));
             poser(brutHoraire, formatDecimal(brutH));
             brutSlider.value = Math.min(150000, Math.max(15000, brutAn));
-            poser(netAnnuel, formatNumber(netAn));
-            poser(netMensuel, formatNumber(netMois));
+            poser(netAnnuel, NSSaisie.ecrire(netAn));
+            poser(netMensuel, NSSaisie.ecrire(netMois));
             poser(netHoraire, formatDecimal(netH));
 
             updateUI(brutAn, nbMois);
@@ -1460,12 +1463,11 @@
         tempsPartielInput.addEventListener('input', () => updateTempsPartiel(tempsPartielInput.value));
 
         function formatInputNumber(val) {
-            const clean = val.replace(/\s/g, '').replace(/[^\d]/g, '');
-            return clean ? clean.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+            return val; // la chaîne tapée est gardée telle quelle ; mise en forme à la sortie du champ
         }
 
         function formatInputDecimal(val) {
-            return val.replace(/[^\d,\.]/g, '').replace('.', ',');
+            return val; // la chaîne tapée est gardée telle quelle ; mise en forme à la sortie du champ
         }
 
         // === INIT ===

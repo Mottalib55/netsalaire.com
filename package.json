@@ -6,7 +6,7 @@
   "scripts": {
     "build:css": "npx tailwindcss -i ./src/input.css -o ./assets/css/tailwind.min.css --minify",
     "watch:css": "npx tailwindcss -i ./src/input.css -o ./assets/css/tailwind.min.css --watch",
-    "test": "node scripts/test-brut-net-fr.mjs && node scripts/test-are-fr.mjs && node scripts/test-ir-maroc.mjs"
+    "test": "node scripts/test-saisie.mjs && node scripts/test-brut-net-fr.mjs && node scripts/test-are-fr.mjs && node scripts/test-ir-maroc.mjs"
   },
   "repository": {
     "type": "git",

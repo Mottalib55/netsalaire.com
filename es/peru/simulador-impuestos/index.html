@@ -438,11 +438,11 @@
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
                 <div class="mb-8">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-monthly">Ingreso Mensual</label>
                             <div class="relative">
-                                <input type="number" id="income-monthly" value="5000" min="0" max="10000000"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="5000" min="0" max="10000000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">PEN</span>
                             </div>
@@ -450,7 +450,7 @@
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2" for="income-annual">Ingreso Anual</label>
                             <div class="relative">
-                                <input type="number" id="income-annual" value="60000" min="0" max="10000000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="60000" min="0" max="10000000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-14 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">PEN</span>
                             </div>
@@ -459,8 +459,8 @@
                     <input type="range" id="income-slider" min="0" max="500000" step="5000" value="60000"
                            class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 touch-pan-x"
                            style="-webkit-appearance: none; padding: 8px 0;" aria-label="Ingreso Anual">
-                    <p class="text-xs text-slate-400 mt-2 text-right"><span id="conv-gross-usd">~$0</span></p>
-                    <p class="text-xs text-slate-400 mt-1 text-right"><span id="conv-gross-eur">~0 EUR</span></p>
+                    <p class="text-xs text-slate-400 mt-2 text-right" data-depend><span id="conv-gross-usd">~$0</span></p>
+                    <p class="text-xs text-slate-400 mt-1 text-right" data-depend><span id="conv-gross-eur">~0 EUR</span></p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
@@ -496,9 +496,9 @@
                     </div>
                 </div>
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+                <div class="ns-repartition-carte rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5" data-depend>
                     <h3 class="text-sm font-semibold text-slate-900 mb-4">Desglose de su ingreso</h3>
-                    <div class="flex items-center gap-6">
+                    <div class="ns-repartition flex items-center gap-6">
                         <div class="relative h-28 w-28 flex-shrink-0">
                             <div id="chart-donut" class="absolute inset-0 rounded-full transition-all duration-500" style="background: conic-gradient(#10b981 0% 60%, #6366f1 60% 80%, #f59e0b 80% 100%);"></div>
                             <div class="absolute inset-3 rounded-full bg-white flex items-center justify-center flex-col shadow-inner">
@@ -532,7 +532,7 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 mt-4">
+                <div class="bg-slate-50 rounded-xl p-4 mt-4" data-depend>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium text-slate-600">Carga Fiscal Total</span>
                         <span class="text-lg font-bold text-slate-900" id="total-tax">0 PEN</span>
@@ -587,8 +587,7 @@
                         <h4 class="font-semibold text-red-800 mb-2">Elija entre dos sistemas</h4>
                         <p class="text-xs text-red-700 mb-2">En Perú, los empleados deben elegir entre el sistema público de pensiones (ONP) o un fondo privado de pensiones (AFP).</p>
                     </div>
-                    <div class="overflow-x-auto my-3">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Elija entre dos sistemas"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Sistema</th>
@@ -657,8 +656,7 @@
                     </div>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-6 mb-3">Francia vs Perú: Comparación</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs border-collapse">
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Francia vs Perú: Comparación"><table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border p-2 text-left">Criterio</th>
@@ -824,6 +822,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimación orientativa: este sitio no sustituye una decisión de la administración ni el consejo de un profesional.</p><p>Actualizado el <time datetime="2026-12-16">16 de diciembre de 2026</time> · <a href="/fr/a-propos/#methodologie">Método de cálculo</a> · Publicado por <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Peru tax system 2024/2026
         // UIT 2026 (Unidad Impositiva Tributaria) = 5,500 PEN (D.S. 301-2025-EF)
@@ -859,7 +858,7 @@
         const PEN_TO_USD = 0.28; // Approximate conversion rate
 
         function getAnnualIncome() {
-            return parseFloat(document.getElementById('income-annual').value) || 0;
+            return NSSaisie.lire(document.getElementById('income-annual').value).valeur || 0;
         }
 
         function getPensionSystem() {
@@ -961,8 +960,9 @@
             document.getElementById('legend-social').textContent = socialPercent + '%';
         }
 
+        NSSaisie.brancher([['income-monthly', 'income-annual']]); // assets/js/saisie.js : séparateurs, signe moins refusé
         document.getElementById('income-monthly').addEventListener('input', function() {
-            const monthly = parseFloat(this.value) || 0;
+            const monthly = (NSSaisie.lire(this.value).valeur || 0);
             const annual = monthly * 12;
             document.getElementById('income-annual').value = Math.round(annual);
             document.getElementById('income-slider').value = Math.min(annual, 500000);
@@ -970,14 +970,14 @@
         });
 
         document.getElementById('income-annual').addEventListener('input', function() {
-            const annual = parseFloat(this.value) || 0;
+            const annual = (NSSaisie.lire(this.value).valeur || 0);
             document.getElementById('income-monthly').value = Math.round(annual / 12);
             document.getElementById('income-slider').value = Math.min(annual, 500000);
             calculate();
         });
 
         document.getElementById('income-slider').addEventListener('input', function() {
-            const annual = parseFloat(this.value) || 0;
+            const annual = (NSSaisie.lire(this.value).valeur || 0);
             document.getElementById('income-annual').value = annual;
             document.getElementById('income-monthly').value = Math.round(annual / 12);
             calculate();

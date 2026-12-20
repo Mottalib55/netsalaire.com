@@ -511,11 +511,11 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="salary-label" for="brut-annuel">Annual (€)</label>
-                                    <input type="text" inputmode="numeric" id="brut-annuel" class="input-salary" placeholder="36,000" value="36 000">
+                                    <input type="text" inputmode="decimal" id="brut-annuel" class="input-salary" value="36 000">
                                 </div>
                                 <div>
                                     <label class="salary-label" for="brut-mensuel">Monthly (€)</label>
-                                    <input type="text" inputmode="numeric" id="brut-mensuel" class="input-salary" placeholder="3,000" value="3 000">
+                                    <input type="text" inputmode="decimal" id="brut-mensuel" class="input-salary" value="3 000">
                                 </div>
                             </div>
                             <!-- Slider -->
@@ -541,18 +541,18 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="salary-label" for="net-annuel">Annual (€)</label>
-                                    <input type="text" inputmode="numeric" id="net-annuel" class="input-salary input-salary-net" placeholder="28,497">
+                                    <input type="text" inputmode="decimal" id="net-annuel" class="input-salary input-salary-net">
                                 </div>
                                 <div>
                                     <label class="salary-label" for="net-mensuel">Monthly (€)</label>
-                                    <input type="text" inputmode="numeric" id="net-mensuel" class="input-salary input-salary-net" placeholder="2,375">
+                                    <input type="text" inputmode="decimal" id="net-mensuel" class="input-salary input-salary-net">
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right: Pie Chart (1 col) -->
-                    <div class="flex flex-col items-center">
+                    <div class="flex flex-col items-center" data-depend>
                         <div class="relative">
                             <canvas id="pie-chart" width="180" height="180"></canvas>
                             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -588,9 +588,9 @@
                             <!-- First row: Status + Hours -->
                             <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-4">
                                 <!-- Professional status -->
-                                <div class="flex-1">
+                                <div class="flex-1 ns-statut-zone">
                                     <label class="block text-xs font-medium text-slate-500 mb-2">Professional status</label>
-                                    <div class="flex bg-white rounded-lg p-1 border border-slate-200">
+                                    <div class="ns-statut flex bg-white rounded-lg p-1 border border-slate-200">
                                         <button type="button" id="btn-smic" onclick="setSMIC()" class="flex-1 flex items-center justify-center gap-1 px-2 py-2 text-sm font-medium rounded-md transition-all duration-200 text-slate-600 hover:bg-slate-50">
                                             <iconify-icon icon="lucide:badge-euro" width="16"></iconify-icon>
                                             <span>Min.W</span>
@@ -673,7 +673,7 @@
             </div>
 
             <!-- Details Breakdown -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8" data-depend>
                 <h2 class="font-semibold text-slate-800 mb-4">Contributions breakdown <span class="text-sm font-normal text-slate-400">(monthly)</span></h2>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
@@ -681,32 +681,32 @@
                             <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
                             <span class="text-sm text-slate-600">Net Salary</span>
                         </div>
-                        <span class="text-sm font-semibold text-emerald-600" id="detail-net">2,375 €</span>
+                        <span class="text-sm font-semibold text-emerald-600" id="detail-net">2,375 €</span>
                     </div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <div class="w-3 h-3 rounded-full bg-blue-400"></div>
                             <span class="text-sm text-slate-600">Basic pension (old-age)</span>
                         </div>
-                        <span class="text-sm font-medium text-slate-700" id="detail-secu">-219 €</span>
+                        <span class="text-sm font-medium text-slate-700" id="detail-secu">-219 €</span>
                     </div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <div class="w-3 h-3 rounded-full bg-purple-400"></div>
                             <span class="text-sm text-slate-600">Supplementary pension</span>
                         </div>
-                        <span class="text-sm font-medium text-slate-700" id="detail-retraite">-120 €</span>
+                        <span class="text-sm font-medium text-slate-700" id="detail-retraite">-120 €</span>
                     </div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <div class="w-3 h-3 rounded-full bg-amber-400"></div>
                             <span class="text-sm text-slate-600">CSG and CRDS</span>
                         </div>
-                        <span class="text-sm font-medium text-slate-700" id="detail-chomage">-286 €</span>
+                        <span class="text-sm font-medium text-slate-700" id="detail-chomage">-286 €</span>
                     </div>
                     <div class="border-t pt-3 mt-3 flex items-center justify-between">
                         <span class="font-semibold text-slate-800">Total contributions</span>
-                        <span class="font-bold text-red-600" id="detail-cotis">-625 €</span>
+                        <span class="font-bold text-red-600" id="detail-cotis">-625 €</span>
                     </div>
                 </div>
             </div>
@@ -758,15 +758,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Monthly gross</span>
-                                <span class="font-medium">1,897 €</span>
+                                <span class="font-medium">1,897 €</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Contributions</span>
-                                <span class="font-medium text-red-600">-395 €</span>
+                                <span class="font-medium text-red-600">-395 €</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Monthly net</span>
-                                <span class="font-bold text-emerald-600">1,502 €</span>
+                                <span class="font-bold text-emerald-600">1,502 €</span>
                             </div>
                         </div>
                     </div>
@@ -778,15 +778,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Monthly gross</span>
-                                <span class="font-medium">3,500 €</span>
+                                <span class="font-medium">3,500 €</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Contributions</span>
-                                <span class="font-medium text-red-600">-730 €</span>
+                                <span class="font-medium text-red-600">-730 €</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Monthly net</span>
-                                <span class="font-bold text-emerald-600">2,770 €</span>
+                                <span class="font-bold text-emerald-600">2,770 €</span>
                             </div>
                         </div>
                     </div>
@@ -798,15 +798,15 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Monthly gross</span>
-                                <span class="font-medium">6,000 €</span>
+                                <span class="font-medium">6,000 €</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Contributions</span>
-                                <span class="font-medium text-red-600">-1,237 €</span>
+                                <span class="font-medium text-red-600">-1,237 €</span>
                             </div>
                             <div class="border-t pt-2 flex justify-between">
                                 <span class="font-semibold">Monthly net</span>
-                                <span class="font-bold text-emerald-600">4,763 €</span>
+                                <span class="font-bold text-emerald-600">4,763 €</span>
                             </div>
                         </div>
                     </div>
@@ -986,6 +986,7 @@
     </footer>
 
     <script src="/assets/js/brut-net-fr.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // === CONFIGURATION ===
         // 2026 rates and ceilings: assets/js/brut-net-fr.js (same engine as /fr/france/simulateur-salaire-brut-net/)
@@ -1063,7 +1064,9 @@
         // === UTILITIES ===
         const formatNumber = (num) => Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         const formatDecimal = (num) => num.toFixed(2);
-        const parseNumber = (str) => parseFloat(str.replace(/,/g, '').replace(/\s/g, '')) || 0;
+        const parseNumber = (str) => { const v = NSSaisie.lire(str).valeur; return v === null ? NaN : v; }; // assets/js/saisie.js
+        // Saisie vide ou invalide : arrêtée avant le calcul, les autres montants sont vidés (assets/js/saisie.js).
+        NSSaisie.brancher([['brut-annuel', 'brut-mensuel', 'brut-horaire', 'net-annuel', 'net-mensuel', 'net-horaire']]);
 
         // === CALCULATIONS ===
 function getTempsPartiel() {
@@ -1114,13 +1117,17 @@ function getTempsPartiel() {
             const netH = netAn / hoursYear;
 
             // Update all fields (with null checks for optional fields)
-            brutAnnuel.value = formatNumber(brutAn);
-            brutMensuel.value = formatNumber(brutMois);
-            if (brutHoraire) brutHoraire.value = formatDecimal(brutH);
+            // Never write into the field being typed in: it would drop a decimal point typed last (French page, RECETTE §17.2).
+            const enCours = document.activeElement;
+            const poser = (el, v) => { if (el && el !== enCours) el.value = v; };
+            // Centimes gardés dans les champs (2 500,50 × 13 = 32 506,50) ; les montants du détail restent arrondis.
+            poser(brutAnnuel, NSSaisie.ecrire(brutAn));
+            poser(brutMensuel, NSSaisie.ecrire(brutMois));
+            poser(brutHoraire, formatDecimal(brutH));
             brutSlider.value = Math.min(150000, Math.max(15000, brutAn));
-            netAnnuel.value = formatNumber(netAn);
-            netMensuel.value = formatNumber(netMois);
-            if (netHoraire) netHoraire.value = formatDecimal(netH);
+            poser(netAnnuel, NSSaisie.ecrire(netAn));
+            poser(netMensuel, NSSaisie.ecrire(netMois));
+            poser(netHoraire, formatDecimal(netH));
 
             updateUI(brutAn, nbMois);
         }
@@ -1269,12 +1276,11 @@ function getTempsPartiel() {
         tempsPartielInput.addEventListener('input', () => updateTempsPartiel(tempsPartielInput.value));
 
         function formatInputNumber(val) {
-            const clean = val.replace(/,/g, '').replace(/\s/g, '').replace(/[^\d]/g, '');
-            return clean ? parseInt(clean).toLocaleString('en-US') : '';
+            return val; // la chaîne tapée est gardée telle quelle ; mise en forme à la sortie du champ
         }
 
         function formatInputDecimal(val) {
-            return val.replace(/[^\d.]/g, '');
+            return val; // la chaîne tapée est gardée telle quelle ; mise en forme à la sortie du champ
         }
 
         // === INIT ===

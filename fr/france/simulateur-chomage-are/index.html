@@ -452,7 +452,7 @@
                         <input type="text" inputmode="decimal" autocomplete="off" id="salaire-brut" aria-describedby="equivalent-salaire err-salaire" class="input-field text-right pr-14" placeholder="3 000" value="3 000" oninput="saisirSalaire()" onblur="mettreEnForme()">
                         <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600">€</span>
                     </div>
-                    <p class="text-sm font-medium text-slate-700 mt-2" id="equivalent-salaire">soit 36 000 € brut par an</p>
+                    <p class="text-sm font-medium text-slate-700 mt-2" id="equivalent-salaire">soit 36 000 € brut par an</p>
                     <p class="text-xs text-red-700 mt-1 hidden" id="err-salaire" role="alert"></p>
                     <p class="text-xs text-slate-600 mt-2">Salaire brut habituel, primes comprises, sur la période travaillée. À temps partiel, saisissez le salaire réellement perçu.</p>
                 </div>
@@ -510,6 +510,7 @@
                     </select>
                 </div>
 
+                <p class="hidden mb-4 text-sm font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3" id="note-ignore">Mode détaillé ouvert : le salaire et la durée ci-dessus sont gardés mais ne comptent pas. Refermez le mode détaillé pour revenir au calcul simple.</p>
                 <!-- Mode détaillé -->
                 <details id="mode-detail" class="mb-6 border border-slate-200 rounded-lg p-4" ontoggle="calculate()">
                     <summary class="text-sm font-medium text-slate-700 cursor-pointer">Contrats discontinus, primes ou interruptions : mode détaillé</summary>
@@ -529,14 +530,14 @@
                     <div class="mt-3">
                         <label for="detail-sans" class="block text-sm font-medium text-slate-700 mb-1">Jours sans contrat entre le premier et le dernier contrat</label>
                         <input type="text" inputmode="numeric" id="detail-sans" aria-describedby="err-detail-sans" class="input-field text-right" placeholder="0" oninput="calculate()">
-                        <p class="text-xs text-slate-600 mt-1">Ils sont retenus dans la limite de 70 % des jours sous contrat.</p>
+                        <p class="text-xs text-slate-600 mt-1">Ils sont retenus dans la limite de 70 % des jours sous contrat.</p>
                         <p class="text-xs text-red-700 mt-1 hidden" id="err-detail-sans" role="alert"></p>
                     </div>
                 </details>
 
                 </div>
                 <div class="ns-pe-resultat">
-                <p class="text-xs text-slate-600 mb-3" id="hypotheses">Hypothèses : salaire régulier et emploi continu sur la période. Le salaire journalier de référence vaut alors le brut mensuel × 12 / 365.</p>
+                <p class="text-xs text-slate-600 mb-3" id="hypotheses">Base du calcul : salaire et durée saisis en haut. Hypothèses : salaire régulier et emploi continu sur la période. Le salaire journalier de référence vaut alors le brut mensuel × 12 / 365.</p>
                 <!-- Results -->
                 <div class="bg-gradient-to-br from-blue-50 to-brand-50 rounded-xl p-6 border border-blue-200" id="resultat" data-resultat aria-live="polite">
                     <div class="hidden" id="message-resultat">
@@ -547,19 +548,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="text-center">
                             <p class="text-sm text-blue-700 mb-1">Allocation journalière</p>
-                            <p class="text-3xl font-bold text-blue-700" id="are-jour">56,22 €</p>
+                            <p class="text-3xl font-bold text-blue-700" id="are-jour">56,22 €</p>
                             <p class="text-xs text-slate-600 mt-1">brut / jour</p>
                         </div>
                         <div class="text-center">
                             <p class="text-sm text-blue-700 mb-1">Allocation mensuelle</p>
-                            <p class="text-3xl font-bold text-blue-700" id="are-mois">1 687 €</p>
+                            <p class="text-3xl font-bold text-blue-700" id="are-mois">1 687 €</p>
                             <p class="text-xs text-slate-600 mt-1">brut / mois (30 jours payés chaque mois)</p>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-blue-200 grid grid-cols-3 gap-4 text-center">
+                    <div class="mt-6 pt-4 border-t border-blue-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                         <div>
                             <p class="text-xs text-slate-600">Taux de remplacement</p>
-                            <p class="text-lg font-semibold text-slate-700" id="taux">57 %</p>
+                            <p class="text-lg font-semibold text-slate-700" id="taux">57 %</p>
                         </div>
                         <div>
                             <p class="text-xs text-slate-600">Durée des droits</p>
@@ -568,7 +569,7 @@
                         </div>
                         <div>
                             <p class="text-xs text-slate-600">Total brut estimé</p>
-                            <p class="text-lg font-semibold text-emerald-700" id="total">30 809 €</p>
+                            <p class="text-lg font-semibold text-emerald-700" id="total">30 809 €</p>
                         </div>
                     </div>
                     <p class="text-xs text-slate-600 mt-3" id="note-duree"></p>
@@ -584,17 +585,18 @@
                             <label for="csg" class="block text-xs font-medium text-slate-700 mb-1">CSG, selon votre revenu fiscal de référence</label>
                             <select id="csg" class="input-field" onchange="calculate()">
                                 <option value="">Je ne sais pas (fourchette)</option>
-                                <option value="normal">Taux normal 6,2 %</option>
-                                <option value="reduit">Taux réduit 3,8 %</option>
+                                <option value="normal">Taux normal 6,2 %</option>
+                                <option value="reduit">Taux réduit 3,8 %</option>
                                 <option value="exonere">Exonéré de CSG et de CRDS</option>
                             </select>
                         </div>
                         <div>
                             <label for="taux-impot" class="block text-xs font-medium text-slate-700 mb-1">Taux de prélèvement à la source (facultatif)</label>
                             <div class="relative">
-                                <input type="text" inputmode="decimal" id="taux-impot" class="input-field input-text-label text-right" placeholder="non renseigné" oninput="calculate()">
+                                <input type="text" inputmode="decimal" id="taux-impot" aria-describedby="err-taux" class="input-field input-text-label text-right" placeholder="non renseigné" oninput="calculate()">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">%</span>
                             </div>
+                            <p class="text-xs text-red-700 mt-1 hidden" id="err-taux" role="alert"></p>
                         </div>
                     </div>
                     <div class="mt-4 space-y-2 text-sm">
@@ -611,18 +613,18 @@
                     <details class="mt-3">
                         <summary class="text-sm text-slate-700 cursor-pointer">Détail des retenues par jour</summary>
                         <div class="mt-2 space-y-1 text-sm">
-                            <div class="flex justify-between gap-3"><span class="text-slate-600">Retraite complémentaire (3 % du salaire journalier de référence)</span><span class="text-slate-800" id="net-retraite">—</span></div>
-                            <div class="flex justify-between gap-3"><span class="text-slate-600">CSG (sur 98,25 % de l'allocation)</span><span class="text-slate-800" id="net-csg">—</span></div>
-                            <div class="flex justify-between gap-3"><span class="text-slate-600">CRDS (0,5 %)</span><span class="text-slate-800" id="net-crds">—</span></div>
+                            <div class="flex justify-between gap-3"><span class="text-slate-600">Retraite complémentaire (3 % du salaire journalier de référence)</span><span class="text-slate-800" id="net-retraite">—</span></div>
+                            <div class="flex justify-between gap-3"><span class="text-slate-600">CSG (sur 98,25 % de l'allocation)</span><span class="text-slate-800" id="net-csg">—</span></div>
+                            <div class="flex justify-between gap-3"><span class="text-slate-600">CRDS (0,5 %)</span><span class="text-slate-800" id="net-crds">—</span></div>
                         </div>
-                        <p class="text-xs text-slate-600 mt-2">Barèmes : allocation minimale 32,13 € et partie fixe 13,18 € depuis le 1er juillet 2025, sans revalorisation au 1er juillet 2026. La retenue retraite ne fait pas descendre l'allocation sous 32,13 € par jour. CSG et CRDS ne s'appliquent pas sous le SMIC journalier, 62,55 € depuis le 1er décembre 2026. Le régime local d'Alsace-Moselle n'est pas pris en compte.</p>
+                        <p class="text-xs text-slate-600 mt-2">Barèmes : allocation minimale 32,13 € et partie fixe 13,18 € depuis le 1er juillet 2025, sans revalorisation au 1er juillet 2026. La retenue retraite ne fait pas descendre l'allocation sous 32,13 € par jour. CSG et CRDS ne s'appliquent pas sous le SMIC journalier, 62,55 € depuis le 1er décembre 2026. Le régime local d'Alsace-Moselle n'est pas pris en compte.</p>
                     </details>
                 </div>
 
                 <!-- Reprise d'activité -->
                 <details class="mt-4 p-4 bg-white border border-slate-200 rounded-lg" id="bloc-reprise">
                     <summary class="font-semibold text-slate-800 cursor-pointer">Et si je reprends un emploi pendant mes droits ?</summary>
-                    <p class="text-xs text-slate-600 mt-3">France Travail retire de l'allocation du mois 70 % du salaire brut repris, puis paie le nombre de jours correspondant. Les jours non payés ne sont pas perdus.</p>
+                    <p class="text-xs text-slate-600 mt-3">France Travail retire de l'allocation du mois 70 % du salaire brut repris, puis paie le nombre de jours correspondant. Les jours non payés ne sont pas perdus.</p>
                     <p class="text-xs text-slate-700 mt-3 hidden" id="reprise-transmis">Le salaire de l'emploi repris vient du simulateur brut-net. Saisissez en haut de page votre ancien salaire et votre durée de travail : la comparaison se met à jour.</p>
                     <label for="reprise-salaire" class="block text-sm font-medium text-slate-700 mt-3 mb-1">Salaire brut mensuel de l'emploi repris</label>
                     <div class="relative">
@@ -657,14 +659,15 @@
                     <p class="text-xs text-slate-600 mt-1" id="aide-supra">Seulement la part qui dépasse l'indemnité légale de licenciement. L'indemnité légale elle-même ne compte pas.</p>
                     <label class="flex items-center gap-2 text-sm text-slate-700 mt-3"><input type="checkbox" id="debut-eco" onchange="calculate()"> Rupture pour motif économique (différé limité à 75 jours)</label>
                     <div id="debut-resultat" class="mt-3 space-y-2 text-sm">
-                        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem"><span class="text-slate-600">Différé spécifique (indemnités ÷ 111,8)</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-specifique">—</span></div>
-                        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem"><span class="text-slate-600">Différé congés payés (indemnité ÷ salaire journalier)</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-cp">—</span></div>
-                        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem"><span class="text-slate-600">Délai d'attente</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-attente">—</span></div>
-                        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem"><span class="text-slate-700 font-medium">Total avant le premier jour indemnisé</span><span class="font-bold text-blue-700 whitespace-nowrap" id="debut-total">—</span></div>
-                        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem"><span class="text-slate-700 font-medium">Premier jour indemnisé, au plus tôt</span><span class="font-bold text-blue-700 whitespace-nowrap" id="debut-date">—</span></div>
+                        <div class="flex flex-wrap justify-between gap-x-3"><span class="text-slate-600">Différé spécifique (indemnités ÷ 111,8)</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-specifique">—</span></div>
+                        <div class="flex flex-wrap justify-between gap-x-3"><span class="text-slate-600">Différé congés payés (indemnité ÷ salaire journalier)</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-cp">—</span></div>
+                        <div class="flex flex-wrap justify-between gap-x-3"><span class="text-slate-600">Délai d'attente</span><span class="font-medium text-slate-800 whitespace-nowrap" id="debut-attente">—</span></div>
+                        <div class="flex flex-wrap justify-between gap-x-3"><span class="text-slate-700 font-medium">Total avant le premier jour indemnisé</span><span class="font-bold text-blue-700 whitespace-nowrap" id="debut-total">—</span></div>
+                        <p class="text-xs text-slate-600">Date ci-dessous si vous êtes inscrit à France Travail avant la fin de ces délais et si le délai d'attente ne vous a pas déjà été appliqué dans les 12 derniers mois. Elle est comptée comme dans l'exemple de l'Unédic : fin du contrat + total des jours. Ce n'est pas la date du virement, qui arrive plus tard.</p>
+                        <div class="flex flex-wrap justify-between gap-x-3"><span class="text-slate-700 font-medium">Premier jour indemnisé, au plus tôt</span><span class="font-bold text-blue-700 whitespace-nowrap" id="debut-date">—</span></div>
                         <p class="text-xs text-slate-600" id="debut-note"></p>
                     </div>
-                    <p class="text-xs text-slate-600 mt-2">Règles Unédic : <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-dindemnisation-specifique-en-cas-dindemnites-supra-legales" class="underline" rel="noopener">différé spécifique</a> (fiche mise à jour le 5 octobre 2026 ; diviseur 111,8 pour 2026 ; 150 jours au plus, 75 pour un motif économique) et <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-conges-payes" class="underline" rel="noopener">différé congés payés</a> (fiche mise à jour le 26 août 2026 ; 30 jours au plus). Les jours sont comptés en nombre entier, comme dans l'exemple de l'Unédic (1 372 € ÷ 111,8 = 12 jours). Les différés ne réduisent pas vos droits : ils en repoussent le début. Le délai d'attente ne s'applique qu'une fois par période de 12 mois. Si vous vous inscrivez à France Travail après la fin des différés, les 7 jours partent de l'inscription. Non couverts : contrat de sécurisation professionnelle, caisses de congés payés, plusieurs fins de contrat sur 6 mois.</p>
+                    <p class="text-xs text-slate-600 mt-2">Règles Unédic : <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-dindemnisation-specifique-en-cas-dindemnites-supra-legales" class="underline" rel="noopener">différé spécifique</a> (fiche mise à jour le 5 octobre 2026 ; diviseur 111,8 pour 2026 ; 150 jours au plus, 75 pour un motif économique) et <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-conges-payes" class="underline" rel="noopener">différé congés payés</a> (fiche mise à jour le 26 août 2026 ; 30 jours au plus). Les jours sont comptés en nombre entier, comme dans l'exemple de l'Unédic (1 372 € ÷ 111,8 = 12 jours). Les différés ne réduisent pas vos droits : ils en repoussent le début. Le délai d'attente ne s'applique qu'une fois par période de 12 mois. Si vous vous inscrivez à France Travail après la fin des différés, les 7 jours partent de l'inscription. Non couverts : contrat de sécurisation professionnelle, caisses de congés payés, plusieurs fins de contrat sur 6 mois.</p>
                 </details>
 
                 <!-- Warning -->
@@ -695,7 +698,7 @@
                         <span class="font-medium text-slate-800" id="methode1">56,22 €</span>
                     </div>
                     <div class="flex justify-between items-center py-2 border-b border-slate-100">
-                        <span class="text-slate-600" id="libelle-methode2">Méthode 2 : 40,4 % du SJR + 13,18 €</span>
+                        <span class="text-slate-600" id="libelle-methode2">Méthode 2 : 40,4 % du SJR + 13,18 €</span>
                         <span class="font-medium text-slate-800" id="methode2">53,03 €</span>
                     </div>
                     <div class="flex justify-between items-center py-2">
@@ -723,11 +726,11 @@
                         <li><strong>57%</strong> du SJR</li>
                         <li><strong>40,4%</strong> du SJR + <strong>13,18 €</strong></li>
                     </ul>
-                    <p class="mt-2">L'ARE ne peut pas être inférieure à <strong>32,13 €/jour</strong> (temps plein) ni supérieure à <strong>75 % du SJR</strong>. À temps partiel, la partie fixe et le minimum sont réduits en proportion du temps de travail.</p>
+                    <p class="mt-2">L'ARE ne peut pas être inférieure à <strong>32,13 €/jour</strong> (temps plein) ni supérieure à <strong>75 % du SJR</strong>. À temps partiel, la partie fixe et le minimum sont réduits en proportion du temps de travail.</p>
 
                     <h3 class="text-base font-semibold text-slate-800 mt-4">3. Durée d'indemnisation</h3>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>Calcul</strong> : 75 % des jours calendaires de la période d'emploi, 182 jours au minimum (152 pour les saisonniers et les personnes jamais indemnisées depuis 20 ans)</li>
+                        <li><strong>Calcul</strong> : 75 % des jours calendaires de la période d'emploi, 182 jours au minimum (152 pour les saisonniers et les personnes jamais indemnisées depuis 20 ans)</li>
                         <li><strong>Moins de 55 ans</strong> : 548 jours au maximum (environ 18 mois)</li>
                         <li><strong>55-56 ans</strong> : 685 jours au maximum</li>
                         <li><strong>57 ans et plus</strong> : 822 jours au maximum</li>
@@ -855,14 +858,14 @@
                         <h3 class="font-semibold text-slate-800">Qu&#x27;est-ce que le salaire journalier de référence ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">C'est la base de tout le calcul : la somme des salaires bruts de la période de référence divisée par le nombre de jours calendaires compris entre le premier et le dernier contrat, les jours sans contrat étant retenus dans la limite de 70 % des jours travaillés. La période porte sur les vingt-quatre derniers mois, étendue à trente-six mois pour les personnes de 55 ans et plus. Primes et heures supplémentaires y sont intégrées, pas les indemnités de rupture.</p>
+                    <p class="text-slate-600 mt-3">C'est la base de tout le calcul : la somme des salaires bruts de la période de référence divisée par le nombre de jours calendaires compris entre le premier et le dernier contrat, les jours sans contrat étant retenus dans la limite de 70 % des jours travaillés. La période porte sur les vingt-quatre derniers mois, étendue à trente-six mois pour les personnes de 55 ans et plus. Primes et heures supplémentaires y sont intégrées, pas les indemnités de rupture.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">Combien de temps dure l&#x27;indemnisation ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">La durée d'indemnisation se compte en jours : 75 % des jours calendaires compris entre le premier et le dernier contrat de la période de référence, avec un minimum de 182 jours (152 pour les saisonniers et, depuis le 1er avril 2026, pour les personnes jamais indemnisées depuis 20 ans) et un maximum de 548 jours avant 55 ans, 685 jours à 55 et 56 ans et 822 jours à partir de 57 ans. Chaque mois, 30 jours sont payés. Ces durées maximales ont été révisées à plusieurs reprises et dépendent aussi de la conjoncture du marché du travail.</p>
+                    <p class="text-slate-600 mt-3">La durée d'indemnisation se compte en jours : 75 % des jours calendaires compris entre le premier et le dernier contrat de la période de référence, avec un minimum de 182 jours (152 pour les saisonniers et, depuis le 1er avril 2026, pour les personnes jamais indemnisées depuis 20 ans) et un maximum de 548 jours avant 55 ans, 685 jours à 55 et 56 ans et 822 jours à partir de 57 ans. Chaque mois, 30 jours sont payés. Ces durées maximales ont été révisées à plusieurs reprises et dépendent aussi de la conjoncture du marché du travail.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -876,7 +879,7 @@
                         <h3 class="font-semibold text-slate-800">L&#x27;allocation affichée est-elle nette ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Le simulateur affiche le brut, puis le net avant impôt et, si vous indiquez votre taux, le net après prélèvement à la source. L'ARE supporte une retenue de 3 % du salaire journalier de référence pour la retraite complémentaire, puis la CSG et la CRDS, sauf exonération. Elle est par ailleurs imposable et figure sur la déclaration de revenus préremplie.</p>
+                    <p class="text-slate-600 mt-3">Le simulateur affiche le brut, puis le net avant impôt et, si vous indiquez votre taux, le net après prélèvement à la source. L'ARE supporte une retenue de 3 % du salaire journalier de référence pour la retraite complémentaire, puis la CSG et la CRDS, sauf exonération. Elle est par ailleurs imposable et figure sur la déclaration de revenus préremplie.</p>
                 </details>
                 </div>
             </section>
@@ -1073,11 +1076,14 @@ function parseNumber(str) {
 
         function calculate() {
             const detail = el('mode-detail').open;
+            // Une seule base active : en mode détaillé, salaire et durée du haut restent remplis mais désactivés.
+            ['salaire-brut', 'duree-travail', 'btn-mensuel', 'btn-annuel'].forEach(id => { el(id).disabled = detail; });
+            el('note-ignore').classList.toggle('hidden', !detail);
             const refMois = ARE_FR.P.REF_MOIS[age];
             el('aide-mois').textContent = 'Mois travaillés au cours des ' + refMois + ' derniers mois, sans interruption entre les contrats.';
             el('hypotheses').textContent = detail
-                ? 'Hypothèses : le salaire journalier de référence est le total des salaires saisis, divisé par les jours retenus sur la période.'
-                : 'Hypothèses : salaire régulier et emploi continu sur la période. Le salaire journalier de référence vaut alors le brut mensuel × 12 / 365.';
+                ? 'Base du calcul : mode détaillé (salaires et jours de vos contrats). Hypothèses : le salaire journalier de référence est le total des salaires saisis, divisé par les jours retenus sur la période.'
+                : 'Base du calcul : salaire et durée saisis en haut. Hypothèses : salaire régulier et emploi continu sur la période. Le salaire journalier de référence vaut alors le brut mensuel × 12 / 365.';
 
             const r = ARE_FR.calculer({
                 salaireMensuel: salaireMensuel,
@@ -1096,6 +1102,12 @@ function parseNumber(str) {
             });
 
             afficherErreurs(r.erreurs);
+            // Taux de prélèvement facultatif : vide = non renseigné, 0 = taux nul, hors de 0 à 100 = à corriger.
+            const tauxSaisi = el('taux-impot').value.trim(), tauxLu = parseNumber(tauxSaisi);
+            const tauxInvalide = tauxSaisi !== '' && !(isFinite(tauxLu) && tauxLu >= 0 && tauxLu <= 100);
+            el('err-taux').textContent = tauxInvalide ? 'Taux entre 0 et 100 %, par exemple 7,5. Laissez vide si vous ne le connaissez pas.' : '';
+            el('err-taux').classList.toggle('hidden', !tauxInvalide);
+            el('taux-impot').setAttribute('aria-invalid', tauxInvalide ? 'true' : 'false');
             const message = el('message-resultat');
             const invalide = r.erreurs.length > 0;
             const montre = !invalide && r.eligible;
@@ -1157,7 +1169,9 @@ if (invalide) {
             el('net-brut').textContent = formatNumber(r.areMois) + ' €';
             el('net-retenues').textContent = fourchette(parMois(n => n.retraite + n.csg + n.crds), formatNumber);
             el('net-avant').textContent = fourchette(parMois(n => n.avantImpot), formatNumber);
-            el('net-apres').textContent = r.net[0].apresImpot === null
+            el('net-apres').textContent = tauxInvalide
+                ? 'taux à corriger'
+                : r.net[0].apresImpot === null
                 ? 'indiquez votre taux'
                 : fourchette(parMois(n => n.apresImpot), formatNumber);
             el('net-retraite').textContent = fourchette(r.net.map(n => n.retraite), formatDecimal);

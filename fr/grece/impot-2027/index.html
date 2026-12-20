@@ -339,11 +339,11 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 mb-6">
                 <h2 class="text-lg font-semibold text-slate-900 mb-4">Simulateur Grèce 2027, comparé à 2026</h2>
                 <div class="mb-6">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label for="income-monthly" class="block text-sm font-medium text-slate-700 mb-2">Brut mensuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-monthly" value="2 083"
+                                <input type="text" inputmode="decimal" id="income-monthly" value="2 083"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -351,7 +351,7 @@
                         <div>
                             <label for="income-annual" class="block text-sm font-medium text-slate-700 mb-2">Brut annuel</label>
                             <div class="relative">
-                                <input type="text" inputmode="numeric" id="income-annual" value="25 000"
+                                <input type="text" inputmode="decimal" id="income-annual" value="25 000"
                                        class="w-full text-right rounded-lg border-0 py-3 pl-3 pr-12 text-slate-900 ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 text-lg font-semibold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">EUR</span>
                             </div>
@@ -385,7 +385,7 @@
                         <p class="text-xs text-slate-600 mt-1">Par mois : <span id="deltam" class="font-medium">0</span></p>
                     </div>
                 </div>
-                <div class="overflow-x-auto"><table class="res-tbl w-full text-xs sm:text-sm">
+                <div class="overflow-x-auto" role="region" tabindex="0" data-depend aria-label="Tableau"><table class="res-tbl w-full text-xs sm:text-sm">
                     <thead><tr class="text-slate-600 text-xs"><th class="text-left font-medium"></th><th class="text-right font-medium">2026</th><th class="text-right font-medium">2027</th><th class="text-right font-medium">Gain</th></tr></thead>
                     <tbody>
                         <tr><td class="text-slate-600">Impôt sur le revenu</td><td class="text-right" id="tax26">0</td><td class="text-right" id="tax27">0</td><td class="text-right font-medium" id="taxd">0</td></tr>
@@ -400,7 +400,7 @@
             <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 mt-6">
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Ce qui change entre 2026 et 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Taux 0–10 000 EUR, 3 enfants</td><td class="border p-2 text-right">9&nbsp;%</td><td class="border p-2 text-right font-semibold">0&nbsp;%</td></tr><tr><td class="border p-2">Taux 10 000–20 000 EUR, 3 enfants</td><td class="border p-2 text-right">9&nbsp;%</td><td class="border p-2 text-right font-semibold">0&nbsp;%</td></tr><tr><td class="border p-2">Taux 20 000–30 000 EUR, 3 enfants</td><td class="border p-2 text-right">20&nbsp;%</td><td class="border p-2 text-right font-semibold">20&nbsp;% (inchangé)</td></tr><tr><td class="border p-2">Retenue chômage (ΔΥΠΑ) du salarié</td><td class="border p-2 text-right">1,20&nbsp;%</td><td class="border p-2 text-right font-semibold">0,70&nbsp;% dès le 1er avril</td></tr><tr><td class="border p-2">Cotisations totales du salarié</td><td class="border p-2 text-right">13,37&nbsp;%</td><td class="border p-2 text-right font-semibold">12,87&nbsp;% dès le 1er avril</td></tr><tr><td class="border p-2">Barème sans enfant (9/20/26/34/39/44 %)</td><td class="border p-2 text-right">idem</td><td class="border p-2 text-right font-semibold">inchangé</td></tr><tr><td class="border p-2">Réduction d’impôt salarié (0 à 4 enfants)</td><td class="border p-2 text-right">777 à 1&nbsp;580&nbsp;EUR</td><td class="border p-2 text-right font-semibold">inchangée</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://api.et.gr/apiFEK/1/2026/188/pdf" target="_blank" rel="noopener" class="text-brand-700 underline">Loi 5355/2026, FEK A’ 188/13.11.2026 (art. 4, 21 et 31)</a>, publiée le 13&nbsp;novembre 2026</li><li><a href="https://minfin.gov.gr/en/tax-policy/tax-guide/income-taxation/" target="_blank" rel="noopener" class="text-brand-700 underline">Ministère des Finances, guide de l’impôt sur le revenu (barèmes 2026 et 2027 par enfant)</a>, page en vigueur</li></ul>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Ce qui change entre 2026 et 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Paramètre</th><th class="border p-2 text-right">2026</th><th class="border p-2 text-right">2027</th></tr></thead><tbody><tr><td class="border p-2">Taux 0–10 000 EUR, 3 enfants</td><td class="border p-2 text-right">9&nbsp;%</td><td class="border p-2 text-right font-semibold">0&nbsp;%</td></tr><tr><td class="border p-2">Taux 10 000–20 000 EUR, 3 enfants</td><td class="border p-2 text-right">9&nbsp;%</td><td class="border p-2 text-right font-semibold">0&nbsp;%</td></tr><tr><td class="border p-2">Taux 20 000–30 000 EUR, 3 enfants</td><td class="border p-2 text-right">20&nbsp;%</td><td class="border p-2 text-right font-semibold">20&nbsp;% (inchangé)</td></tr><tr><td class="border p-2">Retenue chômage (ΔΥΠΑ) du salarié</td><td class="border p-2 text-right">1,20&nbsp;%</td><td class="border p-2 text-right font-semibold">0,70&nbsp;% dès le 1er avril</td></tr><tr><td class="border p-2">Cotisations totales du salarié</td><td class="border p-2 text-right">13,37&nbsp;%</td><td class="border p-2 text-right font-semibold">12,87&nbsp;% dès le 1er avril</td></tr><tr><td class="border p-2">Barème sans enfant (9/20/26/34/39/44 %)</td><td class="border p-2 text-right">idem</td><td class="border p-2 text-right font-semibold">inchangé</td></tr><tr><td class="border p-2">Réduction d’impôt salarié (0 à 4 enfants)</td><td class="border p-2 text-right">777 à 1&nbsp;580&nbsp;EUR</td><td class="border p-2 text-right font-semibold">inchangée</td></tr></tbody></table></div><p class="text-xs text-slate-600 mb-1">Sources officielles, lues le 16 décembre 2026 :</p><ul class="list-disc pl-5 space-y-1 text-xs text-slate-600"><li><a href="https://api.et.gr/apiFEK/1/2026/188/pdf" target="_blank" rel="noopener" class="text-brand-700 underline">Loi 5355/2026, FEK A’ 188/13.11.2026 (art. 4, 21 et 31)</a>, publiée le 13&nbsp;novembre 2026</li><li><a href="https://minfin.gov.gr/en/tax-policy/tax-guide/income-taxation/" target="_blank" rel="noopener" class="text-brand-700 underline">Ministère des Finances, guide de l’impôt sur le revenu (barèmes 2026 et 2027 par enfant)</a>, page en vigueur</li></ul>
                     <p>L'article 4 de la loi supprime le taux de 9&nbsp;% sur la deuxième tranche des familles de trois enfants et les fait entrer dans la règle du taux zéro sur les deux premières tranches, applicable à partir de l'année fiscale 2027. L'article 21 fixe la retenue chômage à 1,90&nbsp;% des salaires au 1er&nbsp;avril 2027, dont 0,70&nbsp;% pour le salarié et 1,20&nbsp;% pour l'employeur. Pour les familles sans enfant ou avec un ou deux enfants, seul ce second changement joue : il augmente le salaire net, et très légèrement l'impôt, puisque le revenu imposable est calculé après cotisations.</p>
                 </div>
             </section>
@@ -409,7 +409,7 @@
                 <h2 class="text-xl font-bold text-slate-900 mb-3">Trois salaires calculés au barème 2027</h2>
                 <div class="text-sm text-slate-600 space-y-3">
                     <p>Salarié de plus de 30 ans, cotisations EFKA retenues, réduction d'impôt de salarié appliquée.</p>
-                    <div class="overflow-x-auto my-3"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">15&nbsp;000 EUR, sans enfant</td><td class="border p-2 text-right">12 253 EUR</td><td class="border p-2 text-right">12 297 EUR</td><td class="border p-2 text-right font-semibold">+44 EUR</td></tr><tr><td class="border p-2">25&nbsp;000 EUR, 3 enfants</td><td class="border p-2 text-right">20 673 EUR</td><td class="border p-2 text-right">21 751 EUR</td><td class="border p-2 text-right font-semibold">+1 078 EUR</td></tr><tr><td class="border p-2">60&nbsp;000 EUR, sans enfant</td><td class="border p-2 text-right">38 407 EUR</td><td class="border p-2 text-right">38 544 EUR</td><td class="border p-2 text-right font-semibold">+137 EUR</td></tr></tbody></table></div>
+                    <div class="overflow-x-auto my-3" role="region" tabindex="0" aria-label="Trois salaires calculés au barème 2027"><table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="border p-2 text-left">Salaire brut annuel</th><th class="border p-2 text-right">Net 2026</th><th class="border p-2 text-right">Net 2027</th><th class="border p-2 text-right">Écart / an</th></tr></thead><tbody><tr><td class="border p-2">15&nbsp;000 EUR, sans enfant</td><td class="border p-2 text-right">12 253 EUR</td><td class="border p-2 text-right">12 297 EUR</td><td class="border p-2 text-right font-semibold">+44 EUR</td></tr><tr><td class="border p-2">25&nbsp;000 EUR, 3 enfants</td><td class="border p-2 text-right">20 673 EUR</td><td class="border p-2 text-right">21 751 EUR</td><td class="border p-2 text-right font-semibold">+1 078 EUR</td></tr><tr><td class="border p-2">60&nbsp;000 EUR, sans enfant</td><td class="border p-2 text-right">38 407 EUR</td><td class="border p-2 text-right">38 544 EUR</td><td class="border p-2 text-right font-semibold">+137 EUR</td></tr></tbody></table></div>
                     <p>Sans enfant, le gain vient uniquement de la retenue chômage : 44&nbsp;EUR par an à 15&nbsp;000&nbsp;EUR, 137&nbsp;EUR à 60&nbsp;000&nbsp;EUR. Avec trois enfants et 25&nbsp;000&nbsp;EUR brut, la famille ne paie plus d'impôt du tout en 2027 : la réduction de 1&nbsp;340&nbsp;EUR couvre l'impôt restant sur la troisième tranche, et le net gagne 1&nbsp;078&nbsp;EUR sur l'année. C'est le cas que la loi vise.</p>
                 </div>
             </section>
@@ -428,28 +428,28 @@
                         <h3 class="font-semibold text-slate-800">Une famille de trois enfants paie-t-elle encore l'impôt en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Sur les 20 000 premiers euros imposables, non : le taux est de 0 % dès l'année fiscale 2027. Au-delà, le barème reprend à 20 % jusqu'à 30 000 EUR, puis 34, 39 et 44 %. La réduction d'impôt de 1 340 EUR s'applique sur ce qui reste.</p>
+                    <p class="text-slate-600 mt-3">Sur les 20 000 premiers euros imposables, non : le taux est de 0 % dès l'année fiscale 2027. Au-delà, le barème reprend à 20 % jusqu'à 30 000 EUR, puis 34, 39 et 44 %. La réduction d'impôt de 1 340 EUR s'applique sur ce qui reste.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
                         <h3 class="font-semibold text-slate-800">À partir de quand la retenue chômage baisse-t-elle ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Au 1er avril 2027. Les salaires de janvier à mars 2027 subissent encore 1,20 % ; à partir d'avril, la retenue du salarié est de 0,70 %, ce qui porte ses cotisations totales de 13,37 % à 12,87 % du brut.</p>
+                    <p class="text-slate-600 mt-3">Au 1er avril 2027. Les salaires de janvier à mars 2027 subissent encore 1,20 % ; à partir d'avril, la retenue du salarié est de 0,70 %, ce qui porte ses cotisations totales de 13,37 % à 12,87 % du brut.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Le barème grec de 9 à 44 % change-t-il en 2027 ?</h3>
+                        <h3 class="font-semibold text-slate-800">Le barème grec de 9 à 44 % change-t-il en 2027 ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Non. Les six tranches (9, 20, 26, 34, 39 et 44 %) restent celles de la réforme de 2026. Seuls les taux réduits des familles de trois enfants changent.</p>
+                    <p class="text-slate-600 mt-3">Non. Les six tranches (9, 20, 26, 34, 39 et 44 %) restent celles de la réforme de 2026. Seuls les taux réduits des familles de trois enfants changent.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <h3 class="font-semibold text-slate-800">Combien gagne une famille de trois enfants avec 25 000 EUR brut ?</h3>
+                        <h3 class="font-semibold text-slate-800">Combien gagne une famille de trois enfants avec 25 000 EUR brut ?</h3>
                         <span class="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <p class="text-slate-600 mt-3">Environ 1 078 EUR de plus sur l'année 2027 : l'impôt passe d'environ 985 EUR à zéro et les cotisations baissent d'environ 94 EUR.</p>
+                    <p class="text-slate-600 mt-3">Environ 1 078 EUR de plus sur l'année 2027 : l'impôt passe d'environ 985 EUR à zéro et les cotisations baissent d'environ 94 EUR.</p>
                 </details>
                 <details class="group border-b border-slate-200 pb-4">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
@@ -544,6 +544,7 @@
       <div data-trust-kit class="trust-bottom" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.8125rem;opacity:.8"><p>Estimation indicative : ce site ne remplace ni une décision de l’administration ni l’avis d’un professionnel.</p><p>Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time> · <a href="/fr/a-propos/#methodologie">Méthode de calcul</a> · Publié par <a rel="author" href="/fr/a-propos/">Radif Partners</a></p></div>
     </footer>
 
+    <script src="/assets/js/saisie.js"></script>
     <script>
         // Grèce : paramètres 2026 (page /fr/grece/simulateur-impot/) et 2027 (sources officielles citées dans la page)
         const CUR_PRE = "", CUR_SUF = " EUR", SLIDER_MAX = 200000;
@@ -561,8 +562,9 @@
             return { tax: tax, social: soc, net: g - tax - soc };
         }
 
-        const formatNum = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        const parseNum = s => parseInt(String(s).replace(/\s/g, '')) || 0;
+        const formatNum = v => NSSaisie.ecrire(v); // centimes gardés s'il y en a
+        const parseNum = s => NSSaisie.lire(s).valeur || 0; // assets/js/saisie.js : virgule, espaces, signe moins refusé
+        NSSaisie.brancher([['income-monthly', 'income-annual']]);
         function brk(x, lims, rates) {
             let t = 0, prev = 0;
             for (let i = 0; i < rates.length; i++) {
