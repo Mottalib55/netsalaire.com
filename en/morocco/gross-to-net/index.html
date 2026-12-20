@@ -202,7 +202,7 @@
       .ns-ad:has(ins[data-ad-status="filled"]) .ns-ad__label { display: block; }
     </style>
 </head>
-<body style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
+<body data-clarity-mask="true" style="font-family: 'Inter', system-ui, sans-serif;" class="bg-slate-50">
     <!-- Navbar -->
     <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -513,7 +513,7 @@
                         </div>
 
                         <!-- Net Salary Row -->
-                        <div>
+                        <div data-resultat>
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="w-3 h-3 rounded-full bg-red-500"></div>
                                 <span class="font-semibold text-slate-800">Net Salary</span>
@@ -1503,5 +1503,6 @@ setTimeout(function(){
   })(window,document,"clarity","script","xm1npi7l98");
 },3000);
 </script>
+<script src="/assets/js/mesure.js" data-auto></script>
 </body>
 </html>

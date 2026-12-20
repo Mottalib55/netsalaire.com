@@ -151,7 +151,7 @@
       .ns-ad:has(ins[data-ad-status="filled"]) .ns-ad__label { display: block; }
     </style>
 </head>
-<body class="bg-slate-50 font-sans antialiased">
+<body data-clarity-mask="true" class="bg-slate-50 font-sans antialiased">
 
     <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -436,7 +436,7 @@
                     <p class="text-xs text-slate-400 mt-2 text-right"><span id="conv-gross-eur">~0 EUR</span></p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" data-resultat>
                     <div class="result-card bg-gradient-to-br from-red-50 to-white rounded-xl border border-red-100 p-5">
                         <div class="flex items-center gap-2 mb-3">
                             <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
@@ -928,5 +928,6 @@ setTimeout(function(){
   })(window,document,"clarity","script","xm1npi7l98");
 },3000);
 </script>
+<script src="/assets/js/mesure.js" data-auto></script>
 </body>
 </html>

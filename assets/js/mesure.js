@@ -4,7 +4,10 @@
  *  - calc_start : première saisie ou premier choix dans le simulateur ;
  *  - calculation (ou le nom historique de la page) : résultat valide resté affiché 1,5 s après une action ;
  *  - calc_error : saisie invalide restée affichée 1,5 s, avec le nom du champ en cause (jamais sa valeur) ;
- *  - official_exit : clic vers un site officiel (France Travail, Unédic, service-public...), avec son nom de domaine.
+ *  - official_exit : clic vers un site officiel (France Travail, Unédic, service-public...), avec son nom de domaine ;
+ *  - le nom porté par data-mesure (detail_open...) : clic du visiteur sur cet élément, sans aucun paramètre.
+ * Chargé avec data-auto (pages sans appel à nsMesure) : « calculation » part quand le bloc [data-resultat] a changé
+ * après une action et affiche un chiffre non nul.
  * Le calcul fait au chargement de la page et les frappes successives ne comptent donc pas.
  */
 (function () {
@@ -30,6 +33,13 @@
         }
     }, true);
 
+    document.addEventListener('click', function (e) {
+        var m = e.isTrusted && e.target.closest && e.target.closest('main [data-mesure]');
+        if (m) envoyer(m.getAttribute('data-mesure'));
+    }, true);
+
+    var auto = document.currentScript && document.currentScript.hasAttribute('data-auto');
+
     ['input', 'change', 'click'].forEach(function (type) {
         document.addEventListener(type, function (e) {
             if (agi || !e.isTrusted) return;
@@ -38,6 +48,15 @@
             envoyer('calc_start');
         }, true);
     });
+
+    if (auto && typeof MutationObserver === 'function') {
+        document.addEventListener('DOMContentLoaded', function () {
+            var res = document.querySelector('main [data-resultat]');
+            if (res) new MutationObserver(function () {
+                if (/[1-9]/.test(res.textContent)) apresPause('calculation');
+            }).observe(res, { childList: true, characterData: true, subtree: true });
+        });
+    }
 
     window.nsMesure = {
         resultat: function (nom) { apresPause(nom || 'calculation'); },
