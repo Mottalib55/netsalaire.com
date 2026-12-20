@@ -168,5 +168,5 @@
         });
     }
 
-    racine.NSSaisie = { lire: lire, ecrire: ecrire, champ: champ, formater: formater, valide: valide, brancher: brancher, estPerime: function () { return Object.keys(enErreur).length > 0; } };
+    racine.NSSaisie = { lire: lire, ecrire: ecrire, messages: MSG, champ: champ, formater: formater, valide: valide, brancher: brancher, estPerime: function () { return Object.keys(enErreur).length > 0; } };
 })(typeof window !== 'undefined' ? window : globalThis);

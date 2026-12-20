@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://netsalaire.com/fr/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/"/>
@@ -13,7 +13,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/france/simulateur-salaire-brut-net/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/france/simulateur-salaire-brut-net/"/>
@@ -23,7 +23,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/france/simulateur-impot-revenu/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/france/simulateur-impot-revenu/"/>
@@ -33,7 +33,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/france/simulateur-chomage-are/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/france/simulateur-chomage-are/"/>
@@ -69,7 +69,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/maroc/simulateur-salaire-brut-net/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/maroc/simulateur-salaire-brut-net/"/>
@@ -79,7 +79,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/maroc/simulateur-impot-revenu/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/maroc/simulateur-impot-revenu/"/>
@@ -88,7 +88,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/maroc/guide/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/maroc/guide/"/>
@@ -97,7 +97,7 @@
 
 <url>
     <loc>https://netsalaire.com/fr/comparateur-salaire-france-maroc/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/comparateur-salaire-france-maroc/"/>
@@ -349,7 +349,7 @@
 
 <url>
     <loc>https://netsalaire.com/en/france/income-tax/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/france/simulateur-impot-revenu/"/>
@@ -482,7 +482,7 @@
 
 <url>
     <loc>https://netsalaire.com/en/morocco/gross-to-net/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/maroc/simulateur-salaire-brut-net/"/>

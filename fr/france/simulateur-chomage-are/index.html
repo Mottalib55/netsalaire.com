@@ -968,6 +968,7 @@
 
     <script src="/assets/js/brut-net-fr.js"></script>
     <script src="/assets/js/are-fr.js"></script>
+    <script src="/assets/js/saisie.js"></script>
     <script src="/assets/js/mesure.js"></script>
     <script>
         let age = 'moins53';
@@ -1000,12 +1001,12 @@
             calculate();
         }
 
-        // Champ vide ou illisible = NaN : rien n'est remplacé par zéro ni corrigé.
-function parseNumber(str) {
-            let t = String(str).replace(/[\s\u00a0\u202f€%]/g, '');
-            if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); // 1.500 = mille cinq cents
-            t = t.replace(',', '.');
-            return /^-?\d+(\.\d*)?$/.test(t) ? Number(t) : NaN;
+        // Même lecture que les autres simulateurs (assets/js/saisie.js) : virgule, centimes, « 1.500 » ambigu et signe moins refusés.
+        // Champ vide ou refusé = NaN : rien n'est remplacé par zéro ni corrigé.
+        function lireSaisie(str) { return NSSaisie.lire(String(str).replace(/%/g, ''), 'fr'); }
+        function parseNumber(str) {
+            const r = lireSaisie(str);
+            return r.etat === 'ok' ? r.valeur : NaN;
         }
 
         function formatNumber(num) {
@@ -1101,6 +1102,8 @@ function parseNumber(str) {
                 tauxImpot: parseNumber(el('taux-impot').value)
             });
 
+            // Saisie refusée par le parseur (ambiguë, négative, illisible) : son message, plutôt que « indiquez ».
+            r.erreurs.forEach(x => { const lu = lireSaisie(el(CHAMPS[x.champ]).value); if (lu.etat === 'invalide') x.message = NSSaisie.messages.fr[lu.code]; });
             afficherErreurs(r.erreurs);
             // Taux de prélèvement facultatif : vide = non renseigné, 0 = taux nul, hors de 0 à 100 = à corriger.
             const tauxSaisi = el('taux-impot').value.trim(), tauxLu = parseNumber(tauxSaisi);
@@ -1207,7 +1210,7 @@ if (invalide) {
             el('debut-date').textContent = fin
                 ? new Date(+fin[1], fin[2] - 1, +fin[3] + dif.total).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
                 : 'fin du contrat + ' + jours(dif.total);
-            el('debut-note').textContent = (cp < 0 || supra < 0 ? 'Un montant négatif est compté pour zéro. ' : '')
+            el('debut-note').textContent = (lireSaisie(el('debut-conges').value).etat === 'invalide' || lireSaisie(el('debut-supra').value).etat === 'invalide' ? 'Un montant négatif ou non reconnu est compté pour zéro. ' : '')
                 + (dif.specifique === (el('debut-eco').checked ? 75 : 150) ? 'Le différé spécifique est à son maximum. ' : '')
                 + (dif.conges === 30 ? 'Le différé congés payés est à son maximum de 30 jours. ' : '')
                 + 'Calcul fait avec un salaire journalier de référence de ' + formatDecimal(r.sjr) + ' €.';

@@ -203,6 +203,26 @@ verifier(proche(calc({ mois: 12 }).total, 33.10 * 274, 1), 'total : allocation j
   verifier(page.includes('111,8') && page.includes('id="debut-date"') && !page.includes('Ne sont pas calculés : le délai d\'attente'), 'page ARE : bloc « Quand commence le versement ? » absent ou ancien avertissement resté');
 }
 
+// 10. Saisie de la page ARE : même parseur que les autres simulateurs (assets/js/saisie.js)
+{
+  const page = readFileSync(join(racine, 'fr/france/simulateur-chomage-are/index.html'), 'utf8');
+  verifier(page.includes('/assets/js/saisie.js'), 'page ARE : parseur partagé saisie.js non chargé');
+  const g = {}; new Function('globalThis', readFileSync(join(racine, 'assets/js/saisie.js'), 'utf8'))(g);
+  const code = /function lireSaisie[\s\S]*?function parseNumber[\s\S]*?\n {8}\}/.exec(page);
+  verifier(!!code, 'page ARE : fonctions lireSaisie / parseNumber introuvables');
+  if (code) {
+    const { parseNumber, lireSaisie } = new Function('NSSaisie', code[0] + '; return { parseNumber, lireSaisie };')(g.NSSaisie);
+    const CAS = [['1 500', 1500], ['1\u00a0500,50', 1500.5], ['2 500,50 €', 2500.5], ['1500.50', 1500.5], ['1.234,56', 1234.56],
+                 ['7,5 %', 7.5], ['7.5', 7.5], ['24', 24], ['0', 0], ['1.500', NaN], ['-1500', NaN], ['−3', NaN], ['', NaN], ['abc', NaN]];
+    for (const [s, att] of CAS) {
+      const v = parseNumber(s);
+      verifier(Number.isNaN(att) ? Number.isNaN(v) : v === att, `page ARE : parseNumber(${JSON.stringify(s)}) = ${v}, attendu ${att}`);
+    }
+    verifier(lireSaisie('1.500').code === 'ambigu' && g.NSSaisie.messages.fr.ambigu.includes('ambigu'), 'page ARE : « 1.500 » doit être signalé comme ambigu');
+    verifier(lireSaisie('-1500').code === 'negatif', 'page ARE : signe moins signalé comme tel');
+  }
+}
+
 if (echecs.length) {
   console.log(echecs.map((e) => 'ÉCHEC ' + e).join('\n'));
   process.exit(1);
