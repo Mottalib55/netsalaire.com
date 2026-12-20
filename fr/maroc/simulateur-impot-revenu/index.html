@@ -255,7 +255,7 @@
     </script>
 <style>/* Premier écran (RECETTE §5, 2026-10-11) : en-tête resserré sur ordinateur pour que le simulateur commence plus haut */@media (min-width:1024px){.ns-pe-hero{padding-top:1rem!important;padding-bottom:1.25rem!important}.ns-pe-hero>div:first-child{margin-bottom:1rem}.ns-pe-hero h1{font-size:3.25rem;line-height:1.1}.ns-pe-hero>p{margin-top:.875rem}}</style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-700/10 selection:text-emerald-700">
+<body data-clarity-mask="true" class="min-h-screen flex flex-col selection:bg-emerald-700/10 selection:text-emerald-700">
     <!-- Navbar -->
     <nav class="fixed top-0 w-full z-50 border-b border-slate-200 bg-white">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -539,24 +539,25 @@
                         <!-- Salary Slider -->
                         <div class="pt-2">
                             <input type="range" id="salary-slider" min="0" max="100000" step="500" value="0"
-                                   class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer" aria-label="Salaire brut annuel">
+                                   class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer" aria-label="Salaire brut mensuel, par pas de 500 MAD">
                             <div class="flex justify-between text-xs text-zinc-600 mt-1">
                                 <span>0 MAD</span>
                                 <span>100 000 MAD</span>
                             </div>
+                            <p class="text-xs text-zinc-600 mt-1">Le curseur règle le brut mensuel par pas de 500 MAD. Pour un montant exact, saisissez-le dans un champ : il est repris tel quel.</p>
                         </div>
 
                         <!-- Famille Buttons -->
                         <div class="space-y-3 pt-2">
                             <label class="text-xs font-medium text-zinc-600 uppercase tracking-wide">Situation familiale</label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                <button type="button" class="status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 flex flex-col items-center justify-center gap-1 hover:bg-zinc-50" data-value="single" id="btn-single">
+                                <button type="button" class="status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 flex flex-col items-center justify-center gap-1 hover:bg-zinc-50" data-value="single" aria-pressed="false" id="btn-single">
                                     <span class="leading-none">Célibataire</span>
                                 </button>
-                                <button type="button" class="status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 flex flex-col items-center justify-center gap-1 hover:bg-zinc-50" data-value="married" id="btn-married">
+                                <button type="button" class="status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 flex flex-col items-center justify-center gap-1 hover:bg-zinc-50" data-value="married" aria-pressed="false" id="btn-married">
                                     <span class="leading-none">Marié(e)</span>
                                 </button>
-                                <button type="button" class="status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 flex flex-col items-center justify-center gap-1 hover:bg-zinc-50" data-value="divorced" id="btn-divorced">
+                                <button type="button" class="status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/20 flex flex-col items-center justify-center gap-1 hover:bg-zinc-50" data-value="divorced" aria-pressed="false" id="btn-divorced">
                                     <span class="leading-none">Divorce/Veuf</span>
                                 </button>
                             </div>
@@ -619,6 +620,7 @@
                                 <p id="res-rate-amount" class="text-xs text-zinc-300 mt-1">0 MAD prélevés</p>
                             </div>
                         </div>
+                        <p class="text-xs text-zinc-300">Montants arrondis au dirham. Le net mensuel est le net annuel divisé par 12 : douze mensualités affichées peuvent s'écarter du net annuel de quelques dirhams.</p>
                     </div>
                 </div>
 
@@ -676,7 +678,7 @@
 
         <!-- ACCORDION: SEE MORE -->
         <div class="mt-8 pt-6">
-            <button id="toggle-details" class="w-full flex items-center justify-center gap-2 py-4 px-6 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-700 rounded-xl shadow-lg hover:shadow-xl transition-all group">
+            <button id="toggle-details" type="button" aria-expanded="false" aria-controls="details-panel" data-mesure="detail_open" class="w-full flex items-center justify-center gap-2 py-4 px-6 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-700 rounded-xl shadow-lg hover:shadow-xl transition-all group">
                 <i data-lucide="calculator" class="w-4 h-4"></i>
                 <span>Voir le détail du calcul</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300" id="chevron-icon"></i>
@@ -1501,6 +1503,7 @@
         // Status Buttons
         function updateStatusUI() {
             btnsStatus.forEach(btn => {
+                btn.setAttribute('aria-pressed', btn.dataset.value === state.status);
                 if(btn.dataset.value === state.status) {
                     // Active state
                     btn.className = "status-btn px-3 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none flex flex-col items-center justify-center gap-1 bg-emerald-50 border-emerald-200 text-emerald-700 shadow-sm";
@@ -1548,6 +1551,7 @@
 
         btnToggle.addEventListener('click', () => {
             isOpen = !isOpen;
+            btnToggle.setAttribute('aria-expanded', isOpen);
             if(isOpen) {
                 panel.style.maxHeight = panel.scrollHeight + "px";
                 panel.style.opacity = "1";

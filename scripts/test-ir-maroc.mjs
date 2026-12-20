@@ -44,9 +44,34 @@ verifier(/family_deduction: 600,/.test(comparateur) && /family_deduction_cap: 36
 
 const guide = lire('fr/maroc/guide/index.html');
 const g = ir(180000, 3);
+verifier(!guide.includes('12 449'), 'guide : ancien net 12 449 MAD encore cité');
 verifier(guide.includes(`${fmt(g.netMensuel)} MAD`) && guide.includes('+ 150 MAD'), `guide : exemple 15 000 MAD marié 2 enfants, net ${fmt(g.netMensuel)}`);
 
 for (const [f, page] of [['impôt', impot], ['guide', guide], ['comparateur', comparateur], ['brut-net', lire('fr/maroc/simulateur-salaire-brut-net/index.html')], ['en', lire('en/morocco/gross-to-net/index.html')]])
   verifier(!/\b500 ?(MAD|DH)[^.<]{0,40}(personne|charge|dependent|enfant|pers\b)/i.test(page) && !/(charge|dependent|enfants?)[^.<]{0,40}3[ ,]?000 MAD/i.test(page), f + ' : ancienne réduction (500 / 3 000 MAD) encore citée');
+
+// Seuils du barème (CGI 2026, art. 73-I) : un revenu imposable juste sous, sur et juste au-dessus de chaque seuil.
+// Le brut qui donne un imposable voulu est cherché par dichotomie ; l'impôt doit être continu au seuil et
+// croître au taux de la tranche de part et d'autre. Puis rapprochement de 12 paies identiques et du calcul annuel.
+{
+  const imposable = (b) => b - (Math.min(b, 72000) * 0.0448 + b * 0.0226) - Math.min(b * (b <= 78000 ? 0.35 : 0.25), 35000);
+  const brutPour = (cible) => { let a = 0, z = 2e6; for (let i = 0; i < 80; i++) { const m = (a + z) / 2; if (imposable(m) < cible) a = m; else z = m; } return z; };
+  const cumul = { 40000: 0, 60000: 2000, 80000: 6000, 100000: 12000, 180000: 39200 };
+  const taux = [[40000, 0, 0.10], [60000, 0.10, 0.20], [80000, 0.20, 0.30], [100000, 0.30, 0.34], [180000, 0.34, 0.37]];
+  for (const [seuil, dessous, dessus] of taux) {
+    const [moins, pile, plus] = [seuil - 100, seuil, seuil + 100].map((x) => ir(brutPour(x), 0).impot);
+    verifier(Math.abs(pile - cumul[seuil]) < 0.01, `seuil ${seuil} : impôt ${pile.toFixed(2)} (attendu ${cumul[seuil]})`);
+    verifier(Math.abs(pile - moins - 100 * dessous) < 0.01 && Math.abs(plus - pile - 100 * dessus) < 0.01, `seuil ${seuil} : ${dessous * 100} % en dessous, ${dessus * 100} % au-dessus`);
+  }
+  verifier(/max: 40000, rate: 0 \}[\s\S]{0,40}max: 60000, rate: 0\.10[\s\S]{0,40}max: 80000, rate: 0\.20[\s\S]{0,40}max: 100000, rate: 0\.30[\s\S]{0,40}max: 180000, rate: 0\.34[\s\S]{0,40}max: Infinity, rate: 0\.37/.test(impot), 'impôt Maroc : barème de la page ≠ barème de référence');
+  // 10 000 MAD par mois : 13 156 MAD prélevés, 106 844 MAD nets par an, 8 904 MAD par mois ; 12 × 8 904 = 106 848 (4 MAD d'arrondi)
+  const a = ir(120000, 0), annuel = 120000 - a.cotisations - a.impot;
+  verifier(Math.round(annuel) === 106844 && Math.round(a.netMensuel) === 8904 && Math.round(a.cotisations + a.impot) === 13156, `10 000 MAD : net annuel ${annuel.toFixed(2)}`);
+  for (const b of [36000, 68658, 120000, 120001, 180000, 420000, 1200000]) {
+    const x = ir(b, 0), net = b - x.cotisations - x.impot;
+    verifier(Math.abs(12 * Math.round(x.netMensuel) - Math.round(net)) <= 6, `${b} MAD : 12 mensualités arrondies s'écartent de plus de 6 MAD du net annuel`);
+  }
+  verifier(impot.includes('douze mensualités affichées peuvent s\'écarter du net annuel de quelques dirhams'), 'impôt Maroc : explication d\'arrondi absente');
+}
 
 if (!process.exitCode) console.log(`OK : ${n} vérifications IR Maroc (réduction pour charges de famille 600 / 3 600 MAD)`);
