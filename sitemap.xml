@@ -572,4 +572,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://netsalaire.com/fr/usa/impot-2027/"/>
   </url>
 
+<url>
+    <loc>https://netsalaire.com/fr/maroc/impot-2027/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://netsalaire.com/fr/maroc/impot-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netsalaire.com/fr/maroc/impot-2027/"/>
+  </url>
+
 </urlset>

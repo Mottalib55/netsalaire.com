@@ -16,6 +16,9 @@
  *    chômage salariale depuis le 1er octobre 2018. Taux Agirc-Arrco confirmés par
  *    reglementation.agirc-arrco.fr (« Cotisations au régime Agirc-Arrco en 2026 ») ;
  *  - plafond de la Sécurité sociale 2026 : 4 005 € par mois, 48 060 € par an (F2302) ;
+ *  - plafond de la Sécurité sociale 2027 : 4 075 € par mois, 48 900 € par an (arrêté du 18 novembre 2026,
+ *    JO du 28 novembre 2026 ; service-public.gouv.fr/entreprendre/actualites/A15386, lu le 2026-12-23).
+ *    Il ne sert que si on le passe en troisième argument : sans lui, tout le calcul reste celui de 2026 ;
  *  - SMIC : service-public.gouv.fr F2300 — 12,51 € brut de l'heure, 1 897,35 € brut par mois
  *    (35 h) depuis le 1er décembre 2026 (décret 2026-1082), 1 501,94 € net indicatif (relevé le 2026-12-16) ;
  *  - impôt (exemples de la page seulement) : barème 2026 sur les revenus 2025, abattement de
@@ -26,6 +29,7 @@
 
     var P = {
         PSS_ANNUEL: 48060,
+        PSS_ANNUEL_2027: 48900,
         SMIC_HORAIRE: 12.51,
         SMIC_MENSUEL_BRUT: 1897.35,
         VIEILLESSE_PLAFONNEE: 0.069,
@@ -43,9 +47,10 @@
     };
 
     // Cotisations salariales sur un brut annuel. statut : 'cadre' ou 'noncadre'.
-    function cotisations(brutAnnuel, statut) {
+    // pssAnnuel (facultatif) : autre plafond annuel, par exemple P.PSS_ANNUEL_2027 ; absent = plafond 2026.
+    function cotisations(brutAnnuel, statut, pssAnnuel) {
         var b = Math.max(0, brutAnnuel || 0);
-        var pss = P.PSS_ANNUEL;
+        var pss = pssAnnuel || P.PSS_ANNUEL;
         var t1 = Math.min(b, pss);
         var t2 = Math.min(Math.max(0, b - pss), 7 * pss);
         var assietteCsg = P.ASSIETTE_CSG * Math.min(b, 4 * pss) + Math.max(0, b - 4 * pss);
@@ -66,8 +71,8 @@
         };
     }
 
-    function brutVersNet(brutAnnuel, statut) {
-        return brutAnnuel - cotisations(brutAnnuel, statut).total;
+    function brutVersNet(brutAnnuel, statut, pssAnnuel) {
+        return brutAnnuel - cotisations(brutAnnuel, statut, pssAnnuel).total;
     }
 
     // Inverse par dichotomie : le net croît strictement avec le brut.

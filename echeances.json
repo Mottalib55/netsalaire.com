@@ -16,5 +16,35 @@
   "chiffre": "Publication du Belastingplan 2027 au Staatsblad (montants inchangés attendus)",
   "source": "eerstekamer.nl 37022 / officielebekendmakingen.nl",
   "relireLe": "2027-01-05"
+ },
+ {
+  "page": "/fr/france/simulateur-salaire-brut-net/",
+  "chiffre": "Smic au 1er janvier 2027 (décret annuel)",
+  "source": "Journal officiel ; service-public.gouv.fr F2300",
+  "relireLe": "2026-12-31"
+ },
+ {
+  "page": "/fr/france/simulateur-salaire-brut-net/",
+  "chiffre": "Bascule du simulateur sur le plafond 2027 (4 075 €, déjà dans le moteur : PSS_ANNUEL_2027) et relecture des taux de cotisations 2027",
+  "source": "service-public.gouv.fr F2302 ; urssaf.fr taux et barèmes",
+  "relireLe": "2027-01-05"
+ },
+ {
+  "page": "/fr/france/simulateur-impot-revenu/",
+  "chiffre": "Barème de l'impôt 2027 (revenus 2026), loi de finances pour 2027",
+  "source": "legifrance.gouv.fr ; service-public.gouv.fr F1419",
+  "relireLe": "2027-01-05"
+ },
+ {
+  "page": "/fr/france/simulateur-chomage-are/",
+  "chiffre": "Diviseur du différé spécifique 2027 (111,8 en 2026, lié au plafond)",
+  "source": "unedic.org",
+  "relireLe": "2027-01-10"
+ },
+ {
+  "page": "/fr/maroc/impot-2027/",
+  "chiffre": "Note circulaire de la DGI sur la loi de finances n° 60-26 (modalités du barème 2027, frais professionnels 45 %) ; bascule des simulateurs Maroc 2026 sur 2027",
+  "source": "tax.gov.ma, notes circulaires ; BO n° 7568 bis du 11/12/2026",
+  "relireLe": "2027-01-15"
  }
 ]

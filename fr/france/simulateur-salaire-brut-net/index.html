@@ -810,6 +810,26 @@
                 </div>
             </section>
 
+            <!-- Plafond de la Sécurité sociale 2027 (ajout du 2026-12-23) : chiffres vérifiés par scripts/test-brut-net-fr.mjs -->
+            <section class="mb-8" id="plafond-2027">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Ce qui change au 1er janvier 2027 : le plafond de la Sécurité sociale</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 text-sm text-slate-600 space-y-3">
+                    <p>Le plafond mensuel de la Sécurité sociale passe de 4&nbsp;005&nbsp;€ à <strong class="text-slate-800">4&nbsp;075&nbsp;€ au 1er&nbsp;janvier 2027</strong> (48&nbsp;900&nbsp;€ par an, 224&nbsp;€ par jour). Il est fixé par l'arrêté du 18&nbsp;novembre 2026, publié au Journal officiel du 28&nbsp;novembre 2026. Le simulateur de cette page calcule avec le plafond 2026, en vigueur jusqu'au 31&nbsp;décembre 2026.</p>
+                    <p>Jusqu'à 4&nbsp;005&nbsp;€ brut par mois, le salaire net ne change pas. Entre 4&nbsp;005 et 4&nbsp;075&nbsp;€, le salaire repasse entièrement sous le plafond : plus de tranche&nbsp;2 ni de contribution d'équilibre technique, le net monte un peu. Au-dessus de 4&nbsp;075&nbsp;€, 70&nbsp;€ de salaire passent de la tranche&nbsp;2 à la tranche&nbsp;1 : la vieillesse plafonnée (6,90&nbsp;%) s'y applique, soit 4,83&nbsp;€ de plus, et la retraite complémentaire y coûte 4,01&nbsp;% au lieu de 9,72&nbsp;%, soit 4,00&nbsp;€ de moins. Le net baisse de 0,83&nbsp;€ par mois.</p>
+                    <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Salaire net avec le plafond 2026 et avec le plafond 2027"><table class="w-full text-xs sm:text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200"><tr><th class="text-left px-2 py-2 font-semibold text-slate-700">Brut par mois</th><th class="text-right px-2 py-2 font-semibold text-slate-700">Net 2026</th><th class="text-right px-2 py-2 font-semibold text-slate-700">Net 2027</th><th class="text-right px-2 py-2 font-semibold text-slate-700">Écart</th></tr></thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr><td class="px-2 py-2">3&nbsp;000&nbsp;€, non-cadre</td><td class="px-2 py-2 text-right whitespace-nowrap">2&nbsp;374,79&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap">2&nbsp;374,79&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap font-medium">0,00&nbsp;€</td></tr>
+                            <tr><td class="px-2 py-2">4&nbsp;075&nbsp;€, cadre</td><td class="px-2 py-2 text-right whitespace-nowrap">3&nbsp;219,91&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap">3&nbsp;224,78&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap font-medium">+4,87&nbsp;€</td></tr>
+                            <tr><td class="px-2 py-2">5&nbsp;000&nbsp;€, cadre</td><td class="px-2 py-2 text-right whitespace-nowrap">3&nbsp;961,63&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap">3&nbsp;960,80&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap font-medium">−0,83&nbsp;€</td></tr>
+                            <tr><td class="px-2 py-2">8&nbsp;000&nbsp;€, cadre</td><td class="px-2 py-2 text-right whitespace-nowrap">6&nbsp;367,20&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap">6&nbsp;366,37&nbsp;€</td><td class="px-2 py-2 text-right whitespace-nowrap font-medium">−0,83&nbsp;€</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p data-depend>Pour le salaire saisi dans le simulateur : <strong class="text-slate-800" id="pss27-net">…</strong> net par mois avec le plafond 2027, soit <span id="pss27-ecart">…</span> par rapport au plafond 2026.</p>
+                    <p class="text-xs">Net avant impôt, par mois, avec le plafond de chaque année. Seul le plafond change dans cette comparaison : les taux de cotisation appliqués sont ceux de 2026. Source : <a href="https://www.service-public.gouv.fr/entreprendre/actualites/A15386" target="_blank" rel="noopener" class="underline hover:text-brand-700">Service-Public.fr, plafond de la Sécurité sociale 2027</a> et <a href="https://www.legifrance.gouv.fr/eli/arrete/2026/11/18/CPPS2630731A/jo/texte" target="_blank" rel="noopener" class="underline hover:text-brand-700">arrêté du 18&nbsp;novembre 2026</a>, lus le 23&nbsp;décembre 2026.</p>
+                </div>
+            </section>
+
             <!-- Pourquoi utiliser notre simulateur -->
             <section class="mb-8">
                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Pourquoi utiliser notre simulateur salaire brut net ?</h2>
@@ -1475,6 +1495,31 @@
 
         // Initialize temps partiel display
         document.getElementById('temps-partiel-display').textContent = tempsPartielInput.value + '%';
+    </script>
+
+    <script>
+        // Ajout du 2026-12-23 : ligne « plafond 2027 » du bloc #plafond-2027. Lecture seule du brut annuel
+        // affiché par le simulateur ; ne modifie aucun champ ni aucun calcul 2026.
+        (function () {
+            var net = document.getElementById('pss27-net'), ecart = document.getElementById('pss27-ecart');
+            var M = window.BRUT_NET_FR;
+            if (!net || !ecart || !M || !window.NSSaisie) return;
+            var euros = function (x) { return x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0€'; };
+            function maj() {
+                var brut = NSSaisie.lire(document.getElementById('brut-annuel').value).valeur;
+                var mois = parseInt(document.getElementById('nombre-mois').value) || 12;
+                var statut = document.getElementById('statut').value;
+                if (!(brut > 0)) { net.textContent = '…'; ecart.textContent = '…'; return; }
+                var n26 = M.brutVersNet(brut, statut) / mois, n27 = M.brutVersNet(brut, statut, M.P.PSS_ANNUEL_2027) / mois;
+                var d = Math.round((n27 - n26) * 100) / 100;
+                net.textContent = euros(n27);
+                ecart.textContent = (d > 0 ? '+' : d < 0 ? '−' : '') + euros(Math.abs(d));
+            }
+            ['input', 'change', 'click'].forEach(function (e) {
+                document.addEventListener(e, function () { setTimeout(maj, 0); });
+            });
+            maj();
+        })();
     </script>
 
 <!-- Microsoft Clarity -->
