@@ -25,8 +25,8 @@
  },
  {
   "page": "/fr/france/simulateur-salaire-brut-net/",
-  "chiffre": "Bascule du simulateur sur le plafond 2027 (4 075 €, déjà dans le moteur : PSS_ANNUEL_2027) et relecture des taux de cotisations 2027",
-  "source": "service-public.gouv.fr F2302 ; urssaf.fr taux et barèmes",
+  "chiffre": "Bascule du simulateur sur le plafond 2027 (4 075 €, déjà dans le moteur : PSS_ANNUEL_2027). Relu le 2026-12-24 : Agirc-Arrco, CEG, CET et APEC 2027 inchangés (circulaire 2026-4-SG-DRJ) ; loi de financement de la sécurité sociale 2027 adoptée le 18/12 mais non promulguée (Conseil constitutionnel, 2026-918 DC) ; taux vieillesse et CSG 2027 à relire à la promulgation",
+  "source": "legifrance.gouv.fr (LFSS 2027) ; urssaf.fr taux et barèmes ; service-public.gouv.fr F2302",
   "relireLe": "2027-01-05"
  },
  {
@@ -43,8 +43,20 @@
  },
  {
   "page": "/fr/maroc/impot-2027/",
-  "chiffre": "Note circulaire de la DGI sur la loi de finances n° 60-26 (modalités du barème 2027, frais professionnels 45 %) ; bascule des simulateurs Maroc 2026 sur 2027",
-  "source": "tax.gov.ma, notes circulaires ; BO n° 7568 bis du 11/12/2026",
+  "chiffre": "Note circulaire de la DGI sur la loi de finances n° 60-26 (modalités du barème 2027, frais professionnels 45 %) ; taux CNSS 4,48 % et AMO 2,26 % à relire sur cnss.ma (injoignable le 2026-12-24 ; ACAPS lu ce jour : inchangés). Les 4 simulateurs Maroc passent seuls en 2027 le 1er janvier 2027 (assets/js/maroc-annee.js)",
+  "source": "tax.gov.ma, notes circulaires ; cnss.ma ; BO n° 7568 bis du 11/12/2026",
   "relireLe": "2027-01-15"
+ },
+ {
+  "page": "/fr/france/simulateur-chomage-are/",
+  "chiffre": "CSG sur l'allocation chômage : l'article 20 de la loi de financement de la sécurité sociale 2027 (adoptée le 18/12/2026, non promulguée) supprime le taux de 6,2 % et applique 9,2 % ; décision du Conseil constitutionnel 2026-918 DC attendue. Rien saisi : le simulateur garde 6,2 %",
+  "source": "conseil-constitutionnel.fr (2026-918 DC) ; legifrance.gouv.fr (LFSS 2027, CSS art. L. 136-8)",
+  "relireLe": "2026-12-31"
+ },
+ {
+  "page": "/fr/maroc/simulateur-impot-revenu/",
+  "chiffre": "Barème IR Maroc 2028 (CGI art. 247-XXXXVII-2 : 0 % jusqu'à 60 000, 10 % jusqu'à 100 000, 25 % jusqu'à 200 000, 37 % au-delà) à ajouter dans assets/js/maroc-annee.js avant le 1er janvier 2028 ; vérifier la loi de finances 2028",
+  "source": "BO n° 7568 bis du 11/12/2026 ; loi de finances 2028 (sgg.gov.ma)",
+  "relireLe": "2027-12-01"
  }
 ]

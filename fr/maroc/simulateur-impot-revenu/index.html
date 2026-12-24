@@ -577,6 +577,15 @@
                             </div>
                             <p class="text-[10px] text-zinc-600">Enfants à charge (27 ans au plus ou handicap)</p>
                         </div>
+                        <!-- Année du barème (2026-12-24) : 2026 jusqu'au 31 décembre 2026, 2027 ensuite, par la date (assets/js/maroc-annee.js) -->
+                        <div id="ns-annee-zone" style="margin-top:.75rem;font-size:.8125rem;line-height:1.45;color:#475569">
+                            <label for="ns-annee" style="font-weight:600;color:#1e293b">Année du barème</label>
+                            <select id="ns-annee" style="margin-left:.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;color:#0f172a;font:inherit;font-weight:600">
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                            <p id="ns-annee-note" style="margin:.4rem 0 0">Calcul avec le barème 2026 (revenus de 2026). Pour les revenus acquis à partir du 1er janvier 2027, choisissez 2027.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -584,7 +593,7 @@
                 <div class="bg-emerald-50 border border-emerald-100 rounded-lg p-4 flex items-start gap-3">
                     <i data-lucide="info" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i>
                     <p class="text-xs text-emerald-900 leading-relaxed">
-                        Ce simulateur applique le barème IR progressif et déduit automatiquement 600 MAD/an pour l'époux(se) et 600 MAD/an par enfant (max 3 600 MAD).
+                        Ce simulateur applique le barème IR progressif et déduit automatiquement <span data-ns-famille>600</span> MAD/an pour l'époux(se) et <span data-ns-famille>600</span> MAD/an par enfant (max <span data-ns-famille-plafond>3 600</span> MAD).
                     </p>
                 </div>
             </section>
@@ -1244,6 +1253,7 @@
 
     <script src="/assets/js/mesure.js"></script>
     <script src="/assets/js/saisie.js"></script>
+    <script src="/assets/js/maroc-annee.js"></script>
     <script>
         // Init Icons
         lucide.createIcons();
@@ -1253,14 +1263,16 @@
         const CNSS_CEILING = 72000;
         const AMO_RATE = 0.0226;
         // Frais professionnels : 35 % jusqu'à 78 000 MAD de brut annuel, 25 % au-delà, plafond 35 000 MAD
+        // « let » : ces valeurs 2026 sont remplacées par celles de 2027 quand l'année 2027 est choisie (fin du script).
+        let FP_RATE_LOW = 0.35, FP_RATE_HIGH = 0.25;
         const FP_THRESHOLD = 78000;
-        const FP_CAP = 35000;
-        const DEDUCTION_KID = 600; // Annual reduction per child
-        const DEDUCTION_SPOUSE = 600; // Annual reduction for spouse
-        const MAX_FAMILY_DEDUCTION = 3600; // CGI 2026 art. 74-I : 600 MAD par personne, plafond 3 600 MAD
+        let FP_CAP = 35000;
+        let DEDUCTION_KID = 600; // Annual reduction per child
+        let DEDUCTION_SPOUSE = 600; // Annual reduction for spouse
+        let MAX_FAMILY_DEDUCTION = 3600; // CGI 2026 art. 74-I : 600 MAD par personne, plafond 3 600 MAD
 
         // Tranches (Annual)
-        const TRANCHES = [
+        let TRANCHES = [
             { max: 40000, rate: 0 },
             { max: 60000, rate: 0.10 },
             { max: 80000, rate: 0.20 },
@@ -1333,7 +1345,7 @@
             const socialContrib = Math.min(state.annualGross, CNSS_CEILING) * CNSS_RATE + state.annualGross * AMO_RATE;
 
             // 2. Taxable Income (after professional expenses)
-            const fraisPro = Math.min(state.annualGross * (state.annualGross <= FP_THRESHOLD ? 0.35 : 0.25), FP_CAP);
+            const fraisPro = Math.min(state.annualGross * (state.annualGross <= FP_THRESHOLD ? FP_RATE_LOW : FP_RATE_HIGH), FP_CAP);
             let taxableIncome = state.annualGross - socialContrib - fraisPro;
             if (taxableIncome < 0) taxableIncome = 0;
 
@@ -1563,6 +1575,16 @@
         elAnnual.value = formatWithSpaces(state.annualGross);
         updateStatusUI();
         calculate();
+
+        // Année du barème : 2026 = constantes du haut du script ; 2027 par défaut dès le 1er janvier 2027.
+        NS_MAROC.brancher(function (p) {
+            FP_RATE_LOW = p.fraisBas; FP_RATE_HIGH = p.fraisHaut; FP_CAP = p.fraisPlafond;
+            DEDUCTION_KID = DEDUCTION_SPOUSE = p.famille; MAX_FAMILY_DEDUCTION = p.famillePlafond;
+            TRANCHES = p.tranches.map(function (t) { return { max: t[0], rate: t[1] }; });
+            document.querySelectorAll('[data-ns-famille]').forEach(function (e) { e.textContent = formatWithSpaces(p.famille); });
+            document.querySelectorAll('[data-ns-famille-plafond]').forEach(function (e) { e.textContent = formatWithSpaces(p.famillePlafond); });
+            calculate();
+        });
     </script>
 
 <!-- Microsoft Clarity -->

@@ -575,6 +575,15 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Tax year (2026-12-24): 2026 until 31 December 2026, 2027 afterwards, switched by date (assets/js/maroc-annee.js) -->
+                        <div id="ns-annee-zone" style="margin-top:.75rem;font-size:.8125rem;line-height:1.45;color:#475569">
+                            <label for="ns-annee" style="font-weight:600;color:#1e293b">Tax year</label>
+                            <select id="ns-annee" style="margin-left:.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;color:#0f172a;font:inherit;font-weight:600">
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                            <p id="ns-annee-note" style="margin:.4rem 0 0">Calculated with the 2026 brackets (income earned in 2026). For income earned from 1 January 2027, choose 2027.</p>
+                        </div>
 
                     </div>
 
@@ -630,7 +639,7 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-sm text-slate-600">Professional Expenses (35% / 25%)</span>
+                        <span class="text-sm text-slate-600">Professional Expenses (<span data-ns-frais="35% / 25%">35% / 25%</span>)</span>
                         <div class="flex items-center gap-3">
                             <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
                                 <div class="h-full bg-emerald-400 rounded-full" id="bar-fp" style="width: 100%"></div>
@@ -998,24 +1007,26 @@
     </footer>
 
     <script src="/assets/js/saisie.js"></script>
+    <script src="/assets/js/maroc-annee.js"></script>
     <script>
         // === CONFIGURATION ===
         const CNSS_RATE = 0.0448;
         const CNSS_CAP = 6000; // MAD/month
         const AMO_RATE = 0.0226;
         // Professional expenses (CGI art. 59): 35% up to MAD 78,000 gross a year, 25% above, capped at MAD 35,000
-        const FP_RATE_LOW = 0.35;
-        const FP_RATE_HIGH = 0.25;
+        // "let": 2026 values, replaced by the 2027 ones when 2027 is chosen (end of script)
+        let FP_RATE_LOW = 0.35;
+        let FP_RATE_HIGH = 0.25;
         const FP_THRESHOLD = 78000;
-        const FP_CAP_ANNUAL = 35000; // MAD/year
-        const FAMILY_DEDUCTION = 600; // MAD/year per dependent
-        const FAMILY_DEDUCTION_CAP = 3600; // MAD/year max
+        let FP_CAP_ANNUAL = 35000; // MAD/year
+        let FAMILY_DEDUCTION = 600; // MAD/year per dependent
+        let FAMILY_DEDUCTION_CAP = 3600; // MAD/year max
         const WEEKS_PER_YEAR = 52;
         const MONTHS_PER_YEAR = 12;
         const HOURS_PER_WEEK = 44; // Morocco standard
         const MAD_TO_EUR = 0.0926; // 1 MAD ≈ 0.0926 EUR (approximate rate)
 
-        const IR_BRACKETS = [
+        let IR_BRACKETS = [
             { limit: 40000, rate: 0, deduct: 0 },
             { limit: 60000, rate: 0.10, deduct: 4000 },
             { limit: 80000, rate: 0.20, deduct: 10000 },
@@ -1491,6 +1502,16 @@
 
         // === INIT ===
         updateFromBrutMensuel();
+
+        // Tax year: 2026 = constants at the top of the script; 2027 by default from 1 January 2027.
+        NS_MAROC.brancher(function (p, annee) {
+            FP_RATE_LOW = p.fraisBas; FP_RATE_HIGH = p.fraisHaut; FP_CAP_ANNUAL = p.fraisPlafond;
+            FAMILY_DEDUCTION = p.famille; FAMILY_DEDUCTION_CAP = p.famillePlafond;
+            IR_BRACKETS = NS_MAROC.avecSommeADeduire(p.tranches);
+            const frais = document.querySelector('[data-ns-frais]');
+            if (frais) frais.textContent = annee === 2027 ? '45%' : frais.getAttribute('data-ns-frais');
+            updateFromBrutMensuel();
+        });
     </script>
 
 <!-- Microsoft Clarity -->

@@ -123,4 +123,69 @@ for (const [f, page] of [['impôt', impot], ['guide', guide], ['comparateur', co
     verifier(lire(f).includes('href="/fr/maroc/impot-2027/"'), f + ' : lien vers la page 2027 absent');
 }
 
+// Année au choix dans les quatre simulateurs (assets/js/maroc-annee.js, 2026-12-24) : 2026 = constantes des pages,
+// 2027 = loi de finances n° 60-26 (BO n° 7568 bis du 11 décembre 2026, relu le 2026-12-24), 2027 par défaut à partir
+// du 1er janvier 2027. On exécute le calcul de chaque page (constantes, fonction de calcul et réglage d'année
+// extraits du HTML) et on le compare aux deux calculs de référence ci-dessus.
+{
+  const { createRequire } = await import('node:module');
+  const NS = createRequire(import.meta.url)(join(racine, 'assets/js/maroc-annee.js'));
+  // bascule par la date : 31 décembre 2026 23 h 59 → 2026, 1er janvier 2027 0 h 00 → 2027
+  verifier(NS.annee(new Date(2026, 11, 24)) === 2026 && NS.annee(new Date(2026, 11, 31, 23, 59, 59)) === 2026, 'année : 2026 jusqu\'au 31 décembre 2026');
+  verifier(NS.annee(new Date(2027, 0, 1, 0, 0, 0)) === 2027 && NS.annee(new Date(2027, 5, 1)) === 2027 && NS.annee(new Date(2028, 0, 1)) === 2027, 'année : 2027 à partir du 1er janvier 2027');
+  verifier(JSON.stringify(NS.avecSommeADeduire(NS.B[2026].tranches).map((t) => t.deduct)) === '[0,4000,10000,18000,22000,27400]', 'somme à déduire 2026');
+  verifier(JSON.stringify(NS.avecSommeADeduire(NS.B[2027].tranches).map((t) => t.deduct)) === '[0,6000,14000,28000,33400]', 'somme à déduire 2027');
+  const ir27 = (brut, k) => {
+    const cotisations = Math.min(brut, 72000) * 0.0448 + brut * 0.0226;
+    const imposable = Math.max(0, brut - cotisations - Math.min(brut * 0.45, 35000));
+    let impot = 0, bas = 0;
+    for (const [haut, taux] of [[60000, 0], [80000, 0.10], [100000, 0.20], [180000, 0.34], [Infinity, 0.37]]) { if (imposable > bas) impot += (Math.min(imposable, haut) - bas) * taux; bas = haut; }
+    impot = Math.max(0, impot - Math.min(k * 700, 4200));
+    return { impot, net: brut - cotisations - impot };
+  };
+  const ref = (annee, brut, k) => { if (annee === 2027) return ir27(brut, k); const r = ir(brut, k); return { impot: r.impot, net: brut - r.cotisations - r.impot }; };
+  const entre = (page, a, b) => { const i = page.indexOf(a), j = page.indexOf(b, i); if (i < 0 || j < 0) throw new Error('repère introuvable : ' + a + ' … ' + b); return page.slice(i, j); };
+  const reglage = (page) => page.match(/NS_MAROC\.brancher\((function \(p(?:, annee)?\) \{[\s\S]*?\n        \})\);/)[1];
+  const faux = 'const document = { querySelectorAll: () => [], querySelector: () => null };';
+  const pages = {
+    'fr/maroc/simulateur-impot-revenu/index.html': (page) => new Function('NS_MAROC', `${faux}
+      const state = { annualGross: 0, status: 'single', kids: 0 }; let sortie; const moneyFmt = { format: String }, formatWithSpaces = String;
+      function updateUI(d) { sortie = d; } function trackTaxCalculation() {}
+      ${entre(page, 'const CNSS_RATE = 0.0448;', '// State')}
+      ${entre(page, 'function calculate() {', 'function updateUI(data) {')}
+      const appliquer = ${reglage(page)};
+      return (annee, brut, k) => { if (annee) appliquer(NS_MAROC.B[annee], annee); state.annualGross = brut; state.status = k ? 'married' : 'single'; state.kids = Math.max(0, k - 1); calculate(); return { impot: sortie.irNet, net: sortie.netAnnual }; };`)(NS),
+    'fr/comparateur-salaire-france-maroc/index.html': (page) => new Function('NS_MAROC', `${faux}
+      const state = { salaryInput: 0, salaryCurrency: 'MAD', period: 'annual', exchangeRate: 10.8, status: 'single', children: 0 }; function render() {}
+      ${entre(page, 'const TAX_CONFIG = {', '// --- STATE ---')}
+      ${entre(page, 'function calculateMorocco() {', '// --- UI UPDATER ---')}
+      const appliquer = ${reglage(page)};
+      return (annee, brut, k) => { if (annee) appliquer(NS_MAROC.B[annee], annee); state.salaryInput = brut; state.status = k ? 'married' : 'single'; state.children = Math.max(0, k - 1); const r = calculateMorocco(); return { impot: r.tax, net: r.net }; };`)(NS),
+  };
+  for (const f of ['fr/maroc/simulateur-salaire-brut-net/index.html', 'en/morocco/gross-to-net/index.html'])
+    pages[f] = (page) => new Function('NS_MAROC', `${faux}
+      let personnes = 0; function getDependents() { return personnes; } function updateFromBrutMensuel() {}
+      ${entre(page, 'const CNSS_RATE = 0.0448;', '// === DOM ELEMENTS ===')}
+      ${entre(page, 'function calculateNetFromBrut(brutAnnuelVal) {', 'function calculateBrutFromNet(')}
+      const appliquer = ${reglage(page)};
+      return (annee, brut, k) => { if (annee) appliquer(NS_MAROC.B[annee], annee); personnes = k; const r = calculateNetFromBrut(brut); return { impot: r.ir, net: r.net }; };`)(NS);
+  for (const [f, fabriquer] of Object.entries(pages)) {
+    const page = lire(f);
+    verifier(page.includes('<script src="/assets/js/maroc-annee.js"></script>') && /<select id="ns-annee"[^>]*>\s*<option value="2026" selected>2026<\/option>\s*<option value="2027">2027<\/option>/.test(page) && page.includes('id="ns-annee-note"'), f + ' : choix d\'année absent ou sans 2026 par défaut dans le HTML');
+    // null = page telle quelle (2026 sans passer par le réglage), puis 2027, puis retour à 2026 : le retour doit redonner 2026
+    for (const [annee, attendu] of [[null, 2026], [2027, 2027], [2026, 2026], [2027, 2027]]) {
+      const calcul = fabriquer(page);
+      let ecarts = 0, exemple = '';
+      for (let brut = 1777; brut <= 1200000; brut += 1777) for (const k of [0, 1, 3, 6, 9]) {
+        const a = calcul(annee, brut, k), b = ref(attendu, brut, k);
+        if (Math.abs(a.impot - b.impot) > 1e-6 || Math.abs(a.net - b.net) > 1e-6) { ecarts++; exemple = exemple || `${brut} MAD, ${k} pers. : ${a.net} ≠ ${b.net}`; }
+      }
+      verifier(ecarts === 0, `${f}, année ${annee || '2026 (page telle quelle)'} : ${ecarts} écarts avec la référence ${attendu} (${exemple})`);
+    }
+    // 10 000 MAD par mois sans charge : 106 843,68 en 2026, 112 156,16 en 2027 (calcul à la main plus haut)
+    const c = fabriquer(page);
+    verifier(Math.abs(c(null, 120000, 0).net - 106843.68) < 0.005 && Math.abs(c(2027, 120000, 0).net - 112156.16) < 0.005 && Math.abs(c(2026, 120000, 0).net - 106843.68) < 0.005, f + ' : 10 000 MAD par mois, 2026 puis 2027 puis 2026');
+  }
+}
+
 if (!process.exitCode) console.log(`OK : ${n} vérifications IR Maroc (réduction pour charges de famille 600 / 3 600 MAD)`);

@@ -492,6 +492,16 @@
                         <input type="number" id="exchange-rate" value="10.8" class="w-16 py-0.5 px-1 text-[10px] font-mono text-slate-600 bg-slate-50 border border-slate-200 rounded text-center focus:outline-none focus:border-slate-400" aria-label="Taux DH/EUR du jour">
                         <span id="rate-status" class="text-[10px] text-emerald-700"></span>
                     </div>
+                    <!-- Année du barème (2026-12-24) : 2026 jusqu'au 31 décembre 2026, 2027 ensuite, par la date (assets/js/maroc-annee.js) -->
+                    <div id="ns-annee-zone" style="margin-top:.75rem;font-size:.8125rem;line-height:1.45;color:#475569">
+                        <label for="ns-annee" style="font-weight:600;color:#1e293b">Année du barème marocain</label>
+                        <select id="ns-annee" style="margin-left:.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;color:#0f172a;font:inherit;font-weight:600">
+                            <option value="2026" selected>2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                        <p id="ns-annee-note" style="margin:.4rem 0 0">Calcul avec le barème 2026 (revenus de 2026). Pour les revenus acquis à partir du 1er janvier 2027, choisissez 2027.</p>
+                        <p style="margin:.25rem 0 0">Côté France : barèmes 2026 dans les deux cas.</p>
+                    </div>
                 </div>
 
                 <!-- Family Situation -->
@@ -990,6 +1000,7 @@
     </footer>
 <script src="/assets/js/brut-net-fr.js"></script>
 <script src="/assets/js/saisie.js"></script>
+<script src="/assets/js/maroc-annee.js"></script>
 <script>
         // --- CONSTANTS & CONFIG ---
         const TAX_CONFIG = {
@@ -1016,7 +1027,10 @@
                 cnss_ceiling_monthly: 6000,
                 amo_rate: 0.0226,
                 family_deduction: 600,
-                family_deduction_cap: 3600
+                family_deduction_cap: 3600,
+                fp_rate_low: 0.35,
+                fp_rate_high: 0.25,
+                fp_cap: 35000
             }
         };
 
@@ -1187,7 +1201,7 @@
             const socialContrib = cnss + amo;
 
             const grossLessSocial = annualGrossMad - socialContrib;
-            const proDeduction = Math.min(annualGrossMad * (annualGrossMad <= 78000 ? 0.35 : 0.25), 35000);
+            const proDeduction = Math.min(annualGrossMad * (annualGrossMad <= 78000 ? TAX_CONFIG.ma.fp_rate_low : TAX_CONFIG.ma.fp_rate_high), TAX_CONFIG.ma.fp_cap);
             const netImposable = grossLessSocial - proDeduction;
 
             let tax = 0;
@@ -1538,6 +1552,16 @@
         setPeriod('annual');
         els.inputEur.value = '100 000';
         els.inputEur.dispatchEvent(new Event('input'));
+
+        // Année du barème marocain : 2026 = valeurs de TAX_CONFIG.ma ci-dessus ; 2027 par défaut dès le 1er janvier 2027.
+        // Le côté France reste sur ses barèmes 2026.
+        NS_MAROC.brancher(function (p) {
+            const ma = TAX_CONFIG.ma;
+            ma.brackets = NS_MAROC.avecSommeADeduire(p.tranches);
+            ma.family_deduction = p.famille; ma.family_deduction_cap = p.famillePlafond;
+            ma.fp_rate_low = p.fraisBas; ma.fp_rate_high = p.fraisHaut; ma.fp_cap = p.fraisPlafond;
+            render();
+        });
 
     </script>
 
